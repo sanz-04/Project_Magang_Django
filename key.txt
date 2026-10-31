@@ -1,0 +1,5 @@
+// Untuk SECRET_KEY \\
+"746Tj5GE-qwcMF_FVlLOLFkxFtzcBwDkRs4z6dtbOXe882BRJFjZkSr4bUmhkHTtfRw"
+
+// JWT_SECRET_KEY \\
+1m4PdCLWbvWfSjZwv13h_tY6Te1LfrV2AQxdOwASbUVneBCpeQFQg2gZb-uewBqiR5E
