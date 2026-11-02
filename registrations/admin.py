@@ -12,4 +12,12 @@ class RegistrationAdmin(admin.ModelAdmin):
 @admin.register(QRDelivery)
 class QRDeliveryAdmin(admin.ModelAdmin):
     list_display = ("registration", "kind", "channel", "requested_by", "created_at", "result", "destination")
-    list_filter = ("kind", "channel", "requested_by", "result")    
+    list_filter = ("kind", "channel", "requested_by", "result")
+
+    def has_add_permission(self, request):
+        return False  # Disable adding new QRDelivery entries from the admin interface
+    def has_change_permission(self, request, obj=None):
+        return False  # Disable changing existing QRDelivery entries from the admin interface
+    def has_delete_permission(self, request, obj=None):
+        return False  # Disable deleting QRDelivery entries from the admin interface
+    
