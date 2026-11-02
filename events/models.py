@@ -1,6 +1,6 @@
 import uuid
 from django.db import models
-
+from django.utils import timezone
 
 class Event(models.Model):
     class Status(models.TextChoices):
@@ -19,9 +19,17 @@ class Event(models.Model):
     registration_deadline = models.DateTimeField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
     created_at = models.DateTimeField(auto_now_add=True)
+    qr_valid_until = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-start_time"]
 
     def __str__(self):
         return self.event_name
+    
+    def get_qr_expiry(self):
+        """QR berlaku sampai akhir hari acara (WIB), kecuali admin memperpanjang."""
+        if self.qr_valid_until:
+            return self.qr_valid_until
+        end_local = timezone.localtime(self.end_time)
+        return end_local.replace(hour=23, minute=59, second=59, microsecond=0)
