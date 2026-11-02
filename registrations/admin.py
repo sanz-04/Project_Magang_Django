@@ -1,11 +1,15 @@
 from django.contrib import admin
-from .models import Registration
+from .models import Registration, QRDelivery
 
 
 @admin.register(Registration)
 class RegistrationAdmin(admin.ModelAdmin):
-    list_display = ("registration_code", "event", "participant", "otp_verified", "status", "is_attended")
-    list_filter = ("event", "status", "otp_verified", "is_attended")
-    search_fields = ("registration_code", "participant__full_name", "participant__identity_number")
+    list_display = ("registration_code", "invitation", "attendance_status", "state", "is_attended")
+    list_filter = ("attendance_status", "state", "is_attended", "invitation__event")
+    search_fields = ("registration_code", "invitation__position__name", "attendee_name")
     readonly_fields = ("otp_hash", "qr_token")
-    
+
+@admin.register(QRDelivery)
+class QRDeliveryAdmin(admin.ModelAdmin):
+    list_display = ("registration", "kind", "channel", "requested_by", "created_at", "result", "destination")
+    list_filter = ("kind", "channel", "requested_by", "result")    
