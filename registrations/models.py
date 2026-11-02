@@ -1,7 +1,7 @@
 import uuid
 from django.db import models
 from django.db.models import Q
-
+from django.conf import settings
 
 def generate_registration_code():
     return "REG-" + uuid.uuid4().hex[:12].upper()
@@ -83,3 +83,37 @@ class Registration(models.Model):
 
     def __str__(self):
         return f"{self.registration_code} - {self.invitation.position.name}"
+
+class QRDelivery(models.Model):
+    class Kind(models.TextChoices):
+        INITIAL = "initial", "Pengiriman awal"
+        RESEND = "resend", "Kirim ulang"
+
+    class Channel(models.TextChoices):
+        WHATSAPP = "whatsapp", "WhatsApp"
+        EMAIL = "email", "Email"
+
+    class Requester(models.TextChoices):
+        PARTICIPANT = "participant", "Peserta (via OTP)"
+        ADMIN = "admin", "Admin"
+
+    class Result(models.TextChoices):
+        SENT = "sent", "Terkirim"
+        FAILED = "failed", "Gagal"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="qr_deliveries")
+    kind = models.CharField(max_length=10, choices=Kind.choices)
+    channel = models.CharField(max_length=10, choices=Channel.choices)
+    destination = models.CharField(max_length=100)  # nomor/email tujuan saat itu
+    requested_by = models.CharField(max_length=15, choices=Requester.choices)
+    requested_by_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    result = models.CharField(max_length=10, choices=Result.choices)
+    error_message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["registration", "created_at"])]
