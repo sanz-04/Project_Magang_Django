@@ -1,5 +1,6 @@
 import uuid
 from django.db import models
+from django.db.models import Q
 
 
 def generate_registration_code():
@@ -7,37 +8,78 @@ def generate_registration_code():
 
 
 class Registration(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        APPROVED = "approved", "Approved"
-        REJECTED = "rejected", "Rejected"
+    class Attendance(models.TextChoices):
+        HADIR = "hadir", "Hadir"
+        TIDAK_HADIR = "tidak_hadir", "Tidak hadir"
+        DIWAKILKAN = "diwakilkan", "Diwakilkan"
+
+    class State(models.TextChoices):
+        PENDING_OTP = "pending_otp", "Menunggu OTP"
+        CONFIRMED = "confirmed", "Terkonfirmasi"
+        RELEASED = "released", "Dilepas"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    event = models.ForeignKey("events.Event", on_delete=models.CASCADE, related_name="registrations")
-    participant = models.ForeignKey("participants.Participant", on_delete=models.CASCADE, related_name="registrations")
+    invitation = models.ForeignKey("invitations.Invitation", on_delete=models.PROTECT, related_name="registrations")
     registration_code = models.CharField(max_length=30, unique=True, default=generate_registration_code)
+
+    attendance_status = models.CharField(max_length=20, choices=Attendance.choices)
+    state = models.CharField(max_length=20, choices=State.choices, default=State.PENDING_OTP)
+
+    # Orang yang akan datang: pemegang jabatan (hadir) atau wakil (diwakilkan)
+    attendee_name = models.CharField(max_length=150, blank=True)
+    attendee_rank = models.CharField(max_length=50, blank=True)
+    attendee_position = models.CharField(max_length=150, blank=True)  # jabatan si wakil
+    attendee_matra = models.CharField(max_length=30, blank=True)
+    absence_reason = models.TextField(blank=True)  # alasan pejabat tidak hadir
+
+    # Kontak (menjadi terverifikasi setelah OTP valid)
+    contact_phone = models.CharField(max_length=20)
+    contact_email = models.EmailField(max_length=100)
+    contact_verified_at = models.DateTimeField(null=True, blank=True)
 
     # OTP
     otp_hash = models.CharField(max_length=128, blank=True)
-    otp_expires_at = models.DateTimeField(null=True, blank=True)
     otp_sent_at = models.DateTimeField(null=True, blank=True)
-    otp_attempts = models.PositiveSmallIntegerField(default=0)
-    otp_verified = models.BooleanField(default=False)
+    otp_expires_at = models.DateTimeField(null=True, blank=True)
+    otp_attempts = models.PositiveSmallIntegerField(default=0)  # salah input, maks 5
 
-    # Tiket
+    # QR (kosong untuk "tidak hadir")
     qr_token = models.TextField(blank=True)
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    qr_issued_at = models.DateTimeField(null=True, blank=True)
+    qr_expires_at = models.DateTimeField(null=True, blank=True)
 
     # Presensi
     is_attended = models.BooleanField(default=False)
     attended_at = models.DateTimeField(null=True, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["event", "participant"], name="unique_participant_per_event"),
+            # Satu jabatan hanya boleh punya satu klaim aktif
+            models.UniqueConstraint(
+                fields=["invitation"],
+                condition=Q(state__in=["pending_otp", "confirmed"]),
+                name="one_active_registration_per_invitation",
+            ),
+            # "Diwakilkan" wajib punya data wakil dan alasan
+            models.CheckConstraint(
+                condition=~Q(attendance_status="diwakilkan")
+                | (~Q(attendee_name="") & ~Q(absence_reason="")),
+                name="diwakilkan_requires_attendee_and_reason",
+            ),
+            # "Tidak hadir" tidak boleh punya QR
+            models.CheckConstraint(
+                condition=~Q(attendance_status="tidak_hadir") | Q(qr_token=""),
+                name="tidak_hadir_has_no_qr",
+            ),
+            # Terkonfirmasi berarti kontak sudah lolos OTP
+            models.CheckConstraint(
+                condition=~Q(state="confirmed") | Q(contact_verified_at__isnull=False),
+                name="confirmed_requires_verified_contact",
+            ),
         ]
 
     def __str__(self):
-        return f"{self.registration_code} - {self.participant.full_name}"
-    
+        return f"{self.registration_code} - {self.invitation.position.name}"
