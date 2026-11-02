@@ -8,10 +8,17 @@ class ScanLog(models.Model):
         SUCCESS = "success", "Success"
         ALREADY_SCANNED = "already_scanned_error", "Already Scanned"
         INVALID_TOKEN = "invalid_token_error", "Invalid Token"
+        EXPIRED = "expired_error", "Expired"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     registration = models.ForeignKey(
         "registrations.Registration",
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="scan_logs",
+    )
+    event = models.ForeignKey(
+        "events.Event",
         on_delete=models.SET_NULL,
         null=True, blank=True,
         related_name="scan_logs",
