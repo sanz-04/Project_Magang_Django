@@ -5,7 +5,7 @@ from .models import Registration, QRDelivery
 @admin.register(Registration)
 class RegistrationAdmin(admin.ModelAdmin):
     list_display = ("registration_code", "invitation", "attendance_status", "state", "is_attended")
-    list_filter = ("attendance_status", "state", "is_attended", "invitation__event")
+    list_filter = ("attendance_status", "state", "is_attended", "invitation__event", "attendee_unit_org")
     search_fields = ("registration_code", "invitation__position__name", "attendee_name")
     readonly_fields = ("otp_hash", "qr_token")
 
