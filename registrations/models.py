@@ -2,6 +2,7 @@ import uuid
 from django.db import models
 from django.db.models import Q
 from django.conf import settings
+from django.core.exceptions import ValidationError
 
 def generate_registration_code():
     return "REG-" + uuid.uuid4().hex[:12].upper()
@@ -30,6 +31,8 @@ class Registration(models.Model):
     attendee_rank = models.CharField(max_length=50, blank=True)
     attendee_position = models.CharField(max_length=150, blank=True)  # jabatan si wakil
     attendee_matra = models.CharField(max_length=30, blank=True)
+    attendee_unit_org = models.ForeignKey("invitations.UnitOrg", on_delete=models.PROTECT,null=True, blank=True, related_name="registrations",)
+    attendee_unit_other = models.CharField(max_length=100, blank=True)  # diisi bila UO = LAINNYA
     absence_reason = models.TextField(blank=True)  # alasan pejabat tidak hadir
 
     # Kontak (menjadi terverifikasi setelah OTP valid)
@@ -63,11 +66,18 @@ class Registration(models.Model):
                 condition=Q(state__in=["pending_otp", "confirmed"]),
                 name="one_active_registration_per_invitation",
             ),
-            # "Diwakilkan" wajib punya data wakil dan alasan
+            # "Diwakilkan" wajib punya data wakil lengkap, termasuk UO, dan alasan
             models.CheckConstraint(
                 condition=~Q(attendance_status="diwakilkan")
-                | (~Q(attendee_name="") & ~Q(absence_reason="")),
-                name="diwakilkan_requires_attendee_and_reason",
+                | (
+                    ~Q(attendee_name="")
+                    & ~Q(attendee_rank="")
+                    & ~Q(attendee_position="")
+                    & ~Q(attendee_matra="")
+                    & Q(attendee_unit_org__isnull=False)
+                    & ~Q(absence_reason="")
+                ),
+                name="diwakilkan_requires_complete_data",
             ),
             # "Tidak hadir" tidak boleh punya QR
             models.CheckConstraint(
@@ -83,6 +93,14 @@ class Registration(models.Model):
 
     def __str__(self):
         return f"{self.registration_code} - {self.invitation.position.name}"
+
+    def clean(self):
+        # Aturan "LAINNYA": nama satuan wajib diketik
+        if self.attendee_unit_org_id and self.attendee_unit_org.is_other:
+            if not self.attendee_unit_other.strip():
+                raise ValidationError(
+                    {"attendee_unit_other": "Isi nama satuan bila memilih LAINNYA."}
+                )
 
 class QRDelivery(models.Model):
     class Kind(models.TextChoices):
