@@ -1,0 +1,53 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div id="content-main">
+  <p>Acara: <strong>{{ event.event_name }}</strong>. Undangan saat ini: <strong>{{ current_count }}</strong> jabatan.</p>
+  <p><a href="{% url 'admin:events_event_template' %}">Unduh template Excel</a></p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Proses">
+  </form>
+
+  {% if parsed %}
+    <hr>
+    {% if parsed.errors %}
+      <h2>Import dibatalkan: ada {{ parsed.errors|length }} kesalahan</h2>
+      <p>Tidak ada data yang disimpan. Perbaiki file lalu unggah ulang.</p>
+      <table>
+        <thead><tr><th>Baris Excel</th><th>Masalah</th></tr></thead>
+        <tbody>
+        {% for nomor, pesan in parsed.errors %}
+          <tr><td>{% if nomor %}{{ nomor }}{% else %}-{% endif %}</td><td>{{ pesan }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% elif summary %}
+      {% if dry_run %}
+        <h2>Hasil pemeriksaan (belum ada yang disimpan)</h2>
+        <p>Jika sudah sesuai, unggah ulang file yang sama dengan kotak "Hanya periksa dulu" tidak dicentang.</p>
+      {% else %}
+        <h2>Import berhasil disimpan</h2>
+      {% endif %}
+      <ul>
+        <li>Baris data terbaca: <strong>{{ parsed.rows|length }}</strong> (baris dilewati: {{ parsed.skipped }})</li>
+        <li>Undangan baru: <strong>{{ summary.created }}</strong></li>
+        <li>Undangan diperbarui: <strong>{{ summary.updated }}</strong></li>
+        <li>Jabatan baru di master: {{ summary.positions_created }}</li>
+        <li>UO baru: {% if summary.new_uo %}{{ summary.new_uo|join:", " }}{% else %}-{% endif %}</li>
+        {% if summary.uo_changed %}<li>UO jabatan berubah: {{ summary.uo_changed|join:"; " }}</li>{% endif %}
+        {% if summary.skipped_claimed %}<li>Tidak diubah karena sudah diklaim peserta: {{ summary.skipped_claimed|join:", " }}</li>{% endif %}
+        {% if summary.not_in_file %}<li>Undangan acara ini yang tidak ada di file (dibiarkan): {{ summary.not_in_file }}</li>{% endif %}
+      </ul>
+    {% endif %}
+
+    {% if parsed.warnings %}
+      <h3>Peringatan ({{ parsed.warnings|length }})</h3>
+      <ul>
+        {% for nomor, pesan in parsed.warnings %}<li>Baris {{ nomor }}: {{ pesan }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

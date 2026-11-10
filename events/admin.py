@@ -68,4 +68,4 @@ class EventAdmin(admin.ModelAdmin):
             form = ImportForm()
         context["form"] = form
         context["current_count"] = event.invitations.count()
-        return TemplateResponse(request, "invitations/import.html", context)
+        return TemplateResponse(request, "invitations\import.html", context)
