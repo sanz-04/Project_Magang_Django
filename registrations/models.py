@@ -45,7 +45,8 @@ class Registration(models.Model):
     otp_sent_at = models.DateTimeField(null=True, blank=True)
     otp_expires_at = models.DateTimeField(null=True, blank=True)
     otp_attempts = models.PositiveSmallIntegerField(default=0)  # salah input, maks 5
-
+    otp_send_count = models.PositiveSmallIntegerField(default=0)
+    
     # QR (kosong untuk "tidak hadir")
     qr_token = models.TextField(blank=True)
     qr_issued_at = models.DateTimeField(null=True, blank=True)
