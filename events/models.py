@@ -33,3 +33,9 @@ class Event(models.Model):
             return self.qr_valid_until
         end_local = timezone.localtime(self.end_time)
         return end_local.replace(hour=23, minute=59, second=59, microsecond=0)
+
+    def registration_open(self):
+        """Form pendaftaran publik hanya aktif untuk acara published/ongoing dan sebelum batas waktu."""
+        if self.status not in (self.Status.PUBLISHED, self.Status.ONGOING):
+            return False
+        return self.registration_deadline is None or timezone.now() <= self.registration_deadline
