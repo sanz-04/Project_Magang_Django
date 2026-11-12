@@ -1,0 +1,10 @@
+{% extends "registrations/base.html" %}
+{% block title %}Pendaftaran dibatalkan{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Pendaftaran tidak dilanjutkan</h1>
+  <p>Sesi verifikasi sudah berakhir atau terlalu banyak kode yang salah, sehingga jabatan dilepas kembali.
+     Silakan mulai pendaftaran dari awal.</p>
+  <a class="btn" style="text-decoration:none;text-align:center" href="{% url 'registrations:register' event.id %}">Mulai lagi</a>
+</div>
+{% endblock %}
