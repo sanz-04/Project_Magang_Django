@@ -1,0 +1,24 @@
+{% extends "registrations/base.html" %}
+{% block title %}Pendaftaran terkonfirmasi{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Pendaftaran terkonfirmasi</h1>
+  <p class="muted">{{ reg.invitation.event.event_name }}</p>
+  <dl>
+    <dt>Jabatan</dt><dd>{{ reg.invitation.position.name }}</dd>
+    <dt>Status kehadiran</dt><dd>{{ reg.get_attendance_status_display }}</dd>
+    {% if reg.attendance_status == "diwakilkan" %}
+      <dt>Wakil</dt><dd>{{ reg.attendee_name }} ({{ reg.attendee_rank }}, {{ reg.attendee_position }})</dd>
+      <dt>UO wakil</dt><dd>{% if reg.attendee_unit_org.is_other %}{{ reg.attendee_unit_other }}{% else %}{{ reg.attendee_unit_org.name }}{% endif %}</dd>
+    {% elif reg.attendance_status == "hadir" %}
+      <dt>Peserta</dt><dd>{{ reg.attendee_name }}{% if reg.attendee_rank %} ({{ reg.attendee_rank }}){% endif %}</dd>
+    {% endif %}
+    <dt>Kode pendaftaran</dt><dd>{{ reg.registration_code }}</dd>
+  </dl>
+  {% if reg.attendance_status != "tidak_hadir" %}
+    <p class="muted">Tiket QR untuk masuk ke lokasi akan ditampilkan di halaman ini.</p>
+  {% else %}
+    <p class="muted">Terima kasih. Ketidakhadiran Anda telah dicatat dan tidak ada tiket yang diterbitkan.</p>
+  {% endif %}
+</div>
+{% endblock %}
