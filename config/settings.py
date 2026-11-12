@@ -30,6 +30,12 @@ ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="127.0.0.1,localhost", cast=Csv(
 JWT_SECRET_KEY = config("JWT_SECRET_KEY")
 OTP_EXPIRE_MINUTES = config("OTP_EXPIRE_MINUTES", default=5, cast=int)
 OTP_RESEND_COOLDOWN_SECONDS = config("OTP_RESEND_COOLDOWN_SECONDS", default=60, cast=int)
+OTP_MAX_ATTEMPTS = config("OTP_MAX_ATTEMPTS", default=5, cast=int)
+OTP_MAX_SENDS = config("OTP_MAX_SENDS", default=5, cast=int)
+
+# Selama pengembangan, email dicetak ke terminal. Ganti dengan SMTP asli saat produksi.
+EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="no-reply@register-qr.local")
 
 # Application definition
 
