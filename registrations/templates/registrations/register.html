@@ -1,0 +1,144 @@
+{% extends "registrations/base.html" %}
+{% block title %}Pendaftaran - {{ event.event_name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ event.event_name }}</h1>
+  <p class="muted">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}</p>
+
+  <form method="post" id="reg-form" novalidate
+        data-search-url="{% url 'registrations:jabatan_search' event.id %}"
+        data-detail-url="{% url 'registrations:jabatan_detail' event.id '00000000-0000-0000-0000-000000000000' %}"
+        data-uo-other="{{ uo_other_id }}">
+    {% csrf_token %}
+
+    <h2>1. Pilih jabatan</h2>
+    {{ form.invitation }}
+    <div id="picker" {% if selected %}hidden{% endif %}>
+      <label for="q">Cari jabatan</label>
+      <input type="search" id="q" placeholder="Ketik nama jabatan atau UO" autocomplete="off">
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <p id="chosen" class="chosen" {% if not selected %}hidden{% endif %}>
+      Jabatan terpilih: <strong id="chosen-name">{{ selected.position.name }}</strong>
+      <button type="button" id="change" class="link">Ganti</button>
+    </p>
+    {{ form.invitation.errors }}
+
+    <h2 style="margin-top:20px">2. Status kehadiran</h2>
+    {% for radio in form.attendance_status %}
+      <label class="choice">{{ radio.tag }} {{ radio.choice_label }}</label>
+    {% endfor %}
+    {{ form.attendance_status.errors }}
+
+    <div id="blk-person" hidden>
+      <h2 id="person-title" style="margin-top:20px">Data pemegang jabatan</h2>
+      <p class="muted" id="person-hint">Terisi otomatis dari daftar resmi. Ubah jika pemegang jabatan sudah berganti.</p>
+      {% include "registrations/_field.html" with field=form.attendee_name %}
+      {% include "registrations/_field.html" with field=form.attendee_rank %}
+      {% include "registrations/_field.html" with field=form.attendee_matra %}
+    </div>
+
+    <div id="blk-wakil" hidden>
+      {% include "registrations/_field.html" with field=form.attendee_position %}
+      {% include "registrations/_field.html" with field=form.attendee_unit_org %}
+      {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
+    </div>
+
+    <div id="blk-reason" hidden>
+      {% include "registrations/_field.html" with field=form.absence_reason %}
+    </div>
+
+    <h2 style="margin-top:20px">3. Kontak untuk OTP</h2>
+    <p class="muted">Kode OTP dikirim ke WhatsApp dan email ini. Keduanya juga dipakai untuk mengirim ulang QR tiket.</p>
+    {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
+    {% include "registrations/_field.html" with field=form.contact_email %}
+
+    <button type="submit" class="btn">Kirim kode OTP</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("reg-form");
+  var $ = function (id) { return document.getElementById(id); };
+  var inv = $("id_invitation"), q = $("q"), results = $("results");
+  var picker = $("picker"), chosen = $("chosen"), chosenName = $("chosen-name");
+  var name = $("id_attendee_name"), rank = $("id_attendee_rank"), matra = $("id_attendee_matra");
+  var uo = $("id_attendee_unit_org"), reason = $("id_absence_reason");
+  var timer = null;
+
+  function status() {
+    var r = form.querySelector("input[name=attendance_status]:checked");
+    return r ? r.value : "";
+  }
+
+  function render() {
+    var s = status();
+    $("blk-person").hidden = !(s === "hadir" || s === "diwakilkan");
+    $("blk-wakil").hidden = s !== "diwakilkan";
+    $("blk-reason").hidden = !(s === "diwakilkan" || s === "tidak_hadir");
+    $("person-title").textContent = s === "diwakilkan" ? "Data wakil" : "Data pemegang jabatan";
+    $("person-hint").hidden = s !== "hadir";
+    reason.previousElementSibling.textContent = s === "tidak_hadir"
+      ? "Alasan pejabat tidak hadir (opsional)" : "Alasan pejabat tidak hadir";
+    $("fld-uo-other").hidden = !(s === "diwakilkan" && uo.value && uo.value === form.dataset.uoOther);
+  }
+
+  function search() {
+    fetch(form.dataset.searchUrl + "?q=" + encodeURIComponent(q.value))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        results.innerHTML = "";
+        if (!data.results.length) {
+          var li = document.createElement("li");
+          li.style.padding = "10px 12px";
+          li.textContent = "Tidak ada jabatan yang cocok atau tersedia.";
+          results.appendChild(li);
+        }
+        data.results.forEach(function (item) {
+          var li = document.createElement("li"), b = document.createElement("button"), sm = document.createElement("small");
+          b.type = "button";
+          b.textContent = item.name;      // textContent: aman dari injeksi HTML
+          sm.textContent = item.uo;
+          b.appendChild(sm);
+          b.addEventListener("click", function () { choose(item); });
+          li.appendChild(b);
+          results.appendChild(li);
+        });
+        results.hidden = false;
+      });
+  }
+
+  function prefill() {
+    if (!inv.value || status() !== "hadir") return;
+    fetch(form.dataset.detailUrl.replace("00000000-0000-0000-0000-000000000000", inv.value))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        name.value = d.name; rank.value = d.rank; matra.value = d.matra;
+      });
+  }
+
+  function choose(item) {
+    inv.value = item.id;
+    chosenName.textContent = item.name;
+    picker.hidden = true; chosen.hidden = false; results.hidden = true;
+    prefill();
+  }
+
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+  q.addEventListener("focus", search);
+  $("change").addEventListener("click", function () {
+    inv.value = ""; chosen.hidden = true; picker.hidden = false; q.value = ""; q.focus(); search();
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "attendance_status") {
+      if (status() === "diwakilkan") { name.value = ""; rank.value = ""; matra.value = ""; }
+      else if (status() === "hadir") { prefill(); }
+    }
+    render();
+  });
+  render();
+})();
+</script>
+{% endblock %}
