@@ -1,0 +1,31 @@
+{% extends "registrations/base.html" %}
+{% block title %}Verifikasi OTP{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Masukkan kode OTP</h1>
+  <p class="muted">Kode 6 angka dikirim ke WhatsApp <strong>{{ masked_phone }}</strong> dan email <strong>{{ masked_email }}</strong>.
+     Berlaku {{ otp_minutes }} menit sejak dikirim.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "registrations/_field.html" with field=form.code %}
+    <button type="submit" class="btn">Verifikasi</button>
+  </form>
+</div>
+<div class="card">
+  <p class="muted">Belum menerima kode?</p>
+  <form method="post" action="{% url 'registrations:resend' reg.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn secondary" id="resend" data-wait="{{ cooldown }}">Kirim ulang kode</button>
+  </form>
+</div>
+<script>
+(function () {
+  var b = document.getElementById("resend"), wait = parseInt(b.dataset.wait, 10) || 0;
+  function tick() {
+    if (wait > 0) { b.disabled = true; b.textContent = "Kirim ulang kode (" + wait + " dtk)"; wait--; setTimeout(tick, 1000); }
+    else { b.disabled = false; b.textContent = "Kirim ulang kode"; }
+  }
+  tick();
+})();
+</script>
+{% endblock %}
