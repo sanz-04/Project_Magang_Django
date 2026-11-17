@@ -124,6 +124,7 @@ class QRDelivery(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="qr_deliveries")
+    batch_id = models.UUIDField(default=uuid.uuid4, db_index=True)  # satu aksi kirim = satu batch
     kind = models.CharField(max_length=10, choices=Kind.choices)
     channel = models.CharField(max_length=10, choices=Channel.choices)
     destination = models.CharField(max_length=100)  # nomor/email tujuan saat itu
