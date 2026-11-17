@@ -69,7 +69,7 @@ class Registration(models.Model):
                 name="one_active_registration_per_invitation",
             ),
             # "Diwakilkan" wajib punya data wakil lengkap, termasuk UO, dan alasan
-            models.CheckConstraint(
+                       models.CheckConstraint(
                 condition=~Q(attendance_status="diwakilkan")
                 | (
                     ~Q(attendee_name="")
@@ -77,6 +77,7 @@ class Registration(models.Model):
                     & ~Q(attendee_position="")
                     & ~Q(attendee_matra="")
                     & Q(attendee_unit_org__isnull=False)
+                    & ~Q(attendee_email="")
                     & ~Q(absence_reason="")
                 ),
                 name="diwakilkan_requires_complete_data",
