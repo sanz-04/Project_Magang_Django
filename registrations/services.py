@@ -131,6 +131,7 @@ def start_registration(event, data):
         attendee_matra=data.get("attendee_matra", ""),
         attendee_unit_org=data.get("attendee_unit_org"),
         attendee_unit_other=data.get("attendee_unit_other", ""),
+        attendee_email=data.get("attendee_email", ""),
         absence_reason=data.get("absence_reason", ""),
         contact_phone=data["contact_phone"],
         contact_email=data["contact_email"],
