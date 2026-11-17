@@ -27,11 +27,12 @@ class RegistrationForm(forms.Form):
         label="UO", queryset=UnitOrg.objects.all(), required=False, empty_label="- Pilih UO -",
     )
     attendee_unit_other = forms.CharField(label="Nama satuan (UO lainnya)", max_length=100, required=False)
+    attendee_email = forms.EmailField(label="Email wakil", max_length=100, required=False)
     absence_reason = forms.CharField(
         label="Alasan pejabat tidak hadir", required=False, widget=forms.Textarea(attrs={"rows": 3}),
     )
-    contact_phone = forms.CharField(label="Nomor WhatsApp", max_length=20)
-    contact_email = forms.EmailField(label="Email", max_length=100)
+    contact_email = forms.EmailField(label="Email Anda (untuk OTP dan QR)", max_length=100)
+    contact_phone = forms.CharField(label="Nomor HP (untuk konfirmasi)", max_length=20)
 
     def __init__(self, *args, event, **kwargs):
         super().__init__(*args, **kwargs)
@@ -46,7 +47,7 @@ class RegistrationForm(forms.Form):
     def clean_contact_phone(self):
         phone = normalize_phone(self.cleaned_data["contact_phone"])
         if not phone:
-            raise forms.ValidationError("Nomor WhatsApp tidak valid. Contoh: 081234567890.")
+            raise forms.ValidationError("Nomor HP tidak valid. Contoh: 081234567890.")
         return phone
 
     def clean(self):
@@ -63,7 +64,8 @@ class RegistrationForm(forms.Form):
                 data["attendee_matra"] = data.get("attendee_matra") or inv.holder_matra
             if not data.get("attendee_name"):
                 self.add_error("attendee_name", "Nama wajib diisi.")
-            data.update(attendee_position="", attendee_unit_org=None, attendee_unit_other="", absence_reason="")
+            data.update(attendee_position="", attendee_unit_org=None, attendee_unit_other="",
+                        attendee_email="", absence_reason="")
 
         elif status == DIWAKILKAN:
             wajib = {
@@ -72,10 +74,11 @@ class RegistrationForm(forms.Form):
                 "attendee_position": "Jabatan wakil wajib diisi.",
                 "attendee_matra": "Matra wakil wajib dipilih.",
                 "attendee_unit_org": "UO wajib dipilih.",
+                "attendee_email": "Email wakil wajib diisi.",
                 "absence_reason": "Alasan pejabat tidak hadir wajib diisi.",
             }
             for key, pesan in wajib.items():
-                if not data.get(key):
+                if not data.get(key) and key not in self.errors:  # jangan dobel dengan galat format
                     self.add_error(key, pesan)
             uo = data.get("attendee_unit_org")
             if uo and uo.is_other:
@@ -86,7 +89,7 @@ class RegistrationForm(forms.Form):
 
         elif status:  # tidak hadir: tidak ada data orang; alasan opsional
             data.update(attendee_name="", attendee_rank="", attendee_matra="", attendee_position="",
-                        attendee_unit_org=None, attendee_unit_other="")
+                        attendee_unit_org=None, attendee_unit_other="", attendee_email="")
         return data
 
 
