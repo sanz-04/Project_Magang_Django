@@ -33,6 +33,7 @@ class Registration(models.Model):
     attendee_matra = models.CharField(max_length=30, blank=True)
     attendee_unit_org = models.ForeignKey("invitations.UnitOrg", on_delete=models.PROTECT,null=True, blank=True, related_name="registrations",)
     attendee_unit_other = models.CharField(max_length=100, blank=True)  # diisi bila UO = LAINNYA
+    attendee_email = models.EmailField(max_length=100, blank=True)
     absence_reason = models.TextField(blank=True)  # alasan pejabat tidak hadir
 
     # Kontak (menjadi terverifikasi setelah OTP valid)
