@@ -32,10 +32,19 @@ OTP_EXPIRE_MINUTES = config("OTP_EXPIRE_MINUTES", default=5, cast=int)
 OTP_RESEND_COOLDOWN_SECONDS = config("OTP_RESEND_COOLDOWN_SECONDS", default=60, cast=int)
 OTP_MAX_ATTEMPTS = config("OTP_MAX_ATTEMPTS", default=5, cast=int)
 OTP_MAX_SENDS = config("OTP_MAX_SENDS", default=5, cast=int)
+QR_RESEND_COOLDOWN_SECONDS = config("QR_RESEND_COOLDOWN_SECONDS", default=60, cast=int)
+QR_RESEND_MAX_PER_HOUR = config("QR_RESEND_MAX_PER_HOUR", default=3, cast=int)
 
-# Selama pengembangan, email dicetak ke terminal. Ganti dengan SMTP asli saat produksi.
+# Email asli (SMTP). Selama pengembangan biarkan kosong: email dicetak ke terminal.
+# Untuk uji kirim sungguhan, isi di .env: EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend,
+# EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, EMAIL_USE_TLS=True
 EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="no-reply@register-qr.local")
+EMAIL_HOST = config("EMAIL_HOST", default="")
+EMAIL_PORT = config("EMAIL_PORT", default=587, cast=int)
+EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
 
 # Application definition
 
