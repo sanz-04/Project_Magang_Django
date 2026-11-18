@@ -11,6 +11,7 @@ from invitations.excel import build_template_bytes, parse_workbook
 from invitations.forms import ImportForm
 from invitations.importer import apply_import
 from .models import Event
+from registrations.models import Registration
 
 
 @admin.register(Event)
@@ -23,6 +24,15 @@ class EventAdmin(admin.ModelAdmin):
     def import_link(self, obj):
         url = reverse("admin:events_event_import", args=[obj.pk])
         return format_html('<a href="{}">Import dari Excel</a>', url)
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        # Acara molor/diperpanjang: samakan masa berlaku QR yang sudah terbit (QR tidak perlu dikirim ulang)
+        if change and {"end_time", "qr_valid_until"} & set(form.changed_data):
+            n = (Registration.objects.filter(invitation__event=obj).exclude(qr_token="")
+                 .update(qr_expires_at=obj.get_qr_expiry()))
+            if n:
+                self.message_user(request, f"Masa berlaku {n} QR yang sudah terbit ikut diperbarui.")
 
     @admin.display(description="Link pendaftaran")
     def register_link(self, obj):
