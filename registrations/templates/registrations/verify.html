@@ -3,7 +3,7 @@
 {% block content %}
 <div class="card">
   <h1>Masukkan kode OTP</h1>
-  <p class="muted">Kode 6 angka dikirim ke WhatsApp <strong>{{ masked_phone }}</strong> dan email <strong>{{ masked_email }}</strong>.
+  <p class="muted">Kode 6 angka dikirim ke email <strong>{{ masked_email }}</strong>.
      Berlaku {{ otp_minutes }} menit sejak dikirim.</p>
   <form method="post" novalidate>
     {% csrf_token %}
