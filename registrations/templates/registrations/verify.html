@@ -12,7 +12,7 @@
   </form>
 </div>
 <div class="card">
-  <p class="muted">Belum menerima kode?</p>
+  <p class="muted">Belum menerima kode? Periksa Juga folder Spam</p>
   <form method="post" action="{% url 'registrations:resend' reg.id %}">
     {% csrf_token %}
     <button type="submit" class="btn secondary" id="resend" data-wait="{{ cooldown }}">Kirim ulang kode</button>

@@ -15,10 +15,36 @@
     {% endif %}
     <dt>Kode pendaftaran</dt><dd>{{ reg.registration_code }}</dd>
   </dl>
-  {% if reg.attendance_status != "tidak_hadir" %}
-    <p class="muted">Tiket QR untuk masuk ke lokasi akan ditampilkan di halaman ini.</p>
-  {% else %}
+  {% if reg.attendance_status == "tidak_hadir" %}
     <p class="muted">Terima kasih. Ketidakhadiran Anda telah dicatat dan tidak ada tiket yang diterbitkan.</p>
   {% endif %}
 </div>
+
+{% if qr_ready %}
+<div class="card">
+  <h2>Tiket QR</h2>
+  <img class="qr" src="{% url 'registrations:qr_png' reg.id %}" alt="QR tiket {{ reg.registration_code }}" width="340" height="340">
+  <p class="muted">Berlaku sampai {{ reg.qr_expires_at|date:"j F Y, H:i" }} WIB. Tunjukkan QR ini kepada petugas di pintu masuk.
+     Naikkan kecerahan layar agar mudah dipindai.</p>
+  <a class="btn" href="{% url 'registrations:qr_png' reg.id %}?download=1">Unduh QR (PNG)</a>
+</div>
+
+<div class="card">
+  <h2>Pengiriman QR</h2>
+  {% if latest %}
+    <ul class="plain">
+      {% for d in latest %}
+        <li>{{ d.peran }}: {{ d.email }} &mdash; {% if d.sent %}<span class="ok">terkirim</span>{% else %}<span class="bad">gagal</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if reg.attendance_status == "diwakilkan" %}
+    <p class="muted">QR yang sama dikirim ke email Anda dan email wakil. Hanya satu orang yang dapat memakainya untuk masuk.</p>
+  {% endif %}
+  <form method="post" action="{% url 'registrations:resend_qr' reg.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn secondary">Kirim ulang QR ke email</button>
+  </form>
+</div>
+{% endif %}
 {% endblock %}
