@@ -25,7 +25,7 @@
               border-radius:8px; margin-bottom:8px; font-weight:500; cursor:pointer; }
     .choice input { width:auto; }
     .btn { display:block; width:100%; padding:13px; border:0; border-radius:8px; background:var(--accent);
-           color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; }
+           color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer;text-decoration:none; text-align:center; }
     .btn[disabled] { opacity:.5; cursor:not-allowed; }
     .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
     .link { background:none; border:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit; padding:0; }
@@ -40,6 +40,11 @@
     .results small { display:block; color:var(--muted); }
     .chosen { padding:10px 12px; background:#eef5f1; border-radius:8px; margin:0 0 8px; }
     dl { margin:0; } dt { color:var(--muted); font-size:.85rem; } dd { margin:0 0 10px; font-weight:600; }
+        .msg.warning { background:#fff4e0; color:#8a5a00; }
+    .qr { display:block; margin:0 auto 12px; width:100%; max-width:340px; height:auto; image-rendering:pixelated; }
+    ul.plain { list-style:none; margin:0 0 12px; padding:0; }
+    ul.plain li { padding:6px 0; border-bottom:1px solid var(--line); }
+    .ok { color:var(--ok); font-weight:600; } .bad { color:var(--err); font-weight:600; }
     [hidden] { display:none !important; }
   </style>
 </head>
