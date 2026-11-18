@@ -42,16 +42,17 @@
       {% include "registrations/_field.html" with field=form.attendee_position %}
       {% include "registrations/_field.html" with field=form.attendee_unit_org %}
       {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
+      {% include "registrations/_field.html" with field=form.attendee_email hint="QR yang sama akan dikirim ke email Anda dan email wakil. Jika email wakil belum diketahui, tanyakan lebih dulu kepada staf wakil lewat WhatsApp." %}
     </div>
 
     <div id="blk-reason" hidden>
       {% include "registrations/_field.html" with field=form.absence_reason %}
     </div>
 
-    <h2 style="margin-top:20px">3. Kontak untuk OTP</h2>
-    <p class="muted">Kode OTP dikirim ke WhatsApp dan email ini. Keduanya juga dipakai untuk mengirim ulang QR tiket.</p>
-    {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
+    <h2 style="margin-top:20px">3. Kontak Anda</h2>
+    <p class="muted">Kode OTP dikirim ke email Anda. Nomor HP hanya dicatat untuk konfirmasi dan tidak diverifikasi.</p>
     {% include "registrations/_field.html" with field=form.contact_email %}
+    {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
 
     <button type="submit" class="btn">Kirim kode OTP</button>
   </form>
