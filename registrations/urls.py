@@ -10,4 +10,6 @@ urlpatterns = [
     path("verifikasi/<uuid:registration_id>/", views.verify, name="verify"),
     path("verifikasi/<uuid:registration_id>/kirim-ulang/", views.resend, name="resend"),
     path("selesai/<uuid:registration_id>/", views.done, name="done"),
+        path("selesai/<uuid:registration_id>/qr.png", views.qr_png, name="qr_png"),
+    path("selesai/<uuid:registration_id>/kirim-ulang-qr/", views.resend_qr, name="resend_qr"),
 ]
