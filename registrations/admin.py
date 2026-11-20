@@ -10,7 +10,7 @@ class RegistrationAdmin(admin.ModelAdmin):
     list_filter = ("attendance_status", "state", "is_attended", "invitation__event", "attendee_unit_org")
     search_fields = ("registration_code", "invitation__position__name", "attendee_name")
     readonly_fields = ("otp_hash", "qr_token")
-    actions = ["lepas_klaim", "kirim_ulang_qr"]
+    actions = ["lepas_klaim", "kirim_ulang_qr", "batalkan_kehadiran"]
 
     @admin.action(description="Lepas klaim jabatan (jabatan bisa dipilih lagi)")
     def lepas_klaim(self, request, queryset):
@@ -31,6 +31,17 @@ class RegistrationAdmin(admin.ModelAdmin):
                 gagal += 1
         self.message_user(request, f"QR dikirim ulang: {terkirim} berhasil, {gagal} gagal, "
                                    f"{dilewati} dilewati (belum berhak QR).")
+
+    @admin.action(description="Batalkan status hadir (QR bisa dipindai lagi)")
+    def batalkan_kehadiran(self, request, queryset):
+        n = 0
+        for reg in queryset.filter(is_attended=True):
+            reg.is_attended = False
+            reg.attended_at = None
+            reg.save(update_fields=["is_attended", "attended_at", "updated_at"])
+            self.log_change(request, reg, "Status hadir dibatalkan oleh admin (aksi batalkan_kehadiran).")
+            n += 1
+        self.message_user(request, f"Status hadir {n} pendaftaran dibatalkan. Riwayat scan lama tetap tersimpan.")
 
 
 @admin.register(QRDelivery)
