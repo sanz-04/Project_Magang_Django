@@ -12,30 +12,22 @@ class ScanLog(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     registration = models.ForeignKey(
-        "registrations.Registration",
-        on_delete=models.SET_NULL,
-        null=True, blank=True,
-        related_name="scan_logs",
+        "registrations.Registration", on_delete=models.SET_NULL, null=True, blank=True, related_name="scan_logs",
     )
     event = models.ForeignKey(
-        "events.Event",
-        on_delete=models.SET_NULL,
-        null=True, blank=True,
-        related_name="scan_logs",
+        "events.Event", on_delete=models.SET_NULL, null=True, blank=True, related_name="scan_logs"
     )
     scanned_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        related_name="scan_logs",
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="scan_logs",
     )
     scan_time = models.DateTimeField(auto_now_add=True)
     gate_location = models.CharField(max_length=50, blank=True)
     scan_status = models.CharField(max_length=30, choices=ScanStatus.choices)
+    detail = models.CharField(max_length=100, blank=True)  # alasan singkat penolakan (untuk audit)
 
     class Meta:
         ordering = ["-scan_time"]
+        indexes = [models.Index(fields=["event", "scan_time"])]
 
     def __str__(self):
         return f"{self.scan_status} @ {self.scan_time:%Y-%m-%d %H:%M:%S}"
-    
