@@ -1,0 +1,38 @@
+{% extends "scanner/base.html" %}
+{% load static %}
+{% block title %}Scan - {{ event.event_name }}{% endblock %}
+{% block content %}
+<div id="app" data-scan-url="{% url 'scanner:scan_api' event.id %}" data-gate="{{ gate }}" data-auto-hide-ms="2500">
+  {% csrf_token %}
+  <h1>{{ event.event_name }}</h1>
+  <p class="label" style="margin:0 0 12px">Pintu: <span class="mono">{{ gate }}</span> &middot; <a href="{% url 'scanner:index' %}">Ganti</a></p>
+
+  <div class="statbar">
+    <div><div class="label">Sudah hadir</div><div class="num" id="stat-attended">{{ stats.attended }}</div></div>
+    <div><div class="label">Terkonfirmasi</div><div class="num" id="stat-expected">{{ stats.expected }}</div></div>
+  </div>
+
+  <button type="button" class="btn secondary" id="btn-start">Mulai scan</button>
+  <div id="reader" hidden></div>
+  <div id="cam-error" class="msg" hidden></div>
+
+  <div class="panel" style="margin-top:16px">
+    <header>Scan terakhir</header>
+    <ul class="recent" id="recent"><li class="r-none" style="border-left-color:var(--line)">Belum ada scan.</li></ul>
+  </div>
+
+  <div class="overlay" id="overlay" hidden role="alertdialog" aria-live="assertive">
+    <div>
+      <div class="headline" id="ov-headline"></div>
+      <span class="tag" id="ov-badge" hidden>PERWAKILAN</span>
+      <div class="name" id="ov-name"></div>
+      <dl id="ov-details"></dl>
+      <div class="message" id="ov-message"></div>
+      <div class="time" id="ov-time"></div>
+    </div>
+    <button type="button" class="btn" id="ov-next">Scan berikutnya</button>
+  </div>
+</div>
+<script src="{% static 'scanner/html5-qrcode.min.js' %}"></script>
+<script src="{% static 'scanner/scanner.js' %}"></script>
+{% endblock %}

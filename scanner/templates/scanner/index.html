@@ -1,0 +1,33 @@
+{% extends "scanner/base.html" %}
+{% block title %}Pilih acara - Scanner{% endblock %}
+{% block content %}
+<div class="panel">
+  <header>Pilih acara dan pintu</header>
+  <div class="body">
+    {% if rows %}
+    <form id="pick" onsubmit="var r=document.querySelector('input[name=event]:checked'); location.href=r.value+'?gate='+encodeURIComponent(document.getElementById('gate').value); return false;">
+      <div class="field">
+        <label class="label" for="gate">Nama pintu</label>
+        <input type="text" id="gate" name="gate" value="Pintu 1" maxlength="50" required>
+      </div>
+      <table class="grid">
+        <thead><tr><th></th><th>Acara</th><th>Hadir / Terkonfirmasi</th></tr></thead>
+        <tbody>
+        {% for event, stats in rows %}
+          <tr>
+            <td><input type="radio" name="event" value="{% url 'scanner:scan' event.id %}" {% if forloop.first %}checked{% endif %} aria-label="{{ event.event_name }}"></td>
+            <td><strong>{{ event.event_name }}</strong><br><span class="label">{{ event.start_time|date:"j F Y, H:i" }}</span></td>
+            <td class="mono">{{ stats.attended }} / {{ stats.expected }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div style="height:14px"></div>
+      <button type="submit" class="btn">Buka scanner</button>
+    </form>
+    {% else %}
+      <p>Belum ada acara aktif. Minta admin mengubah status acara menjadi <strong>Published</strong> atau <strong>Ongoing</strong>.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

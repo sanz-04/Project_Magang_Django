@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Scanner{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'scanner/scanner.css' %}">
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">PUSINFOLAHTA TNI &middot; SCANNER</span>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'scanner:logout' %}" style="margin:0">{% csrf_token %}
+        <span class="label" style="color:#fff;opacity:.8">{{ user.username }}</span>
+        <button type="submit" class="linkbtn">Keluar</button>
+      </form>
+    {% endif %}
+  </div>
+  <div class="wrap">
+    {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
