@@ -38,7 +38,8 @@ class RegistrationAdmin(admin.ModelAdmin):
         for reg in queryset.filter(is_attended=True):
             reg.is_attended = False
             reg.attended_at = None
-            reg.save(update_fields=["is_attended", "attended_at", "updated_at"])
+            reg.attended_method = ""
+            reg.save(update_fields=["is_attended", "attended_at", "attended_method", "updated_at"])
             self.log_change(request, reg, "Status hadir dibatalkan oleh admin (aksi batalkan_kehadiran).")
             n += 1
         self.message_user(request, f"Status hadir {n} pendaftaran dibatalkan. Riwayat scan lama tetap tersimpan.")
