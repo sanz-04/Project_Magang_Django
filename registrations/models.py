@@ -56,7 +56,8 @@ class Registration(models.Model):
     # Presensi
     is_attended = models.BooleanField(default=False)
     attended_at = models.DateTimeField(null=True, blank=True)
-
+    attended_method = models.CharField(max_length=10, blank=True, choices=[("qr", "QR"), ("manual", "Manual")])
+    
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
