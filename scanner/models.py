@@ -9,6 +9,8 @@ class ScanLog(models.Model):
         ALREADY_SCANNED = "already_scanned_error", "Already Scanned"
         INVALID_TOKEN = "invalid_token_error", "Invalid Token"
         EXPIRED = "expired_error", "Expired"
+        MANUAL = "manual_checkin", "Manual Check-in"
+        MANUAL_UNDO = "manual_checkin_undone", "Manual Check-in Dibatalkan"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     registration = models.ForeignKey(
