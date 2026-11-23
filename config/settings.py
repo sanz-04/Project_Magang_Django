@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "invitations",
     "registrations",
     "scanner",
+    "dashboard",
 ]
 
 MIDDLEWARE = [
