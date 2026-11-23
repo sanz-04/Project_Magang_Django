@@ -12,6 +12,8 @@ from registrations.models import Registration
 from registrations.qr import decode_qr_token, qr_eligible
 from .models import ScanLog
 
+from datetime import timedelta
+
 MAX_TOKEN_LENGTH = 1000
 SUCCESS, ALREADY, INVALID, EXPIRED = "success", "already_used", "invalid", "expired"
 
@@ -117,17 +119,104 @@ def process_scan(event, raw_token, user, gate=""):
 
         info = participant_info(reg)
         if reg.is_attended:
-            first_gate = (ScanLog.objects.filter(registration=reg, scan_status=ScanLog.ScanStatus.SUCCESS)
-                          .order_by("scan_time").values_list("gate_location", flat=True).first() or "")
+            message = "Tiket ini sudah dipakai untuk masuk. Jangan izinkan masuk lagi tanpa konfirmasi panitia."
+            if reg.attended_method == "manual":
+                last = (ScanLog.objects.filter(registration=reg, scan_status=ScanLog.ScanStatus.MANUAL)
+                        .select_related("scanned_by").first())
+                oleh = last.scanned_by.username if last and last.scanned_by else "petugas"
+                first_gate = "Manual"
+                message = (f"Peserta ini sudah dicatat HADIR secara manual oleh {oleh}. "
+                           "Jangan izinkan masuk lagi tanpa konfirmasi panitia.")
+            else:
+                first_gate = (ScanLog.objects.filter(registration=reg, scan_status=ScanLog.ScanStatus.SUCCESS)
+                              .order_by("scan_time").values_list("gate_location", flat=True).first() or "")
             log(ScanLog.ScanStatus.ALREADY_SCANNED, reg, "")
-            return ScanOutcome(ALREADY, HEADLINES[ALREADY],
-                               "Tiket ini sudah dipakai untuk masuk. Jangan izinkan masuk lagi tanpa konfirmasi panitia.",
+            return ScanOutcome(ALREADY, HEADLINES[ALREADY], message,
                                info, fmt_time(reg.attended_at), first_gate, event_stats(event))
 
         reg.is_attended = True
         reg.attended_at = now
-        reg.save(update_fields=["is_attended", "attended_at", "updated_at"])
+        reg.attended_method = "qr"
+        reg.save(update_fields=["is_attended", "attended_at", "attended_method", "updated_at"])
         log(ScanLog.ScanStatus.SUCCESS, reg, "")
         return ScanOutcome(SUCCESS, HEADLINES[SUCCESS],
                            "Perwakilan: periksa identitas wakil." if info["is_representative"] else "",
                            info, fmt_time(now), gate, event_stats(event))
+
+    # ======================= ABSEN MANUAL (MC / petugas ruangan) =======================
+
+MANUAL_REASONS = {
+    "absen_ruangan": "Absen di ruangan (MC)",
+    "qr_tidak_terbaca": "QR tidak terbaca",
+    "tanpa_qr": "Peserta tidak membawa QR / HP mati",
+    "lainnya": "Lainnya",
+}
+MANUAL_GATE = "Manual"
+UNDO_WINDOW = timedelta(minutes=10)
+ACTIVE_EVENT_STATUSES = ("published", "ongoing")
+
+
+@dataclass
+class ManualResult:
+    status: str        # ok | already | not_eligible | not_found | invalid_reason | closed | not_manual | forbidden | window_expired
+    message: str
+    name: str = ""
+    attended_at: str = ""
+
+
+def manual_checkin(event, registration_id, user, reason):
+    """Tandai hadir secara manual. Hanya pendaftaran terkonfirmasi yang akan hadir. Selalu tercatat di ScanLog."""
+    if reason not in MANUAL_REASONS:
+        return ManualResult("invalid_reason", "Pilih alasan absen manual terlebih dahulu.")
+    if event.status not in ACTIVE_EVENT_STATUSES:
+        return ManualResult("closed", "Acara ini tidak aktif. Absen manual tidak dapat dilakukan.")
+    now = timezone.now()
+    with transaction.atomic():
+        reg = (Registration.objects.select_for_update(of=("self",))
+               .select_related("invitation__position", "invitation__event")
+               .filter(pk=registration_id, invitation__event=event).first())
+        if reg is None:
+            return ManualResult("not_found", "Pendaftaran tidak ditemukan di acara ini.")
+        if not qr_eligible(reg):
+            return ManualResult("not_eligible", "Hanya peserta terkonfirmasi yang akan hadir yang dapat diabsen.",
+                                reg.attendee_name)
+        if reg.is_attended:
+            cara = "secara manual" if reg.attended_method == "manual" else "lewat scan QR"
+            return ManualResult("already", f"{reg.attendee_name} sudah tercatat hadir {cara}.",
+                                reg.attendee_name, fmt_time(reg.attended_at))
+        reg.is_attended = True
+        reg.attended_at = now
+        reg.attended_method = "manual"
+        reg.save(update_fields=["is_attended", "attended_at", "attended_method", "updated_at"])
+        ScanLog.objects.create(registration=reg, event=event, scanned_by=user, gate_location=MANUAL_GATE,
+                               scan_status=ScanLog.ScanStatus.MANUAL, detail=f"manual:{reason}")
+        return ManualResult("ok", f"{reg.attendee_name} ditandai hadir.", reg.attendee_name, fmt_time(now))
+
+
+def manual_undo(event, registration_id, user):
+    """Batalkan penandaan manual. Petugas yang menandai hanya dalam 10 menit; super_admin kapan saja."""
+    now = timezone.now()
+    with transaction.atomic():
+        reg = (Registration.objects.select_for_update(of=("self",))
+               .filter(pk=registration_id, invitation__event=event).first())
+        if reg is None:
+            return ManualResult("not_found", "Pendaftaran tidak ditemukan di acara ini.")
+        if not reg.is_attended or reg.attended_method != "manual":
+            return ManualResult("not_manual", "Hanya kehadiran yang dicatat manual yang dapat dibatalkan di sini.",
+                                reg.attendee_name)
+        last = (ScanLog.objects.filter(registration=reg, scan_status=ScanLog.ScanStatus.MANUAL)
+                .order_by("-scan_time").first())
+        is_super = getattr(user, "role", "") == "super_admin"
+        if not is_super:
+            if last is None or last.scanned_by_id != user.id:
+                return ManualResult("forbidden", "Hanya petugas yang menandai yang dapat membatalkan.", reg.attendee_name)
+            if now - last.scan_time > UNDO_WINDOW:
+                return ManualResult("window_expired", "Batas waktu pembatalan (10 menit) sudah lewat. Hubungi admin.",
+                                    reg.attendee_name)
+        reg.is_attended = False
+        reg.attended_at = None
+        reg.attended_method = ""
+        reg.save(update_fields=["is_attended", "attended_at", "attended_method", "updated_at"])
+        ScanLog.objects.create(registration=reg, event=event, scanned_by=user, gate_location=MANUAL_GATE,
+                               scan_status=ScanLog.ScanStatus.MANUAL_UNDO, detail="manual_undo")
+        return ManualResult("ok", f"Penandaan hadir {reg.attendee_name} dibatalkan.", reg.attendee_name)
