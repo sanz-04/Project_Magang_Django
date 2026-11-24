@@ -1,0 +1,71 @@
+<div class="cards">
+  <div class="card">
+    <div class="label"><span>Terkonfirmasi</span></div>
+    <div class="big">{{ s.confirmed }}<small>/ {{ s.total_invitations }} Undangan</small></div>
+    <div class="bar"><i style="width:{{ s.confirm_rate|stringformat:'.1f' }}%"></i></div>
+    <hr>
+    <div class="kv"><span>Tingkat<br>Konfirmasi</span><span class="v mono">{{ s.confirm_rate }}%</span></div>
+    <div class="kv"><span>Rincian</span><span class="v mono">Hadir {{ s.hadir }} &middot; Wakil {{ s.diwakilkan }} &middot; Tidak {{ s.tidak_hadir }}</span></div>
+    {% if s.quota %}<div class="kv"><span>Kuota</span><span class="v mono">{{ s.expected }} / {{ s.quota }} ({{ s.quota_rate }}%)</span></div>{% endif %}
+  </div>
+
+  <div class="card">
+    <div class="label"><span>Sudah hadir</span></div>
+    <div class="big">{{ s.attended }}<small>Personel</small></div>
+    <div class="bar"><i style="width:{{ s.attendance_rate|stringformat:'.1f' }}%"></i></div>
+    <hr>
+    <div class="kv"><span>Tingkat<br>Kedatangan</span><span class="v mono">{{ s.attendance_rate }}%</span></div>
+    <div class="kv"><span>Metode</span><span class="v mono">QR {{ s.methods.qr }} &middot; Manual {{ s.methods.manual }}</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label" style="color:var(--gold-deep)"><span>Belum melapor</span></div>
+    <div class="big gold">{{ s.not_yet }}<small>Personel</small></div>
+    <div class="bar gold"><i style="width:{{ s.not_yet_rate|stringformat:'.1f' }}%"></i></div>
+    <hr>
+    <div class="kv"><span>Menunggu<br>Masuk</span><span class="v mono">{{ s.not_yet_rate }}% Sisa</span></div>
+    <div class="kv"><span>Belum merespons</span><span class="v mono">{{ s.belum_merespons }} undangan</span></div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>Kehadiran Matra</span><b class="mono">{{ s.attended }} HADIR</b></div>
+    {% for b in s.by_matra %}
+    <div class="brow"><div class="top"><span>{{ b.name }}</span><span class="mono">{{ b.attended }} / {{ b.expected }}</span></div>
+      <div class="bar {% cycle 'c0' 'c1' 'c2' 'c3' %}"><i style="width:{{ b.pct|stringformat:'.1f' }}%"></i></div></div>
+    {% empty %}<p class="empty">Belum ada peserta terkonfirmasi.</p>{% endfor %}
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="label"><span>Kehadiran UO</span><b class="mono">{{ s.attended }} HADIR</b></div>
+    {% for b in s.by_uo %}
+    <div class="brow"><div class="top"><span>{{ b.name }}</span><span class="mono">{{ b.attended }} / {{ b.expected }}</span></div>
+      <div class="bar {% cycle 'c0' 'c1' 'c2' 'c3' %}"><i style="width:{{ b.pct|stringformat:'.1f' }}%"></i></div></div>
+    {% empty %}<p class="empty">Belum ada peserta terkonfirmasi.</p>{% endfor %}
+  </div>
+
+  <div class="card">
+    <div class="label"><span>Status pendaftaran</span><b class="mono">{{ s.total_invitations }} UNDANGAN</b></div>
+    <div class="brow"><div class="top"><span>Hadir sendiri</span><span class="mono">{{ s.hadir }}</span></div></div>
+    <div class="brow"><div class="top"><span>Diwakilkan</span><span class="mono">{{ s.diwakilkan }}</span></div></div>
+    <div class="brow"><div class="top"><span>Tidak hadir</span><span class="mono">{{ s.tidak_hadir }}</span></div></div>
+    <div class="brow"><div class="top"><span>Belum merespons</span><span class="mono">{{ s.belum_merespons }}</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>Kedatangan per jam</span></div>
+    {% if s.by_hour %}
+    <div class="hours">{% for h in s.by_hour %}
+      <div class="col"><em>{{ h.count }}</em><i style="height:{{ h.height|stringformat:'.0f' }}%"></i><span>{{ h.hour }}</span></div>{% endfor %}
+    </div>
+    {% else %}<p class="empty">Belum ada kedatangan tercatat.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <div class="label"><span>Per pintu / sumber</span></div>
+    {% for g in s.by_gate %}<div class="kv" style="margin-top:8px"><span>{{ g.gate }}</span><span class="v mono">{{ g.count }}</span></div>
+    {% empty %}<p class="empty">Belum ada kedatangan tercatat.</p>{% endfor %}
+  </div>
+</div>
+<p class="small muted mono" style="margin:0 0 16px">Data per {{ s.updated_at }} WIB</p>

@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dashboard/sovereign.css' %}">
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">PUSINFOLAHTA TNI &middot; DASHBOARD</span>
+    <a href="{% url 'dashboard:index' %}">Acara</a>
+    {% if user.role == "scanner" or user.role == "super_admin" %}<a href="{% url 'scanner:index' %}">Scanner</a>{% endif %}
+    <form method="post" action="{% url 'scanner:logout' %}">{% csrf_token %}
+      <span class="label" style="color:#fff;opacity:.75">{{ user.username }}</span>
+      <button type="submit" class="linkbtn">Keluar</button>
+    </form>
+  </div>
+  <div class="container">
+    {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+  <script src="{% static 'dashboard/dashboard.js' %}"></script>
+</body>
+</html>

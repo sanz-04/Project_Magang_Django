@@ -1,0 +1,24 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Acara - Dashboard{% endblock %}
+{% block content %}
+<div class="pagehead"><div><div class="label crumb">Dashboard</div><h1>Pilih acara</h1>
+  <p class="muted" style="margin:6px 0 0">Setiap acara dihitung sendiri-sendiri. Angka antar acara tidak dijumlahkan.</p></div></div>
+{% if rows %}
+<div class="evgrid">
+  {% for event, m in rows %}
+  <a class="evcard" href="{% url 'dashboard:event' event.id %}">
+    <div class="card">
+      <div class="label"><span>{{ event.get_status_display }}</span><span class="mono">{{ event.start_time|date:"j M Y" }}</span></div>
+      <div style="font-size:16px;font-weight:700;margin:10px 0 2px">{{ event.event_name }}</div>
+      <div class="muted small">{{ event.location|default:"-" }}</div>
+      <div class="big" style="font-size:32px">{{ m.attended }}<small>/ {{ m.expected }} hadir</small></div>
+      <div class="bar"><i style="width:{{ m.rate|stringformat:'.1f' }}%"></i></div>
+      <div class="kv"><span>Terkonfirmasi</span><span class="v mono">{{ m.confirmed }} / {{ m.total }} undangan</span></div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="panel"><div class="body">Belum ada acara yang dipublikasikan.</div></div>
+{% endif %}
+{% endblock %}

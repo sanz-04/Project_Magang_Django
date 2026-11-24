@@ -1,0 +1,85 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ event.event_name }} - Dashboard{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <div class="label crumb"><a href="{% url 'dashboard:index' %}">Dashboard</a> &rsaquo; Acara</div>
+    <h1>{{ event.event_name }}</h1>
+    <p class="muted" style="margin:6px 0 0">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}
+      &middot; <span class="badge">{{ event.get_status_display }}</span></p>
+  </div>
+  <div class="actions">
+    {% if can_export %}
+      <a class="btn outline" href="{% url 'dashboard:export_xlsx' event.id %}">Unduh Excel</a>
+      <a class="btn outline" href="{% url 'dashboard:export_pdf' event.id %}">Unduh PDF</a>
+    {% endif %}
+    {% if can_mark %}<a class="btn olive" href="{% url 'scanner:scan' event.id %}">Buka scanner</a>{% endif %}
+  </div>
+</div>
+
+<div id="summary" data-url="{% url 'dashboard:summary' event.id %}" data-interval="8000">{% include "dashboard/_summary.html" %}</div>
+<p class="status-line" id="poll-status">Diperbarui otomatis setiap 8 detik.</p>
+
+<div class="panel">
+  <header><span>Daftar peserta</span><span class="mono">{{ page.paginator.count }} baris</span></header>
+  <div class="tabs">
+    {% for key, label, n in tabs %}
+      <a class="{% if key == flt %}on{% endif %}" href="?f={{ key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">{{ label }}<span class="n">{{ n }}</span></a>
+    {% endfor %}
+  </div>
+  <form class="tools" method="get">
+    <input type="hidden" name="f" value="{{ flt }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cari nama, pangkat, jabatan, atau UO" aria-label="Cari">
+    <button class="btn olive sm" type="submit">Cari</button>
+    {% if q %}<a class="btn outline sm" href="?f={{ flt }}">Hapus pencarian</a>{% endif %}
+    <a class="btn outline sm" href="{{ here }}">Muat ulang daftar</a>
+    {% if can_mark %}
+      <span style="margin-left:auto" class="label">Alasan absen manual</span>
+      <select id="reason-select" aria-label="Alasan absen manual">{% for k, v in reasons.items %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+    {% endif %}
+  </form>
+
+  <div class="scroll">
+  <table class="grid">
+    <thead><tr><th>No</th><th>Nama / Pangkat</th><th>Jabatan</th><th>UO</th><th>Matra</th><th>Status</th>{% if can_mark %}<th>Aksi</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for r in page %}
+      <tr>
+        <td class="mono">{{ r.order }}</td>
+        <td><strong>{{ r.name|default:"-" }}</strong>{% if r.rank %}<br><span class="muted small">{{ r.rank }}</span>{% endif %}</td>
+        <td>{{ r.position }}{% if r.is_rep %}<br><span class="tag">PERWAKILAN</span> <span class="muted small">mewakili {{ r.represents }}</span>{% endif %}</td>
+        <td>{{ r.uo }}</td>
+        <td>{{ r.matra|default:"-" }}</td>
+        <td><span class="badge {{ r.status }}">{{ r.status_label }}</span>
+          {% if r.attended %}<br><span class="muted small mono">{{ r.attended_at|date:"H:i:s" }} &middot; {% if r.method == "manual" %}manual{% else %}QR{% endif %}{% if r.gate %} &middot; {{ r.gate }}{% endif %}</span>{% endif %}
+          {% if r.kind == "tidak_hadir" and r.reason %}<br><span class="muted small">{{ r.reason }}</span>{% endif %}</td>
+        {% if can_mark %}
+        <td>
+          {% if r.kind == "expected" and not r.attended %}
+            <form method="post" action="{% url 'dashboard:mark' event.id r.reg_id %}" class="js-confirm" data-confirm="Tandai {{ r.name }} sebagai HADIR?">
+              {% csrf_token %}<input type="hidden" name="reason" value="absen_ruangan"><input type="hidden" name="next" value="{{ here }}">
+              <button class="btn sm" type="submit">Tandai hadir</button></form>
+          {% elif r.can_undo %}
+            <form method="post" action="{% url 'dashboard:undo' event.id r.reg_id %}" class="js-confirm" data-confirm="Batalkan penandaan hadir {{ r.name }}?">
+              {% csrf_token %}<input type="hidden" name="next" value="{{ here }}">
+              <button class="btn danger sm" type="submit">Batalkan</button></form>
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="muted" style="padding:24px">Tidak ada data untuk filter ini.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% if page.paginator.num_pages > 1 %}
+  <div class="pager">
+    {% if page.has_previous %}<a class="btn outline sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Sebelumnya</a>{% endif %}
+    <span class="mono">Halaman {{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn outline sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Berikutnya</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
