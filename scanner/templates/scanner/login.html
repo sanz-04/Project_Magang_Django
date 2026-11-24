@@ -1,8 +1,10 @@
-{% extends "scanner/base.html" %}
-{% block title %}Masuk - Scanner{% endblock %}
+{% comment %} {% extends "scanner/base.html" %} {% endcomment %}
+{% comment %} {% block title %}Masuk - Scanner{% endblock %} {% endcomment %}
+{% block title %}Masuk{% endblock %}
+{% block brand %}PUSINFOLAHTA TNI{% endblock %}
 {% block content %}
 <div class="panel">
-  <header>Masuk petugas scanner</header>
+  <header>Masuk petugas</header>
   <div class="body">
     <form method="post">
       {% csrf_token %}
