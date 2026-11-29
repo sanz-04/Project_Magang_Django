@@ -9,9 +9,11 @@
 <body>
   <div class="topbar">
     <span class="brand">PUSINFOLAHTA TNI &middot; SCANNER</span>
-    {% if user.is_authenticated %}
+      {% if user.is_authenticated %}
       <form method="post" action="{% url 'scanner:logout' %}" style="margin:0">{% csrf_token %}
       <span class="brand">{% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}</span>
+      {% endif %}
+      
       {% if user.is_authenticated %}
       <a href="{% url 'dashboard:index' %}" style="color:#fff;margin-right:12px">Dashboard</a>
       <form method="post" action="{% url 'scanner:logout' %}" style="margin:0">{% csrf_token %}
