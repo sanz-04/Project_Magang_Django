@@ -1,34 +1,60 @@
 {% extends "scanner/base.html" %}
-{% block title %}Pilih acara - Scanner{% endblock %}
+{% block title %}Pilih Acara &amp; Pintu{% endblock %}
 {% block content %}
-<div class="panel">
-  <header>Pilih acara dan pintu</header>
+<section class="panel panel-framed">
+  <header class="panel-head">
+    <span>Pilih Acara dan Pintu</span>
+    <span class="badge badge-gold">Operasional</span>
+  </header>
   <div class="body">
     {% if rows %}
-    <form id="pick" onsubmit="var r=document.querySelector('input[name=event]:checked'); location.href=r.value+'?gate='+encodeURIComponent(document.getElementById('gate').value); return false;">
-      <div class="field">
-        <label class="label" for="gate">Nama pintu</label>
-        <input type="text" id="gate" name="gate" value="Pintu 1" maxlength="50" required>
+    <form id="pick" onsubmit="var r=document.querySelector('input[name=event]:checked'); if(!r){return false;} location.href=r.value+'?gate='+encodeURIComponent(document.getElementById('gate').value); return false;">
+      <div class="well">
+        <div class="field" style="margin-bottom:0">
+          <label class="label" for="gate">Nama Pintu / Pos Pemeriksaan <span class="req">*</span></label>
+          <input type="text" id="gate" name="gate" value="Pintu 1" maxlength="50" required>
+        </div>
       </div>
-      <table class="grid">
-        <thead><tr><th></th><th>Acara</th><th>Hadir / Terkonfirmasi</th><th></th></tr></thead>        
-        <tbody>
-        {% for event, stats in rows %}
-          <tr>
-            <td><input type="radio" name="event" value="{% url 'scanner:scan' event.id %}" {% if forloop.first %}checked{% endif %} aria-label="{{ event.event_name }}"></td>
-            <td><strong>{{ event.event_name }}</strong><br><span class="label">{{ event.start_time|date:"j F Y, H:i" }}</span></td>
-            <td class="mono">{{ stats.attended }} / {{ stats.expected }}</td>
-            <td><a href="{% url 'dashboard:event' event.id %}">Dashboard</a></td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-      <div style="height:14px"></div>
-      <button type="submit" class="btn">Buka scanner</button>
+
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th style="width:40px">Pilih</th>
+              <th>Acara</th>
+              <th>Hadir / Terkonfirmasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for event, stats in rows %}
+            <tr>
+              <td>
+                <input type="radio" name="event" value="{% url 'scanner:scan' event.id %}" {% if forloop.first %}checked{% endif %} aria-label="{{ event.event_name }}">
+              </td>
+              <td>
+                <strong class="event-name">{{ event.event_name }}</strong>
+                <div class="label mono event-time">{{ event.start_time|date:"j F Y, H:i" }}</div>
+              </td>
+              <td class="mono stat-cell">{{ stats.attended }} / {{ stats.expected }}</td>
+              <td>
+                <a class="table-link" href="{% url 'dashboard:event' event.id %}">Dashboard</a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Buka Scanner</button>
+      </div>
     </form>
     {% else %}
-      <p>Belum ada acara aktif. Minta admin mengubah status acara menjadi <strong>Published</strong> atau <strong>Ongoing</strong>.</p>
+      <div class="well">
+        <p class="empty-note">Belum ada acara aktif. Minta admin mengubah status acara menjadi <strong>Published</strong> atau <strong>Ongoing</strong>.</p>
+      </div>
     {% endif %}
   </div>
-</div>
+</section>
 {% endblock %}

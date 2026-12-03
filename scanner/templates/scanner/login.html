@@ -1,19 +1,33 @@
-{% comment %} {% extends "scanner/base.html" %} {% endcomment %}
-{% comment %} {% block title %}Masuk - Scanner{% endblock %} {% endcomment %}
-{% block title %}Masuk{% endblock %}
-{% block brand %}PUSINFOLAHTA TNI{% endblock %}
+{% extends "scanner/base.html" %}
+{% block title %}Masuk Petugas{% endblock %}
 {% block content %}
-<div class="panel">
-  <header>Masuk petugas</header>
-  <div class="body">
-    <form method="post">
-      {% csrf_token %}
-      {% if form.non_field_errors %}<div class="msg">{{ form.non_field_errors.0 }}</div>{% endif %}
-      <div class="field"><label class="label" for="id_username">Username</label>{{ form.username }}</div>
-      <div class="field"><label class="label" for="id_password">Kata sandi</label>{{ form.password }}</div>
-      <input type="hidden" name="next" value="{{ next }}">
-      <button type="submit" class="btn">Masuk</button>
-    </form>
-  </div>
+<div class="auth">
+  <section class="panel panel-framed">
+    <header class="panel-head">
+      <span>Masuk Petugas</span>
+      <span class="badge badge-gold">Otentikasi</span>
+    </header>
+    <div class="body">
+      <p class="auth-sub">Masukkan kredensial petugas pemindai untuk mengakses gerbang pemeriksaan acara.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="msg">{{ form.non_field_errors.0 }}</div>
+        {% endif %}
+        <div class="field">
+          <label class="label" for="id_username">Username <span class="req">*</span></label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div class="field">
+          <label class="label" for="id_password">Kata sandi <span class="req">*</span></label>
+          {{ form.password }}
+          {{ form.password.errors }}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn">Masuk</button>
+      </form>
+    </div>
+  </section>
 </div>
 {% endblock %}
