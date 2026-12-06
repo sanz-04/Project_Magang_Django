@@ -1,29 +1,59 @@
 {% extends "registrations/base.html" %}
 {% block title %}Verifikasi OTP{% endblock %}
+{% block brand %}PUSINFOLAHTA TNI &middot; VERIFIKASI OTP{% endblock %}
 {% block content %}
-<div class="card">
-  <h1>Masukkan kode OTP</h1>
-  <p class="muted">Kode 6 angka dikirim ke email <strong>{{ masked_email }}</strong>.
-     Berlaku {{ otp_minutes }} menit sejak dikirim.</p>
-  <form method="post" novalidate>
-    {% csrf_token %}
-    {% include "registrations/_field.html" with field=form.code %}
-    <button type="submit" class="btn">Verifikasi</button>
-  </form>
-</div>
-<div class="card">
-  <p class="muted">Belum menerima kode? Periksa Juga folder Spam</p>
-  <form method="post" action="{% url 'registrations:resend' reg.id %}">
-    {% csrf_token %}
-    <button type="submit" class="btn secondary" id="resend" data-wait="{{ cooldown }}">Kirim ulang kode</button>
-  </form>
-</div>
+<section class="panel panel-framed">
+  <header class="panel-head">
+    <span>Verifikasi Kode OTP</span>
+    <span class="badge badge-gold">Otentikasi</span>
+  </header>
+  <div class="panel-body">
+    <h1>Masukkan Kode OTP</h1>
+    <p class="muted">Masukkan 6 digit kode verifikasi yang dikirim ke alamat email terdaftar untuk mengonfirmasi kehadiran Anda.</p>
+
+    <div class="well">
+      <div class="otp-meta">
+        <span class="otp-meta-label">Tujuan Email</span>
+        <span class="otp-meta-val">{{ masked_email }}</span>
+        <span class="otp-meta-label">Masa Berlaku</span>
+        <span class="otp-meta-val">{{ otp_minutes }} MENIT</span>
+        <span class="otp-meta-label">Status</span>
+        <span class="otp-meta-val">
+          <span class="clearance-badge"><span class="clearance-pip"></span>MENUNGGU VERIFIKASI</span>
+        </span>
+      </div>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="otp-input-wrap">
+        {% include "registrations/_field.html" with field=form.code %}
+      </div>
+      <button type="submit" class="btn">Verifikasi Kode</button>
+    </form>
+  </div>
+</section>
+
+<section class="panel">
+  <header class="panel-head">
+    <span>Pengiriman Ulang Kode</span>
+    <span class="badge badge-gold">Bantuan</span>
+  </header>
+  <div class="panel-body">
+    <p class="muted">Belum menerima kode? Periksa juga folder <strong>Spam</strong> atau <strong>Promosi</strong> pada email Anda sebelum meminta kode baru.</p>
+    <form method="post" action="{% url 'registrations:resend' reg.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn secondary mono" id="resend" data-wait="{{ cooldown }}">Kirim ulang kode</button>
+    </form>
+  </div>
+</section>
+
 <script>
 (function () {
   var b = document.getElementById("resend"), wait = parseInt(b.dataset.wait, 10) || 0;
   function tick() {
-    if (wait > 0) { b.disabled = true; b.textContent = "Kirim ulang kode (" + wait + " dtk)"; wait--; setTimeout(tick, 1000); }
-    else { b.disabled = false; b.textContent = "Kirim ulang kode"; }
+    if (wait > 0) { b.disabled = true; b.textContent = "KIRIM ULANG KODE (" + wait + " DTK)"; wait--; setTimeout(tick, 1000); }
+    else { b.disabled = false; b.textContent = "KIRIM ULANG KODE"; }
   }
   tick();
 })();
