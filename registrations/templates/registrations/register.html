@@ -1,62 +1,104 @@
 {% extends "registrations/base.html" %}
 {% block title %}Pendaftaran - {{ event.event_name }}{% endblock %}
+{% block brand %}PUSINFOLAHTA TNI &middot; PENDAFTARAN KEGIATAN{% endblock %}
 {% block content %}
-<div class="card">
-  <h1>{{ event.event_name }}</h1>
-  <p class="muted">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}</p>
-
-  <form method="post" id="reg-form" novalidate
-        data-search-url="{% url 'registrations:jabatan_search' event.id %}"
-        data-detail-url="{% url 'registrations:jabatan_detail' event.id '00000000-0000-0000-0000-000000000000' %}"
-        data-uo-other="{{ uo_other_id }}">
-    {% csrf_token %}
-
-    <h2>1. Pilih jabatan</h2>
-    {{ form.invitation }}
-    <div id="picker" {% if selected %}hidden{% endif %}>
-      <label for="q">Cari jabatan</label>
-      <input type="search" id="q" placeholder="Ketik nama jabatan atau UO" autocomplete="off">
-      <ul id="results" class="results" hidden></ul>
-    </div>
-    <p id="chosen" class="chosen" {% if not selected %}hidden{% endif %}>
-      Jabatan terpilih: <strong id="chosen-name">{{ selected.position.name }}</strong>
-      <button type="button" id="change" class="link">Ganti</button>
-    </p>
-    {{ form.invitation.errors }}
-
-    <h2 style="margin-top:20px">2. Status kehadiran</h2>
-    {% for radio in form.attendance_status %}
-      <label class="choice">{{ radio.tag }} {{ radio.choice_label }}</label>
-    {% endfor %}
-    {{ form.attendance_status.errors }}
-
-    <div id="blk-person" hidden>
-      <h2 id="person-title" style="margin-top:20px">Data pemegang jabatan</h2>
-      <p class="muted" id="person-hint">Terisi otomatis dari daftar resmi. Ubah jika pemegang jabatan sudah berganti.</p>
-      {% include "registrations/_field.html" with field=form.attendee_name %}
-      {% include "registrations/_field.html" with field=form.attendee_rank %}
-      {% include "registrations/_field.html" with field=form.attendee_matra %}
+<section class="panel panel-framed">
+  <header class="panel-head">
+    <span>Formulir Pendaftaran Kehadiran</span>
+    <span class="badge badge-gold">Protokol Resmi</span>
+  </header>
+  <div class="panel-body">
+    <div class="event-head">
+      <div>
+        <div class="label-caps">Kegiatan</div>
+        <h1>{{ event.event_name }}</h1>
+      </div>
+      <span class="clearance-badge"><span class="clearance-pip"></span>PENDAFTARAN DIBUKA</span>
     </div>
 
-    <div id="blk-wakil" hidden>
-      {% include "registrations/_field.html" with field=form.attendee_position %}
-      {% include "registrations/_field.html" with field=form.attendee_unit_org %}
-      {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
-      {% include "registrations/_field.html" with field=form.attendee_email hint="QR yang sama akan dikirim ke email Anda dan email wakil. Jika email wakil belum diketahui, tanyakan lebih dulu kepada staf wakil lewat WhatsApp." %}
+    <div class="well event-meta">
+      <div class="otp-meta">
+        <span class="otp-meta-label">Waktu</span>
+        <span class="otp-meta-val">{{ event.start_time|date:"j F Y, H:i" }} WIB</span>
+        {% if event.location %}
+          <span class="otp-meta-label">Lokasi</span>
+          <span class="otp-meta-val">{{ event.location }}</span>
+        {% endif %}
+        <span class="otp-meta-label">Status</span>
+        <span class="otp-meta-val">PENDAFTARAN TERBUKA</span>
+      </div>
     </div>
 
-    <div id="blk-reason" hidden>
-      {% include "registrations/_field.html" with field=form.absence_reason %}
-    </div>
+    <form method="post" id="reg-form" novalidate
+          data-search-url="{% url 'registrations:jabatan_search' event.id %}"
+          data-detail-url="{% url 'registrations:jabatan_detail' event.id '00000000-0000-0000-0000-000000000000' %}"
+          data-uo-other="{{ uo_other_id }}">
+      {% csrf_token %}
 
-    <h2 style="margin-top:20px">3. Kontak Anda</h2>
-    <p class="muted">Kode OTP dikirim ke email Anda. Nomor HP hanya dicatat untuk konfirmasi dan tidak diverifikasi.</p>
-    {% include "registrations/_field.html" with field=form.contact_email %}
-    {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
+      <div class="form-section">
+        <div class="section-head"><span class="step-num mono">01</span> Pilih Jabatan</div>
+        {{ form.invitation }}
+        <div id="picker" {% if selected %}hidden{% endif %}>
+          <label for="q">Cari jabatan</label>
+          <input type="search" id="q" placeholder="Ketik nama jabatan atau UO" autocomplete="off">
+          <ul id="results" class="results" hidden></ul>
+        </div>
+        <p id="chosen" class="chosen" {% if not selected %}hidden{% endif %}>
+          <span class="label-caps">Jabatan terpilih</span><br>
+          <strong id="chosen-name">{{ selected.position.name }}</strong>
+          <button type="button" id="change" class="link">Ganti</button>
+        </p>
+        {{ form.invitation.errors }}
+      </div>
 
-    <button type="submit" class="btn">Kirim kode OTP</button>
-  </form>
-</div>
+      <div class="form-section">
+        <div class="section-head"><span class="step-num mono">02</span> Status Kehadiran</div>
+        <div class="choice-group">
+          {% for radio in form.attendance_status %}
+            <label class="choice">{{ radio.tag }} <span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+        {{ form.attendance_status.errors }}
+
+        <div id="blk-person" hidden>
+          <div id="person-title" class="subhead">Data pemegang jabatan</div>
+          <p class="muted" id="person-hint">Terisi otomatis dari daftar resmi. Ubah jika pemegang jabatan sudah berganti.</p>
+          {% include "registrations/_field.html" with field=form.attendee_name %}
+          {% include "registrations/_field.html" with field=form.attendee_rank %}
+          {% include "registrations/_field.html" with field=form.attendee_matra %}
+        </div>
+
+        <div id="blk-wakil" hidden>
+          {% include "registrations/_field.html" with field=form.attendee_position %}
+          {% include "registrations/_field.html" with field=form.attendee_unit_org %}
+          {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
+          {% include "registrations/_field.html" with field=form.attendee_email hint="QR yang sama akan dikirim ke email Anda dan email wakil. Jika email wakil belum diketahui, tanyakan lebih dulu kepada staf wakil lewat WhatsApp." %}
+        </div>
+
+        <div id="blk-reason" hidden>
+          {% include "registrations/_field.html" with field=form.absence_reason %}
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-head"><span class="step-num mono">03</span> Kontak Anda</div>
+        <p class="muted">Kode OTP dikirim ke email Anda. Nomor HP hanya dicatat untuk konfirmasi dan tidak diverifikasi.</p>
+        {% include "registrations/_field.html" with field=form.contact_email %}
+        {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
+      </div>
+
+      <div class="well" style="margin-top:18px;margin-bottom:0">
+        <p class="muted" style="margin:0">
+          Dengan mengirimkan formulir ini, Anda menyetujui pemrosesan data untuk keperluan verifikasi kehadiran dan penerbitan tiket QR.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Kirim Kode OTP</button>
+      </div>
+    </form>
+  </div>
+</section>
 
 <script>
 (function () {

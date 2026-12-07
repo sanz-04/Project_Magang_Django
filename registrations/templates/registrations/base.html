@@ -352,11 +352,98 @@
       text-align: right;
     }
 
+    /* Event header & form sections (halaman pendaftaran) */
+    .event-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .event-head h1 { margin: 2px 0 0; }
+    .event-meta { margin-bottom: 18px; }
+    .event-meta strong { font-weight: 600; }
+
+    .form-section {
+      border-top: 1px solid var(--hairline);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .form-section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .step-num {
+      display: inline-block;
+      padding: 3px 7px;
+      background: var(--olive);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1.2;
+    }
+    .subhead {
+      margin: 18px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+    .choice-group { display: grid; gap: 8px; }
+    .actions { margin-top: 20px; }
+
+    /* Radio 18x18px sesuai spec */
+    .choice input[type=radio] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--olive);
+      border-radius: 50%;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .choice input[type=radio]::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--olive);
+      transform: scale(0);
+      transition: transform .12s ease-in-out;
+    }
+    .choice input[type=radio]:checked::before { transform: scale(1); }
+    .choice input[type=radio]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
     @media (max-width: 600px) {
       .wrap { padding: 14px 12px 24px; }
       .card, .panel-body { padding: 14px; }
       .otp-meta { grid-template-columns: 1fr; }
       .otp-meta-val { text-align: left; }
+      .event-head { flex-direction: column; }
     }
   </style>
 </head>
