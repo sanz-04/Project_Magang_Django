@@ -6,12 +6,14 @@ from django.shortcuts import get_object_or_404
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils.html import format_html
+from django.utils.text import slugify
 
 from invitations.excel import build_template_bytes, parse_workbook
 from invitations.forms import ImportForm
 from invitations.importer import apply_import
 from .models import Event
 from registrations.models import Registration
+from registrations.qr import render_qr_png
 
 
 @admin.register(Event)
@@ -34,10 +36,23 @@ class EventAdmin(admin.ModelAdmin):
             if n:
                 self.message_user(request, f"Masa berlaku {n} QR yang sudah terbit ikut diperbarui.")
 
-    @admin.display(description="Link pendaftaran")
+    @admin.display(description="QR pendaftaran")
     def register_link(self, obj):
-        url = reverse("registrations:register", args=[obj.pk])
-        return format_html('<a href="{0}" target="_blank">{0}</a>', url)
+        reg_url = reverse("registrations:register", args=[obj.pk])
+        qr_url = reverse("admin:events_event_qr", args=[obj.pk])
+        return format_html(
+            '<div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">'
+            '<a href="{0}" target="_blank" title="Buka QR ukuran penuh">'
+            '<img src="{0}" alt="QR Pendaftaran" width="84" height="84" '
+            'style="background:#fff;border-radius:4px;display:block;" /></a>'
+            '<div style="display:flex;gap:8px;white-space:nowrap;font-size:12px;">'
+            '<a href="{0}?download=1">Download QR</a>'
+            '<span>|</span>'
+            '<a href="{1}" target="_blank">Buka link</a>'
+            '</div></div>',
+            qr_url,
+            reg_url,
+        )
 
     @admin.display(description="Dashboard")
     def dashboard_link(self, obj):
@@ -52,8 +67,23 @@ class EventAdmin(admin.ModelAdmin):
                  name="events_event_template"),
             path("<uuid:event_id>/import-undangan/", self.admin_site.admin_view(self.import_view),
                  name="events_event_import"),
+            path("<uuid:event_id>/qr/", self.admin_site.admin_view(self.qr_view),
+                 name="events_event_qr"),
         ]
         return custom + super().get_urls()
+
+    def qr_view(self, request, event_id):
+        event = get_object_or_404(Event, pk=event_id)
+        if not self.has_view_or_change_permission(request, event):
+            raise PermissionDenied
+
+        reg_url = request.build_absolute_uri(reverse("registrations:register", args=[event.pk]))
+        response = HttpResponse(render_qr_png(reg_url), content_type="image/png")
+        response["Cache-Control"] = "no-store"
+        if request.GET.get("download"):
+            filename = slugify(event.event_name) or str(event.pk)
+            response["Content-Disposition"] = f'attachment; filename="qr-pendaftaran-{filename}.png"'
+        return response
 
     def template_view(self, request):
         response = HttpResponse(
