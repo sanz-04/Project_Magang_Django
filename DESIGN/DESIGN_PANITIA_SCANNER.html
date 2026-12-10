@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-fixed": "#0e1f10",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#121f13",
+          "surface-tint": "#506350",
+          "on-secondary-fixed-variant": "#5d4201",
+          "background": "#f6fbf5",
+          "on-tertiary-fixed-variant": "#3c4a3c",
+          "tertiary-fixed-dim": "#bbcbb8",
+          "secondary": "#775a19",
+          "primary-fixed": "#d3e8d0",
+          "on-tertiary": "#ffffff",
+          "surface-container-high": "#e5e9e4",
+          "surface-container-highest": "#dfe4df",
+          "on-primary-fixed-variant": "#394b39",
+          "primary-container": "#2c3e2d",
+          "outline-variant": "#c3c8c0",
+          "on-primary-container": "#94a993",
+          "primary": "#172819",
+          "surface-dim": "#d7dbd6",
+          "secondary-fixed-dim": "#e9c176",
+          "tertiary-fixed": "#d7e7d4",
+          "inverse-on-surface": "#edf2ed",
+          "error-container": "#ffdad6",
+          "error": "#ba1a1a",
+          "secondary-container": "#fed488",
+          "tertiary-container": "#2f3d30",
+          "on-surface-variant": "#434842",
+          "on-tertiary-container": "#98a896",
+          "on-secondary-fixed": "#261900",
+          "surface-container": "#ebefea",
+          "surface-variant": "#dfe4df",
+          "primary-fixed-dim": "#b7ccb5",
+          "surface": "#f6fbf5",
+          "outline": "#747871",
+          "on-surface": "#181d1a",
+          "tertiary": "#1a271b",
+          "on-background": "#181d1a",
+          "surface-container-lowest": "#ffffff",
+          "on-error": "#ffffff",
+          "on-secondary-container": "#785a1a",
+          "secondary-fixed": "#ffdea5",
+          "on-error-container": "#93000a",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#2c322e",
+          "surface-container-low": "#f0f5f0",
+          "surface-bright": "#f6fbf5",
+          "inverse-primary": "#b7ccb5"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "margin-tablet": "2rem",
+          "margin": "3rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem",
+          "space-md": "1rem",
+          "margin-mobile": "1rem",
+          "space-xl": "2.5rem"
+        },
+        "fontFamily": {
+          "code-sm": ["JetBrains Mono"],
+          "label-caps": ["Inter"],
+          "display-lg-mobile": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "headline-md": ["Inter"],
+          "body-sm": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "headline-sm": ["Inter"],
+          "title-md": ["Inter"],
+          "display-lg": ["Inter"],
+          "label-mono": ["JetBrains Mono"],
+          "body-lg": ["Inter"]
+        },
+        "fontSize": {
+          "code-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+          "display-lg-mobile": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600"}],
+          "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+          "body-lg": ["16px", {"lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-background dark:bg-[#0b120c] font-body-md text-on-surface dark:text-[#f1f5f0] antialiased transition-colors duration-300"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/95 dark:bg-[#101911]/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,40,25,0.06)] dark:shadow-[0_1px_8px_rgba(0,0,0,0.5)] border-b border-transparent dark:border-[#283a2a] transition-colors duration-300"><div class="h-20 max-w-[1200px] mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VcjgVWbdRahfsGwZEhk7-KHmpFKw9ccaYjVujwg36TVWDNd3bD6PsxATDBBqnioqMWCUuZZ8iE3W1z7AFXtUIlcINrBkEv0FTnQWBhoaofTYre7846XnUB34P8sMv2-gGyhu55eNOzsj-1XtJRawuVs9qahxSc4L_wcBgdKDFVebg5r1dLNBtG2K6zEYyoPSeQepJF8oTl9cbtktL9GHjRr1qOaTO5Mj81JJkl4KOG"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-wide text-primary dark:text-[#f1f5f0] uppercase leading-tight">PUSINFOLAHTA TNI</span><span class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#9eb09f] tracking-normal uppercase">Sistem Informasi Registrasi Resmi Kegiatan Kedinasan</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-title-md text-title-md rounded-lg shadow-sm"><a class="px-space-md py-space-sm text-on-surface-variant dark:text-[#9eb09f] hover:text-on-surface dark:hover:text-[#f1f5f0] hover:bg-surface-container-high dark:hover:bg-[#1a271c] transition-colors font-body-md text-body-md rounded-lg" data-path="beranda-informasi" href="#">Beranda / Informasi</a><a class="px-space-md py-space-sm text-on-surface-variant dark:text-[#9eb09f] hover:text-on-surface dark:hover:text-[#f1f5f0] hover:bg-surface-container-high dark:hover:bg-[#1a271c] transition-colors font-body-md text-body-md rounded-lg" data-path="formulir-registrasi" href="#">Formulir Registrasi</a><a class="px-space-md py-space-sm text-on-surface-variant dark:text-[#9eb09f] hover:text-on-surface dark:hover:text-[#f1f5f0] hover:bg-surface-container-high dark:hover:bg-[#1a271c] transition-colors font-body-md text-body-md rounded-lg" data-path="cek-tiket-qr-code" href="#">Cek Tiket / QR Code</a><a class="px-space-md py-space-sm text-on-surface-variant dark:text-[#9eb09f] hover:text-on-surface dark:hover:text-[#f1f5f0] hover:bg-surface-container-high dark:hover:bg-[#1a271c] transition-colors font-body-md text-body-md rounded-lg" data-path="dasbor-panitia-scanner" href="#">Dasbor Panitia &amp; Scanner</a></nav><div class="flex items-center gap-space-md shrink-0"><div class="hidden lg:flex items-center gap-space-xs bg-surface-container-low dark:bg-[#152116] border border-transparent dark:border-[#283a2a] px-space-md py-space-xs rounded-lg transition-colors"><span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span><span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f] uppercase">Portal Resmi Kedinasan RI • Terenkripsi SSL/TLS</span></div><button aria-label="Toggle Dark Mode" class="inline-flex items-center gap-1.5 px-space-md py-space-sm bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-on-surface dark:text-[#f1f5f0] border border-outline-variant/50 dark:border-[#344c36] font-label-caps text-label-caps uppercase rounded-lg transition-all shadow-sm" id="themeToggleBtn" type="button"><span class="material-symbols-outlined text-base text-secondary dark:text-secondary-fixed" id="themeIcon">dark_mode</span><span id="themeLabel">MODE GELAP</span></button><a class="inline-flex items-center justify-center px-space-md py-space-sm bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container font-label-caps text-label-caps uppercase rounded-lg transition-colors shadow-[0_1px_4px_rgba(23,40,25,0.08)]" data-path="login-admin-panitia" href="#">Akses Admin / Panitia</a></div></div></header><main class="w-full pt-20 bg-background dark:bg-[#0b120c] min-h-[calc(100vh-18rem)] transition-colors duration-300"><div class="flex flex-col w-full">
+<!-- Command Center Header Strip -->
+<section class="w-full bg-primary dark:bg-[#101911] text-on-primary shadow-md border-b dark:border-[#283a2a] transition-colors duration-300">
+<div class="max-w-[1200px] mx-auto px-gutter py-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-space-xs py-0.5 rounded bg-secondary text-on-secondary font-label-mono text-label-mono uppercase tracking-wider">GATE A - UTAMA</span>
+<span class="text-on-primary-container dark:text-[#839684] font-label-mono text-label-mono">•</span>
+<span class="text-on-primary-container dark:text-[#9eb09f] font-label-mono text-label-mono uppercase">POS KENDALI FISIK MABES TNI</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-primary dark:text-[#f1f5f0] tracking-tight">Pusat Kendali Kehadiran &amp; Scanner Meja Registrasi Fisik</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container dark:text-[#9eb09f]">Simposium &amp; Latma Siber TNI TA 2025 • Lokasi Meja: Gate A Utama (Auditorium Soedirman)</p>
+</div>
+<!-- System & Link Connectivity Badge Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm bg-primary-container dark:bg-[#152116] border border-transparent dark:border-[#283a2a] p-space-sm rounded-lg shadow-inner">
+<div class="flex items-center gap-space-xs px-space-sm py-1 bg-tertiary-container dark:bg-[#1a271c] rounded">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-tint animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-on-tertiary dark:text-[#f1f5f0] font-bold">INTRANET MABES TNI</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-primary-container dark:text-[#9eb09f] px-space-xs">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="font-label-mono text-label-mono">ONLINE - SHA256 TERENKRIPSI</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs bg-surface-container-highest/20 dark:bg-surface-container-highest/10 px-space-sm py-1 rounded">
+<span class="font-label-mono text-label-mono text-secondary-fixed">SINKRONISASI REALTIME</span>
+<span class="font-code-sm text-code-sm text-on-primary dark:text-[#f1f5f0] font-bold" id="liveClock">16:04:18 WIB</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Body Operational Canvas -->
+<section class="max-w-[1200px] mx-auto w-full px-gutter py-space-lg flex flex-col gap-space-lg">
+<!-- 4 Key Metric Overview Cards (KPI) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Total Pendaftar -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-transparent dark:border-[#283a2a] p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant dark:text-[#9eb09f] uppercase">Total Registrasi</span>
+<span class="material-symbols-outlined text-on-surface-variant dark:text-[#9eb09f] text-base">assignment_ind</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary dark:text-[#f1f5f0] font-bold">450</span>
+<span class="font-title-md text-title-md text-on-surface-variant dark:text-[#839684]">/ 500 Kuota</span>
+</div>
+<div class="mt-space-sm">
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-2 rounded-full overflow-hidden">
+<div class="bg-primary dark:bg-primary-fixed-dim h-full rounded-full" style="width: 90%"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#839684]">Kapasitas Alokasi</span>
+<span class="font-code-sm text-code-sm text-primary dark:text-primary-fixed font-bold">90.0% Terisi</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Sudah Check-In Fisik -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-transparent dark:border-[#283a2a] p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-primary dark:text-primary-fixed font-bold uppercase">Sudah Hadir Fisik</span>
+<span class="material-symbols-outlined text-surface-tint text-base" style='font-variation-settings: "FILL" 1;'>check_circle</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary dark:text-[#f1f5f0] font-bold" id="checkedInCount">328</span>
+<span class="font-title-md text-title-md text-on-surface-variant dark:text-[#839684]">Personel</span>
+</div>
+<div class="mt-space-sm">
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-2 rounded-full overflow-hidden">
+<div class="bg-surface-tint h-full rounded-full transition-all duration-500" style="width: 72.8%"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#839684]">Tingkat Kedatangan</span>
+<span class="font-code-sm text-code-sm text-surface-tint font-bold">72.8% Terkonfirmasi</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Belum Hadir -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-transparent dark:border-[#283a2a] p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-secondary dark:text-secondary-fixed uppercase font-bold">Belum Melapor</span>
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-base">pending_actions</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-secondary dark:text-secondary-fixed font-bold" id="pendingCount">122</span>
+<span class="font-title-md text-title-md text-on-surface-variant dark:text-[#839684]">Personel</span>
+</div>
+<div class="mt-space-sm">
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-2 rounded-full overflow-hidden">
+<div class="bg-secondary dark:bg-secondary-fixed-dim h-full rounded-full" style="width: 27.2%"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#839684]">Menunggu Masuk Gate</span>
+<span class="font-code-sm text-code-sm text-secondary dark:text-secondary-fixed font-bold">27.2% Sisa</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Distribusi Matra Kehadiran -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-transparent dark:border-[#283a2a] p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface dark:text-[#f1f5f0] uppercase">Kehadiran Matra</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f]">328 HADIR</span>
+</div>
+<div class="flex flex-col gap-1.5 text-xs">
+<!-- AD -->
+<div>
+<div class="flex justify-between font-label-mono text-[10px] text-on-surface-variant dark:text-[#9eb09f] mb-0.5">
+<span>TNI AD</span>
+<span class="font-bold text-on-surface dark:text-[#f1f5f0]">140 / 180</span>
+</div>
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container dark:bg-primary-fixed-dim h-full rounded-full" style="width: 77.7%"></div>
+</div>
+</div>
+<!-- AL -->
+<div>
+<div class="flex justify-between font-label-mono text-[10px] text-on-surface-variant dark:text-[#9eb09f] mb-0.5">
+<span>TNI AL</span>
+<span class="font-bold text-on-surface dark:text-[#f1f5f0]">95 / 130</span>
+</div>
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-1.5 rounded-full overflow-hidden">
+<div class="bg-surface-tint h-full rounded-full" style="width: 73.0%"></div>
+</div>
+</div>
+<!-- AU -->
+<div>
+<div class="flex justify-between font-label-mono text-[10px] text-on-surface-variant dark:text-[#9eb09f] mb-0.5">
+<span>TNI AU</span>
+<span class="font-bold text-on-surface dark:text-[#f1f5f0]">68 / 100</span>
+</div>
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary dark:bg-secondary-fixed-dim h-full rounded-full" style="width: 68.0%"></div>
+</div>
+</div>
+<!-- Kemhan / Mabes -->
+<div>
+<div class="flex justify-between font-label-mono text-[10px] text-on-surface-variant dark:text-[#9eb09f] mb-0.5">
+<span>MABES / KEMHAN</span>
+<span class="font-bold text-on-surface dark:text-[#f1f5f0]">25 / 40</span>
+</div>
+<div class="w-full bg-surface-container dark:bg-[#283a2a] h-1.5 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 62.5%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 2-Panel Split Console -->
+<div class="flex flex-col gap-space-lg w-full"><div class="bg-primary dark:bg-[#101911] rounded-xl overflow-hidden shadow-2xl flex flex-col border border-primary-container dark:border-[#283a2a] transition-colors"><div class="bg-primary-container dark:bg-[#152116] px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm text-on-primary"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed animate-ping"></span><span class="font-label-caps text-label-caps uppercase text-secondary-fixed font-bold tracking-wider">KAMERA SCANNER OPTIK AKTIF</span></div><span class="hidden sm:inline-block text-on-primary-container font-label-mono text-xs">|</span><span class="font-code-sm text-code-sm text-primary-fixed-dim hidden sm:inline-block">SENSOR LENSA GATE-A (60FPS HDR)</span></div><div class="flex items-center gap-space-xs font-label-mono text-[11px]"><span class="px-2 py-0.5 rounded bg-surface-tint/30 text-primary-fixed border border-surface-tint/40 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-surface-tint"></span>AI AUTO-TARGETING AKTIF</span><span class="hidden md:inline-flex px-2 py-0.5 rounded bg-surface-container-highest/20 text-on-primary-container">LATENSI: 12ms</span></div></div><div class="relative bg-[#0c160e] w-full min-h-[460px] lg:min-h-[520px] flex items-center justify-center p-space-lg overflow-hidden select-none"><div class="absolute inset-0 opacity-20 flex items-center justify-center pointer-events-none"><svg class="w-full h-full text-surface-tint" viewbox="0 0 800 500"><circle cx="400" cy="250" fill="none" r="220" stroke="currentColor" stroke-dasharray="6 6" stroke-width="1"></circle><circle cx="400" cy="250" fill="none" r="120" stroke="currentColor" stroke-width="0.75"></circle><circle cx="400" cy="250" fill="none" r="40" stroke="currentColor" stroke-width="0.5"></circle><line stroke="currentColor" stroke-width="0.75" x1="40" x2="760" y1="250" y2="250"></line><line stroke="currentColor" stroke-width="0.75" x1="400" x2="400" y1="30" y2="470"></line><circle cx="400" cy="250" fill="none" r="310" stroke="currentColor" stroke-dasharray="2 8" stroke-width="0.5"></circle></svg></div><div class="absolute top-4 left-6 hidden sm:flex flex-col gap-1 text-[11px] font-code-sm text-on-primary-container pointer-events-none"><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-secondary-fixed">videocam</span> DEV: SONY IMX-OPTICAL MABES</span><span>EXPOSURE: ISO 400 • 1/250s • f/1.8</span><span>FOV: 94° ULTRAWIDE DUAL CALIB</span></div><div class="absolute top-4 right-6 hidden sm:flex flex-col items-end gap-1 text-[11px] font-code-sm text-on-primary-container pointer-events-none"><span class="text-secondary-fixed flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary-fixed"></span> STREAM LOCK: ONLINE</span><span>ENCRYPT: MIL-AES-256 GCM</span><span>FEED: SOEDIRMAN_GATE_A01</span></div><div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center"><span class="absolute top-0 left-0 w-10 h-10 border-t-4 border-l-4 border-secondary-fixed shadow-[0_0_10px_#ffdea5]"></span><span class="absolute top-0 right-0 w-10 h-10 border-t-4 border-r-4 border-secondary-fixed shadow-[0_0_10px_#ffdea5]"></span><span class="absolute bottom-0 left-0 w-10 h-10 border-b-4 border-l-4 border-secondary-fixed shadow-[0_0_10px_#ffdea5]"></span><span class="absolute bottom-0 right-0 w-10 h-10 border-b-4 border-r-4 border-secondary-fixed shadow-[0_0_10px_#ffdea5]"></span><div class="absolute inset-x-3 h-0.5 bg-gradient-to-r from-transparent via-secondary-fixed to-transparent shadow-[0_0_16px_#ffdea5] animate-[bounce_2.5s_infinite]"></div><div class="w-56 h-56 bg-surface-container-lowest/10 backdrop-blur-sm p-4 rounded-lg flex items-center justify-center border border-surface-container-highest/20"><svg class="w-48 h-48 text-on-primary/90" fill="currentColor" viewbox="0 0 100 100"><rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="5" y="5"></rect><rect fill="currentColor" height="14" width="14" x="12" y="12"></rect><rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="67" y="5"></rect><rect fill="currentColor" height="14" width="14" x="74" y="12"></rect><rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="5" y="67"></rect><rect fill="currentColor" height="14" width="14" x="12" y="74"></rect><rect height="6" width="6" x="42" y="8"></rect><rect height="6" width="6" x="52" y="15"></rect><rect height="6" width="6" x="42" y="24"></rect><rect height="6" width="6" x="8" y="42"></rect><rect height="6" width="6" x="22" y="48"></rect><rect height="8" width="8" x="40" y="40"></rect><rect height="6" width="6" x="56" y="44"></rect><rect height="6" width="6" x="70" y="40"></rect><rect height="6" width="6" x="85" y="48"></rect><rect height="6" width="6" x="45" y="60"></rect><rect height="8" width="8" x="60" y="68"></rect><rect height="6" width="6" x="75" y="75"></rect><rect height="6" width="6" x="40" y="85"></rect><rect height="6" width="6" x="55" y="82"></rect><rect height="6" width="6" x="85" y="88"></rect></svg></div><span class="absolute top-2 text-[10px] font-label-mono text-secondary-fixed uppercase tracking-widest bg-primary/80 px-2 py-0.5 rounded border border-secondary-fixed/40">ARAHKAN QR KEDINASAN</span><span class="absolute bottom-2 text-[10px] font-code-sm text-primary-fixed-dim tracking-wider bg-primary/80 px-2 py-0.5 rounded">AUTO-SCANNER SHA-256 STANDBY</span></div><div class="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between text-on-primary-container font-label-mono text-xs bg-primary/70 backdrop-blur-md px- space-md py-1.5 rounded-lg border border-surface-container-highest/10"><span class="flex items-center gap-1.5"><span class="w-2 h-2 bg-surface-tint rounded-full animate-pulse"></span>DETEKSI FRAME: 100% KALIBRASI TERVALIDASI</span><div class="flex items-center gap-space-md"><span class="text-secondary-fixed">FPS: 60.0 STABLE</span><span>RESOLUSI: 1080P FHD (OPTICAL ZOOM 1.0X)</span></div></div></div><div class="p-space-md bg-primary-container dark:bg-[#152116] flex flex-wrap items-center justify-between gap-space-sm text-on-primary border-t border-primary dark:border-[#283a2a] transition-colors"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary-fixed text-base">tune</span><span class="font-label-caps text-label-caps uppercase text-on-primary-container dark:text-[#9eb09f]">KONTROL OP-SCANNER</span></div><div class="flex flex-wrap items-center gap-space-xs"><button class="flex items-center justify-center gap-1.5 py-2 px-space-md rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 transition-colors font-label-caps text-label-caps text-center text-on-primary" id="rescanBtn"><span class="material-symbols-outlined text-base">refresh</span>Pindai Ulang</button><button class="flex items-center justify-center gap-1.5 py-2 px-space-md rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 transition-colors font-label-caps text-label-caps text-center text-on-primary" id="switchCamBtn"><span class="material-symbols-outlined text-base">switch_camera</span>Ganti Kamera</button><button class="flex items-center justify-center gap-1.5 py-2 px-space-md rounded bg-surface-container-highest/20 hover:bg-surface-container-highest/30 transition-colors font-label-caps text-label-caps text-center text-on-primary" id="flashToggleBtn"><span class="material-symbols-outlined text-base">flashlight_on</span>Flash Lampu</button><button class="flex items-center justify-center gap-1.5 py-2 px-space-md rounded bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container transition-colors font-label-caps text-label-caps text-center shadow-sm" id="soundToggleBtn"><span class="material-symbols-outlined text-base">volume_up</span>Beep Aktif</button></div></div></div><div class="bg-surface-container-lowest dark:bg-[#152116] p-space-lg rounded-xl shadow-sm border border-surface-container dark:border-[#283a2a] flex flex-col gap-space-md transition-colors"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs border-b border-surface-container-high dark:border-[#283a2a] pb-space-sm"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded bg-primary dark:bg-[#1a271c] text-on-primary flex items-center justify-center border border-transparent dark:border-[#344c36]"><span class="material-symbols-outlined text-lg text-secondary-fixed">badge</span></div><div><h2 class="font-headline-sm text-headline-sm text-primary dark:text-[#f1f5f0] font-bold">IDENTITAS PETUGAS MEJA REGISTRASI / OPERATOR ON DUTY</h2><p class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#9eb09f]">Sistem Validasi dan Otorisasi Petugas Pos Kendali Gate A Mabes TNI</p></div></div><div class="flex items-center gap-space-xs"><span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-tint/20 text-surface-tint font-label-caps text-label-caps font-bold uppercase"><span class="w-2 h-2 rounded-full bg-surface-tint animate-pulse"></span>SIAGA OPERASIONAL (ACTIVE DUTY)</span></div></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center"><div class="lg:col-span-4 flex items-center gap-space-md p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-xl border border-surface-container dark:border-[#283a2a]"><div class="relative w-20 h-20 rounded-xl bg-primary dark:bg-[#1a271c] text-on-primary flex items-center justify-center overflow-hidden shrink-0 shadow-md border-2 border-secondary"><span class="material-symbols-outlined text-4xl text-secondary-fixed">military_tech</span><span class="absolute bottom-0 inset-x-0 bg-primary/90 dark:bg-[#101911]/90 text-center font-label-caps text-[9px] py-0.5 text-secondary-fixed">TNI AD</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-1 mb-0.5"><span class="px-1.5 py-0.5 rounded bg-secondary text-on-secondary font-label-mono text-[9px] uppercase font-bold">PERWIRA JAGA</span><span class="text-surface-tint font-bold text-xs">★</span></div><h3 class="font-title-md text-title-md text-primary dark:text-[#f1f5f0] font-bold leading-tight">Mayor Inf. Raden Aryo Prasetyo, S.T., M.Sc.</h3><p class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f] mt-0.5">NRP 11080192840986</p><p class="font-body-sm text-body-sm text-primary dark:text-primary-fixed-dim font-medium">Mayor Infanteri • Satuan Siber TNI</p></div></div><div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-space-sm"><div class="p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-lg border border-surface-container dark:border-[#283a2a]"><span class="font-label-caps text-[10px] text-on-surface-variant dark:text-[#9eb09f] uppercase block mb-0.5">Jabatan / Penugasan</span><span class="font-title-md text-body-md text-on-surface dark:text-[#f1f5f0] font-semibold leading-snug block">Perwira Koordinator Scanner &amp; Meja Registrasi</span></div><div class="p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-lg border border-surface-container dark:border-[#283a2a]"><span class="font-label-caps text-[10px] text-on-surface-variant dark:text-[#9eb09f] uppercase block mb-0.5">Pos Jaga / Stasiun Meja</span><span class="font-title-md text-body-md text-on-surface dark:text-[#f1f5f0] font-semibold leading-snug block">Gate A - Utama (Auditorium Soedirman)</span></div><div class="p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-lg border border-surface-container dark:border-[#283a2a]"><span class="font-label-caps text-[10px] text-on-surface-variant dark:text-[#9eb09f] uppercase block mb-0.5">Sesi Kredensial Aktif</span><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-surface-tint"></span><span class="font-code-sm text-code-sm text-surface-tint font-bold">Satkomlek TNI / Clearance Lv. 1</span></div></div><div class="p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-lg border border-surface-container dark:border-[#283a2a]"><span class="font-label-caps text-[10px] text-on-surface-variant dark:text-[#9eb09f] uppercase block mb-0.5">PIN Token Otentikasi</span><span class="font-code-sm text-code-sm text-primary dark:text-secondary-fixed font-bold tracking-wider">SEC-AUTH-88942-OK</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-xs justify-center"><button class="w-full py-2.5 px-space-md bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container font-label-caps text-label-caps uppercase rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm font-bold" onclick="showToast('Proses verifikasi serah terima tugas penjagaan dibuka.')"><span class="material-symbols-outlined text-sm">published_with_changes</span>Ganti Petugas / Shift</button><button class="w-full py-2 px-space-md bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-on-surface dark:text-[#f1f5f0] border border-transparent dark:border-[#283a2a] font-label-caps text-label-caps uppercase rounded-lg transition-colors flex items-center justify-center gap-1.5 text-xs" onclick="showToast('Kredensial Petugas telah divalidasi ke Mabes TNI.')"><span class="material-symbols-outlined text-sm">verified</span>Validasi Otentikasi</button></div></div></div></div>
+</section>
+<!-- Personel Detail Modal Dialog (Hidden by Default) -->
+<div class="fixed inset-0 z-50 bg-primary/60 dark:bg-black/80 backdrop-blur-sm hidden items-center justify-center p-space-md" id="detailModal">
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-transparent dark:border-[#283a2a] rounded-xl max-w-lg w-full overflow-hidden shadow-2xl">
+<!-- Modal Header -->
+<div class="bg-primary dark:bg-[#101911] text-on-primary px-space-md py-space-sm flex items-center justify-between border-b dark:border-[#283a2a]">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">shield</span>
+<span class="font-headline-sm text-headline-sm text-on-primary dark:text-[#f1f5f0] font-bold">Verifikasi Kredensial Prajurit</span>
+</div>
+<button class="text-on-primary hover:text-secondary-fixed transition-colors" onclick="closeDetailModal()">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md p-space-sm bg-surface-container-low dark:bg-[#101911] rounded-lg border border-transparent dark:border-[#283a2a]">
+<div class="w-14 h-14 rounded-lg bg-primary dark:bg-[#1a271c] text-on-primary flex items-center justify-center font-headline-md text-headline-md shrink-0 border border-transparent dark:border-[#344c36]">
+<span class="material-symbols-outlined text-2xl">military_tech</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-primary dark:text-[#f1f5f0] font-bold" id="modalNama">Nama Personel</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f]" id="modalNrp">NRP 000000000</span>
+<span class="font-body-sm text-body-sm text-on-surface dark:text-[#f1f5f0]" id="modalKesatuan">Kesatuan / Satker</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm font-label-mono text-body-sm">
+<div class="p-space-xs bg-surface-container dark:bg-[#1a271c] rounded">
+<span class="text-on-surface-variant dark:text-[#9eb09f] text-[11px] block">STATUS GATE</span>
+<span class="font-bold text-primary dark:text-primary-fixed" id="modalStatus">HADIR</span>
+</div>
+<div class="p-space-xs bg-surface-container dark:bg-[#1a271c] rounded">
+<span class="text-on-surface-variant dark:text-[#9eb09f] text-[11px] block">WAKTU CHECK-IN</span>
+<span class="font-bold text-on-surface dark:text-[#f1f5f0]" id="modalWaktu">--:-- WIB</span>
+</div>
+<div class="p-space-xs bg-surface-container dark:bg-[#1a271c] rounded">
+<span class="text-on-surface-variant dark:text-[#9eb09f] text-[11px] block">KLASIFIKASI AKSES</span>
+<span class="font-bold text-surface-tint">DELEGASI RESMI</span>
+</div>
+<div class="p-space-xs bg-surface-container dark:bg-[#1a271c] rounded">
+<span class="text-on-surface-variant dark:text-[#9eb09f] text-[11px] block">SECURITY TOKEN</span>
+<span class="font-bold text-secondary dark:text-secondary-fixed">SHA256-VALID</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-on-surface dark:text-[#f1f5f0] font-label-caps text-label-caps uppercase rounded-lg" onclick="closeDetailModal()">
+            Tutup
+          </button>
+<button class="px-space-md py-2 bg-secondary hover:bg-secondary-container text-on-secondary font-label-caps text-label-caps uppercase rounded-lg flex items-center gap-1" onclick="printCredentialPass()">
+<span class="material-symbols-outlined text-sm">print</span>
+            Cetak Badge Fisik
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Toast / Feedback Notification -->
+<div class="fixed bottom-6 right-6 z-50 bg-primary dark:bg-[#101911] text-on-primary px-space-md py-space-sm rounded-lg shadow-xl hidden items-center gap-space-sm border border-transparent dark:border-[#283a2a]" id="actionToast">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" id="toastIcon">check_circle</span>
+<span class="font-body-sm text-body-sm text-[#f1f5f0]" id="toastMessage">Tindakan berhasil diproses.</span>
+</div>
+<script>
+    // Live Clock Simulation
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const el = document.getElementById('liveClock');
+      if (el) {
+        el.textContent = `${hours}:${minutes}:${seconds} WIB`;
+      }
+    }
+    setInterval(updateClock, 1000);
+
+    // Audio & Scanner Controls Mock
+    let soundEnabled = true;
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener('click', function() {
+        soundEnabled = !soundEnabled;
+        this.innerHTML = soundEnabled 
+          ? `<span class="material-symbols-outlined text-sm">volume_up</span> Beep Aktif`
+          : `<span class="material-symbols-outlined text-sm">volume_off</span> Senyap`;
+        showToast(soundEnabled ? 'Notifikasi suara pemindai diaktifkan' : 'Notifikasi suara dinonaktifkan');
+      });
+    }
+
+    const switchCamBtn = document.getElementById('switchCamBtn');
+    if (switchCamBtn) {
+      switchCamBtn.addEventListener('click', function() {
+        showToast('Beralih ke Kamera Sekunder (Lensa Meja Gate A-02)');
+      });
+    }
+
+    const rescanBtn = document.getElementById('rescanBtn');
+    if (rescanBtn) {
+      rescanBtn.addEventListener('click', function() {
+        showToast('Sensor laser direset. Arahkan QR Code ke lensa.');
+      });
+    }
+
+    // Manual NRP Search & Verification
+    const manualVerifyBtn = document.getElementById('manualVerifyBtn');
+    const manualNrpInput = document.getElementById('manualNrpInput');
+    if (manualVerifyBtn && manualNrpInput) {
+      manualVerifyBtn.addEventListener('click', function() {
+        const val = manualNrpInput.value.trim();
+        if (!val) {
+          showToast('Masukkan nomor NRP / NIK personel terlebih dahulu!', 'error');
+          return;
+        }
+
+        // Mock verification
+        document.getElementById('recentName').textContent = 'Kapten Chb Bagus Prakoso, S.Kom.';
+        document.getElementById('recentNrp').textContent = `NRP ${val} • PUSINFOLAHTA TNI`;
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')} WIB`;
+        document.getElementById('recentTimestamp').textContent = timeStr;
+
+        showToast(`Verifikasi Manual Berhasil: NRP ${val} telah terkonfirmasi Hadir.`);
+        manualNrpInput.value = '';
+      });
+    }
+
+    // Table Filtering
+    const tableSearchInput = document.getElementById('tableSearchInput');
+    const filterMatra = document.getElementById('filterMatra');
+    const filterStatus = document.getElementById('filterStatus');
+    const rows = document.querySelectorAll('.table-row-item');
+
+    function applyFilters() {
+      const query = tableSearchInput ? tableSearchInput.value.toLowerCase().trim() : '';
+      const matra = filterMatra ? filterMatra.value : 'ALL';
+      const status = filterStatus ? filterStatus.value : 'ALL';
+
+      rows.forEach(row => {
+        const rowSearch = row.getAttribute('data-search') || '';
+        const rowMatra = row.getAttribute('data-matra') || '';
+        const rowStatus = row.getAttribute('data-status') || '';
+
+        const matchQuery = !query || rowSearch.includes(query);
+        const matchMatra = matra === 'ALL' || rowMatra === matra;
+        const matchStatus = status === 'ALL' || rowStatus === status;
+
+        if (matchQuery && matchMatra && matchStatus) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    if (tableSearchInput) tableSearchInput.addEventListener('input', applyFilters);
+    if (filterMatra) filterMatra.addEventListener('change', applyFilters);
+    if (filterStatus) filterStatus.addEventListener('change', applyFilters);
+
+    // Toggle Attendance Status on Row
+    window.toggleAttendance = function(btn) {
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('td:nth-child(5) span');
+      const timeCell = row.querySelector('td:nth-child(4) span');
+      const currentStatus = row.getAttribute('data-status');
+
+      if (currentStatus === 'HADIR') {
+        row.setAttribute('data-status', 'BELUM HADIR');
+        statusCell.className = 'inline-flex items-center px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-caps text-label-caps uppercase font-bold';
+        statusCell.textContent = 'BELUM HADIR';
+        timeCell.textContent = '--:--';
+        timeCell.className = 'font-code-sm text-code-sm text-outline';
+        btn.textContent = 'Check-in';
+        btn.className = 'px-2 py-0.5 rounded bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container font-code-sm text-code-sm uppercase font-bold';
+        showToast('Status personel diubah menjadi BELUM HADIR');
+      } else {
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB`;
+        row.setAttribute('data-status', 'HADIR');
+        statusCell.className = 'inline-flex items-center px-2 py-0.5 rounded bg-surface-tint/20 text-surface-tint font-label-caps text-label-caps uppercase font-bold';
+        statusCell.textContent = 'HADIR';
+        timeCell.textContent = timeStr;
+        timeCell.className = 'font-code-sm text-code-sm text-on-surface font-semibold';
+        btn.textContent = 'Batal';
+        btn.className = 'px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant font-code-sm text-code-sm uppercase';
+        showToast(`Status diperbarui: HADIR pada ${timeStr}`);
+      }
+      applyFilters();
+    };
+
+    // Modal Details
+    window.viewDetail = function(nama, nrp, satker, waktu, status) {
+      document.getElementById('modalNama').textContent = nama;
+      document.getElementById('modalNrp').textContent = `NRP/NIP: ${nrp}`;
+      document.getElementById('modalKesatuan').textContent = satker;
+      document.getElementById('modalWaktu').textContent = waktu;
+      document.getElementById('modalStatus').textContent = status;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDetailModal = function() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.printCredentialPass = function() {
+      showToast('Mengirim perintah cetak Badge ID ke thermal printer Gate A...');
+      closeDetailModal();
+    };
+
+    // Export Excel / CSV & Print Report
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener('click', function() {
+        showToast('Rekapitulasi kehadiran kedinasan (.xlsx) berhasil diunduh.');
+      });
+    }
+
+    const printReportBtn = document.getElementById('printReportBtn');
+    if (printReportBtn) {
+      printReportBtn.addEventListener('click', function() {
+        showToast('Memformat Berita Acara Presensi Kedinasan untuk dicetak...');
+      });
+    }
+
+    // Toast Helper
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('actionToast');
+      const msg = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+
+      if (!toast || !msg) return;
+
+      msg.textContent = message;
+      if (type === 'error') {
+        icon.textContent = 'warning';
+        icon.className = 'material-symbols-outlined text-error text-lg';
+      } else {
+        icon.textContent = 'check_circle';
+        icon.className = 'material-symbols-outlined text-secondary-fixed text-lg';
+      }
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    // Dark Mode Toggle Logic
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        if (themeIcon) themeIcon.textContent = 'light_mode';
+        if (themeLabel) themeLabel.textContent = 'MODE TERANG';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.setAttribute('data-theme', 'light');
+        if (themeIcon) themeIcon.textContent = 'dark_mode';
+        if (themeLabel) themeLabel.textContent = 'MODE GELAP';
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Init Theme from LocalStorage or System Preference
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isCurrentDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isCurrentDark);
+        showToast(!isCurrentDark ? 'Mode Gelap Taktis diaktifkan' : 'Mode Terang diaktifkan');
+      });
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low dark:bg-[#101911] border-t border-transparent dark:border-[#283a2a] mt-space-xl transition-colors duration-300"><div class="max-w-[1200px] mx-auto px-gutter py-space-xl flex flex-col gap-space-lg"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg"><div class="md:col-span-6 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><span class="font-title-md text-title-md text-primary dark:text-[#f1f5f0] uppercase">Markas Besar Tentara Nasional Indonesia</span></div><p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f] max-w-lg">Pusat Informasi dan Pengolahan Data Tentara Nasional Indonesia (Pusinfolahta TNI). Gedung B-3 Mabes TNI, Cilangkap, Jakarta Timur 13870, Daerah Khusus Ibukota Jakarta.</p><div class="flex items-center gap-space-md mt-space-xs"><span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#839684]">SITUASI DATA: RESTRICTED // KEDINASAN</span><span class="font-label-mono text-label-mono text-secondary dark:text-secondary-fixed">KOMINFO COMPLIANT ID-MIL-CERT</span></div></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-on-surface dark:text-[#f1f5f0] uppercase">Protokol &amp; Layanan Siber</span><span class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f]">Pusat Pengendalian Operasi Siber TNI</span><span class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f]">Helpdesk Tiket: (021) 8459-5500</span><span class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f]">Surat Dinas: dukops@pusinfolahta.tni.mil.id</span></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-on-surface dark:text-[#f1f5f0] uppercase">Status Kriptografi Portal</span><div class="p-space-sm bg-surface-container dark:bg-[#152116] border border-transparent dark:border-[#283a2a] rounded-lg transition-colors"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-surface-tint"></span><span class="font-label-mono text-label-mono text-primary dark:text-[#f1f5f0] font-bold">TLS 1.3 / SHA-256 ACTIVE</span></div><p class="font-code-sm text-code-sm text-on-surface-variant dark:text-[#9eb09f] mt-space-xs">Otoritas Sertifikasi Pertahanan Nasional Republik Indonesia</p></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-transparent dark:border-[#283a2a]"><p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f]">© 2025 Pusinfolahta TNI - Markas Besar TNI Cilangkap. Hak Cipta Dilindungi Undang-Undang Republik Indonesia.</p><div class="flex items-center gap-space-md"><span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#839684]">VERIFIKASI ID: ID-MIL-TNI-2025-V2</span></div></div></div></footer>
+</body></html>
