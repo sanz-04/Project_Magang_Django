@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PUSINFOLAHTA TNI — Administrasi Situs</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#98a896",
+            "on-tertiary": "#ffffff",
+            "outline": "#747871",
+            "secondary-fixed-dim": "#e9c176",
+            "on-error": "#ffffff",
+            "surface-dim": "#d7dbd6",
+            "surface-tint": "#506350",
+            "on-secondary-fixed": "#261900",
+            "on-primary-fixed": "#0e1f10",
+            "on-error-container": "#93000a",
+            "tertiary": "#1a271b",
+            "on-tertiary-fixed": "#121f13",
+            "surface-container-highest": "#dfe4df",
+            "background": "#f6fbf5",
+            "on-primary-container": "#94a993",
+            "surface-variant": "#dfe4df",
+            "inverse-primary": "#b7ccb5",
+            "secondary": "#775a19",
+            "on-secondary-fixed-variant": "#5d4201",
+            "inverse-surface": "#2c322e",
+            "on-surface-variant": "#434842",
+            "tertiary-container": "#2f3d30",
+            "surface-container-high": "#e5e9e4",
+            "primary-container": "#2c3e2d",
+            "primary": "#172819",
+            "primary-fixed-dim": "#b7ccb5",
+            "surface-bright": "#f6fbf5",
+            "tertiary-fixed-dim": "#bbcbb8",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#3c4a3c",
+            "secondary-fixed": "#ffdea5",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#d3e8d0",
+            "tertiary-fixed": "#d7e7d4",
+            "on-secondary-container": "#785a1a",
+            "surface": "#f6fbf5",
+            "inverse-on-surface": "#edf2ed",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#394b39",
+            "error": "#ba1a1a",
+            "on-background": "#181d1a",
+            "on-surface": "#181d1a",
+            "surface-container-low": "#f0f5f0",
+            "on-primary": "#ffffff",
+            "secondary-container": "#fed488",
+            "outline-variant": "#c3c8c0",
+            "surface-container": "#ebefea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter-mobile": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "margin": "3rem",
+            "margin-tablet": "2rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "label-caps": ["Inter"],
+            "body-sm": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "display-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "code-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background dark:bg-primary text-on-background dark:text-inverse-on-surface font-body-md text-body-md min-h-screen flex flex-col transition-colors duration-150">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-inverse-primary sticky top-0 z-30 shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3">
+<!-- Brand & Subtitle -->
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded bg-primary-container dark:bg-primary border border-secondary-fixed-dim/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 20px;">shield</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-primary dark:text-on-primary uppercase tracking-wider font-bold">
+            PUSINFOLAHTA TNI — ADMINISTRASI SITUS
+          </div>
+<div class="font-label-caps text-label-caps text-secondary-fixed-dim tracking-widest">
+            SISTEM MANAJEMEN &amp; OTORISASI DATA KEDINASAN
+          </div>
+</div>
+</div>
+<!-- Navigation Links & User Actions -->
+<div class="hidden md:flex items-center space-x-6">
+<nav class="flex items-center space-x-5">
+<a class="text-secondary-fixed dark:text-secondary-fixed font-bold pb-1 font-label-caps text-label-caps" href="#">
+            Beranda
+          </a>
+<a class="text-on-primary-container dark:text-surface-variant hover:text-on-primary dark:hover:text-inverse-on-surface transition-colors duration-150 font-label-caps text-label-caps" href="#">
+            Lihat Situs
+          </a>
+</nav>
+<div class="h-5 w-px bg-outline-variant/30"></div>
+<!-- User Info & Actions -->
+<div class="flex items-center space-x-4">
+<span class="font-label-caps text-label-caps text-secondary-fixed">
+            SELAMAT DATANG, JILLIEL
+          </span>
+<div class="flex items-center space-x-2">
+<a class="px-2.5 py-1 rounded bg-primary-container dark:bg-tertiary-container text-on-primary dark:text-inverse-on-surface hover:bg-tertiary-container dark:hover:bg-primary transition-colors duration-150 font-label-caps text-label-caps border border-outline/40" href="#">
+              LIHAT SITUS
+            </a>
+<a class="px-2.5 py-1 rounded bg-primary-container dark:bg-tertiary-container text-on-primary dark:text-inverse-on-surface hover:bg-tertiary-container dark:hover:bg-primary transition-colors duration-150 font-label-caps text-label-caps border border-outline/40" href="#">
+              GANTI SANDI
+            </a>
+<a class="px-2.5 py-1 rounded bg-secondary text-on-secondary hover:bg-on-secondary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+              Keluar
+            </a>
+</div>
+<!-- Dark Mode Toggle -->
+<button class="flex items-center space-x-1.5 px-3 py-1.5 rounded bg-tertiary-container dark:bg-primary text-secondary-fixed border border-secondary-fixed-dim/40 hover:bg-primary-container transition-colors duration-150 font-label-caps text-label-caps" id="theme-toggle" type="button">
+<span class="material-symbols-outlined" id="theme-icon" style="font-size: 16px;">dark_mode</span>
+<span id="theme-label">MODE GELAP</span>
+</button>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center space-x-1">
+<button class="p-1.5 rounded text-on-primary-container dark:text-surface-variant hover:bg-primary-container dark:hover:bg-tertiary-container hover:text-on-primary transition-colors duration-150" title="Notifikasi" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+</button>
+<button class="p-1.5 rounded text-on-primary-container dark:text-surface-variant hover:bg-primary-container dark:hover:bg-tertiary-container hover:text-on-primary transition-colors duration-150" title="Foto Profil Admin Pusinfolahta TNI" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Theme Toggle -->
+<div class="flex md:hidden items-center space-x-2">
+<button class="p-2 rounded bg-tertiary-container text-secondary-fixed border border-secondary-fixed-dim/40" id="theme-toggle-mobile" type="button">
+<span class="material-symbols-outlined" id="theme-icon-mobile" style="font-size: 18px;">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col w-64 shrink-0 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline p-4 space-y-2">
+<!-- Sidebar Header -->
+<div class="pb-4 mb-2 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-secondary-fixed shrink-0">
+<span class="material-symbols-outlined" style="font-size: 18px;">admin_panel_settings</span>
+</div>
+<div>
+<div class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface font-bold leading-tight">
+              Administrasi Situs
+            </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+              Sistem Registrasi TNI
+            </div>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-primary dark:text-inverse-primary font-bold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low dark:bg-tertiary-container transition-colors duration-150" href="#accounts">
+<span class="material-symbols-outlined" style="font-size: 19px;">manage_accounts</span>
+<span class="font-body-md text-body-md">Accounts</span>
+</a>
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#auth">
+<span class="material-symbols-outlined" style="font-size: 19px;">verified_user</span>
+<span class="font-body-md text-body-md">Autentikasi dan Otorisasi</span>
+</a>
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#events">
+<span class="material-symbols-outlined" style="font-size: 19px;">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#invitations">
+<span class="material-symbols-outlined" style="font-size: 19px;">mail</span>
+<span class="font-body-md text-body-md">Invitations</span>
+</a>
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#registrations">
+<span class="material-symbols-outlined" style="font-size: 19px;">how_to_reg</span>
+<span class="font-body-md text-body-md">Registrations</span>
+</a>
+<a class="flex items-center space-x-3 py-2.5 pr-3 rounded-r text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#scanner">
+<span class="material-symbols-outlined" style="font-size: 19px;">qr_code_scanner</span>
+<span class="font-body-md text-body-md">Scanner</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-8 max-w-[1200px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-6 border-b border-outline-variant dark:border-outline">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background dark:text-inverse-on-surface">
+            Administrasi situs
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-1">
+            Pusat kendali modul data, otorisasi personel, dan pemantauan log aktivitas sistem.
+          </p>
+</div>
+<!-- Encrypted System Status Badge -->
+<div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded bg-surface-container-low dark:bg-tertiary-container border border-secondary-fixed-dim dark:border-secondary self-start sm:self-auto">
+<span class="w-2 h-2 rounded-full bg-primary-container dark:bg-secondary-fixed"></span>
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" style="font-size: 16px;">lock</span>
+<span class="font-label-mono text-label-mono text-on-surface dark:text-inverse-on-surface">
+            SISTEM TERENKRIPSI • AES-256
+          </span>
+</div>
+</div>
+<!-- Two-Column Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Administration Modules (8 cols) -->
+<div class="lg:col-span-8 space-y-5">
+<!-- Module 1: ACCOUNTS -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="accounts">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">manage_accounts</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">ACCOUNTS</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-01</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Pengguna</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Module 2: AUTENTIKASI DAN OTORISASI -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="auth">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">verified_user</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">AUTENTIKASI DAN OTORISASI</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-02</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Grup</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Module 3: EVENTS -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="events">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">event</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">EVENTS</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-03</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Events</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Module 4: INVITATIONS -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="invitations">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">mail</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">INVITATIONS</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-04</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Invitations</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Positions</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">UO</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Module 5: REGISTRATIONS -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="registrations">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">how_to_reg</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">REGISTRATIONS</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-05</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Qr deliverys</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-primary-container dark:bg-tertiary-container text-on-primary dark:text-inverse-on-surface hover:bg-primary transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Lihat</span>
+</a>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Registrations</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>+ Tambah</span>
+</a>
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded border border-primary-container dark:border-outline text-primary-container dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Ubah</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Module 6: SCANNER -->
+<section class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden" id="scanner">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-2.5 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-size: 18px;">qr_code_scanner</span>
+<h2 class="font-label-caps text-label-caps text-on-primary uppercase tracking-wider">SCANNER</h2>
+</div>
+<span class="font-label-mono text-label-mono text-secondary-fixed-dim">MOD-06</span>
+</div>
+<div class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<div class="px-4 py-3 flex items-center justify-between hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline" href="#">Scan logs</a>
+<div class="flex items-center space-x-2">
+<a class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-primary-container dark:bg-tertiary-container text-on-primary dark:text-inverse-on-surface hover:bg-primary transition-colors duration-150 font-label-caps text-label-caps" href="#">
+<span>Lihat</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Recent Actions Panel (4 cols) -->
+<aside class="lg:col-span-4">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden sticky top-24">
+<div class="bg-primary-container dark:bg-tertiary-container px-4 py-3 border-b border-outline-variant dark:border-outline">
+<h2 class="font-headline-sm text-headline-sm text-on-primary">Tindakan terbaru</h2>
+<p class="font-label-caps text-label-caps text-secondary-fixed-dim mt-0.5">Tindakan saya</p>
+</div>
+<ul class="divide-y divide-outline-variant/60 dark:divide-outline/60">
+<!-- Item 1 -->
+<li class="p-4 hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<div class="flex items-start space-x-3">
+<div class="flex items-center space-x-1 mt-0.5 shrink-0">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" style="font-size: 16px;" title="Ubah">edit</span>
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary" style="font-size: 16px;" title="Tambah">add</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline block truncate" href="#">
+                      COBA EVENT 11 -TH 2026
+                    </a>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      Event — ubah &amp; tambah
+                    </span>
+</div>
+</div>
+</li>
+<!-- Item 2 -->
+<li class="p-4 hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<div class="flex items-start space-x-3">
+<div class="flex items-center space-x-1 mt-0.5 shrink-0">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" style="font-size: 16px;" title="Ubah">edit</span>
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary" style="font-size: 16px;" title="Tambah">add</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline block truncate" href="#">
+                      admin
+                    </a>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      Pengguna — ubah &amp; tambah
+                    </span>
+</div>
+</div>
+</li>
+<!-- Item 3 -->
+<li class="p-4 hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<div class="flex items-start space-x-3">
+<div class="flex items-center space-x-1 mt-0.5 shrink-0">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" style="font-size: 16px;" title="Ubah">edit</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline block truncate" href="#">
+                      Acara Uji Coba 10 TA-2026
+                    </a>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      Event — ubah
+                    </span>
+</div>
+</div>
+</li>
+<!-- Item 4 -->
+<li class="p-4 hover:bg-surface-container-low dark:hover:bg-tertiary-container/50 transition-colors duration-150">
+<div class="flex items-start space-x-3">
+<div class="flex items-center space-x-1 mt-0.5 shrink-0">
+<span class="material-symbols-outlined text-error" style="font-size: 16px;" title="Hapus">close</span>
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary" style="font-size: 16px;" title="Tambah">add</span>
+</div>
+<div class="min-w-0 flex-1">
+<a class="font-title-md text-title-md text-primary dark:text-inverse-primary hover:underline block truncate" href="#">
+                      Admin_Event
+                    </a>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      Pengguna — hapus &amp; tambah
+                    </span>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Official Footer -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary-container dark:text-surface-variant border-t border-outline-variant/30 py-4 px-6 mt-auto">
+<div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+<div class="font-label-caps text-label-caps text-secondary-fixed">
+        MARKAS BESAR TENTARA NASIONAL INDONESIA • PUSINFOLAHTA TNI
+      </div>
+<div class="font-body-sm text-body-sm">
+        © 2026 Sistem Registrasi &amp; Administrasi Kedinasan. Hak Cipta Dilindungi.
+      </div>
+</div>
+</footer>
+<!-- Interactive Dark Mode Script -->
+<script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnMobile = document.getElementById('theme-toggle-mobile');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeIconMobile = document.getElementById('theme-icon-mobile');
+      const themeLabel = document.getElementById('theme-label');
+
+      function updateUI(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+          if (themeIconMobile) themeIconMobile.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'MODE TERANG';
+        } else {
+          htmlEl.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+          if (themeIconMobile) themeIconMobile.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'MODE GELAP';
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = !htmlEl.classList.contains('dark');
+        updateUI(isDark);
+        try {
+          localStorage.setItem('pusinfolahta-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
+      if (toggleBtnMobile) toggleBtnMobile.addEventListener('click', toggleTheme);
+    })();
+  </script>
+</body></html>

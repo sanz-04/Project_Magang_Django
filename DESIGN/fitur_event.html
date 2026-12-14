@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PUSINFOLAHTA TNI — Administrasi Situs | Daftar Events</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-primary-container": "#94a993",
+            "secondary-container": "#fed488",
+            "on-tertiary-fixed-variant": "#3c4a3c",
+            "outline-variant": "#c3c8c0",
+            "on-secondary-container": "#785a1a",
+            "on-secondary-fixed-variant": "#5d4201",
+            "secondary-fixed-dim": "#e9c176",
+            "secondary-fixed": "#ffdea5",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#0e1f10",
+            "inverse-primary": "#b7ccb5",
+            "inverse-surface": "#2c322e",
+            "outline": "#747871",
+            "inverse-on-surface": "#edf2ed",
+            "on-primary-fixed-variant": "#394b39",
+            "secondary": "#775a19",
+            "on-surface-variant": "#434842",
+            "primary-fixed-dim": "#b7ccb5",
+            "background": "#f6fbf5",
+            "surface-bright": "#f6fbf5",
+            "surface-container-high": "#e5e9e4",
+            "surface-tint": "#506350",
+            "on-error-container": "#93000a",
+            "tertiary": "#1a271b",
+            "surface": "#f6fbf5",
+            "on-tertiary-fixed": "#121f13",
+            "surface-variant": "#dfe4df",
+            "on-secondary-fixed": "#261900",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#d7e7d4",
+            "surface-container-highest": "#dfe4df",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#d3e8d0",
+            "on-background": "#181d1a",
+            "primary-container": "#2c3e2d",
+            "surface-container-low": "#f0f5f0",
+            "tertiary-container": "#2f3d30",
+            "primary": "#172819",
+            "on-tertiary-container": "#98a896",
+            "tertiary-fixed-dim": "#bbcbb8",
+            "surface-container": "#ebefea",
+            "surface-dim": "#d7dbd6",
+            "on-surface": "#181d1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "3rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin-tablet": "2rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "label-mono": ["JetBrains Mono"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-caps": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "code-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background dark:bg-tertiary text-on-background dark:text-inverse-on-surface font-body-md text-body-md min-h-screen flex flex-col transition-colors duration-150">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-inverse-primary border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-6 py-3 sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="Buka Menu" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-primary-container transition-colors duration-150" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container dark:bg-primary border border-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">shield</span>
+</div>
+<span class="text-title-md font-title-md text-on-primary dark:text-on-primary uppercase tracking-wider">PUSINFOLAHTA TNI — ADMINISTRASI SITUS</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden xl:flex items-center gap-2 text-label-caps font-label-caps text-secondary-fixed">
+<span>SELAMAT DATANG, JILLIEL</span>
+</div>
+<nav class="hidden md:flex items-center gap-3 text-label-caps font-label-caps">
+<a class="text-on-primary-container dark:text-surface-variant hover:text-on-primary transition-colors duration-150" href="#">LIHAT SITUS</a>
+<span class="text-outline">|</span>
+<a class="text-on-primary-container dark:text-surface-variant hover:text-on-primary transition-colors duration-150" href="#">GANTI SANDI</a>
+<span class="text-outline">|</span>
+<a class="text-secondary-fixed hover:text-secondary-container transition-colors duration-150" href="#">KELUAR</a>
+</nav>
+<div class="flex items-center gap-2 border-l border-outline pl-3">
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-primary-container dark:bg-tertiary-container border border-outline text-label-caps font-label-caps text-secondary-fixed hover:bg-tertiary-container transition-colors duration-150" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" id="theme-toggle-icon">dark_mode</span>
+<span class="hidden sm:inline" id="theme-toggle-text">MODE GELAP</span>
+</button>
+<button aria-label="Notifikasi" class="p-1.5 rounded hover:bg-primary-container dark:hover:bg-tertiary-container text-on-primary dark:text-inverse-on-surface transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+</button>
+<button aria-label="Profil Admin" class="p-1.5 rounded hover:bg-primary-container dark:hover:bg-tertiary-container text-on-primary dark:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Shell -->
+<div class="flex flex-1 min-h-0 relative">
+<!-- Left SideNavBar -->
+<aside class="hidden lg:flex flex-col w-64 h-auto bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline p-4 space-y-2 shrink-0 justify-between" id="sidebar">
+<div class="space-y-4">
+<!-- Sidebar Header -->
+<div class="pb-3 border-b border-outline-variant dark:border-outline flex items-center gap-3">
+<img class="w-10 h-10 rounded border border-outline-variant object-cover shrink-0" data-alt="Official military heraldic emblem of Pusinfolahta TNI in deep olive green and ceremonial gold, featuring a sharp geometric shield, star, and data network motif on a crisp white background, institutional Neo-Institutional Modernism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ8gHVxQx6NXRU_9jqqYKe99g3Tbr5uxxEjbSzuc5X6nUeNmZJTbOnr56P2xFAsMe_ZgE1HGZkgMZlZAiVqxtnyz-TEEf79JPG3PKAV88uagIu9Kt1MmFRa5zqM-YfuXWsYZLXjTxtRA9gsqW5QkXSAivMJKNnNV_G5qwP0p_SI6PGOCuq7e9OMa064zvxR9zMaWXTqdAK74gnG37VCdvrRqo9EXHohwbkjw9_jaA"/>
+<div>
+<div class="text-title-md font-title-md text-on-surface dark:text-inverse-on-surface font-bold leading-tight">Administrasi Situs</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">Sistem Registrasi TNI</div>
+</div>
+</div>
+<!-- Navigation Links (6 Modules) -->
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Accounts</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Autentikasi dan Otorisasi</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-primary dark:text-inverse-primary font-bold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low dark:bg-tertiary-container rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span>Invitations</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Registrations</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-body-md font-body-md text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-tertiary-container hover:text-on-surface dark:hover:text-inverse-on-surface rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Scanner</span>
+</a>
+</nav>
+</div>
+<!-- System Status Box -->
+<div class="pt-4 border-t border-outline-variant dark:border-outline">
+<div class="bg-surface-container-low dark:bg-primary-container border border-outline-variant dark:border-outline rounded p-3">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-caps font-label-caps text-on-surface-variant dark:text-on-primary-container">STATUS SISTEM</span>
+<span class="w-2 h-2 rounded-full bg-primary dark:bg-secondary-fixed"></span>
+</div>
+<div class="text-label-mono font-label-mono text-primary dark:text-secondary-fixed font-semibold">OPERASIONAL</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+<!-- Breadcrumb & Header Row -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant dark:border-outline pb-4">
+<div class="space-y-1">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant dark:text-on-primary-container">
+<a class="hover:text-primary dark:hover:text-secondary-fixed transition-colors" href="#">Beranda</a>
+<span>›</span>
+<a class="hover:text-primary dark:hover:text-secondary-fixed transition-colors" href="#">Events</a>
+<span>›</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-medium">Events</span>
+</nav>
+<h1 class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface">Pilih event untuk diubah</h1>
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-on-primary-container">
+            Manajemen jadwal kegiatan, kuota peserta, QR pendaftaran, dan undangan Sistem Registrasi TNI.
+          </p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-fixed border border-secondary text-label-caps font-label-caps transition-colors duration-150 shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>TAMBAHKAN EVENT</span>
+</button>
+</div>
+<!-- Content + Right Filter Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Left 9/12: Search, Actions & Table -->
+<div class="xl:col-span-9 space-y-4 min-w-0">
+<!-- Search & Action Bar -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded p-4 space-y-3">
+<div class="flex flex-col sm:flex-row gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-lowest dark:bg-primary-container border border-outline-variant dark:border-outline rounded text-body-md font-body-md text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant dark:placeholder:text-on-primary-container focus:outline-none focus:border-primary dark:focus:border-secondary-fixed" id="search-input" placeholder="Cari event..." type="text"/>
+</div>
+<button class="px-4 py-2 rounded bg-primary-container dark:bg-primary text-on-primary border border-primary text-label-caps font-label-caps hover:bg-primary transition-colors duration-150" id="search-btn" type="button">
+                CARI
+              </button>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant dark:border-outline">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant font-medium">Aksi:</span>
+<select class="py-1.5 pl-3 pr-8 bg-surface-container-lowest dark:bg-primary-container border border-outline-variant dark:border-outline rounded text-body-sm font-body-sm text-on-surface dark:text-inverse-on-surface focus:outline-none focus:border-primary">
+<option value="">- Select an option -</option>
+<option value="publish">Publikasikan event terpilih</option>
+<option value="draft">Ubah ke Draft</option>
+<option value="delete">Hapus event terpilih</option>
+</select>
+<button class="px-3 py-1.5 rounded border border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed text-label-caps font-label-caps hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors duration-150" type="button">
+                  BERJALAN
+                </button>
+</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant dark:text-on-primary-container" id="selection-counter">
+                0 dari 8 terpilih
+              </div>
+</div>
+</div>
+<!-- Events Data Table -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary dark:bg-primary-container text-on-primary text-label-caps font-label-caps border-b border-outline-variant dark:border-outline">
+<th class="p-3 w-10 text-center">
+<input aria-label="Pilih semua" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" id="select-all-cb" type="checkbox"/>
+</th>
+<th class="p-3 whitespace-nowrap">EVENT NAME</th>
+<th class="p-3 whitespace-nowrap">START TIME</th>
+<th class="p-3 whitespace-nowrap">LOCATION</th>
+<th class="p-3 whitespace-nowrap text-center">QUOTA</th>
+<th class="p-3 whitespace-nowrap">STATUS</th>
+<th class="p-3 whitespace-nowrap">QR PENDAFTARAN</th>
+<th class="p-3 whitespace-nowrap">UNDANGAN</th>
+<th class="p-3 whitespace-nowrap text-center">DASHBOARD</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant dark:divide-outline text-body-sm font-body-sm" id="events-table-body">
+<!-- Row 1 -->
+<tr class="event-row bg-surface-container-lowest dark:bg-inverse-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors" data-status="Published">
+<td class="p-3 text-center align-middle">
+<input class="row-cb w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 align-middle">
+<a class="font-semibold text-primary dark:text-secondary-fixed hover:underline" href="#">COBA EVENT 11 -TH 2026</a>
+</td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-mono text-label-mono">
+                      25 Des. 2026, 12.00
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface dark:text-inverse-on-surface">
+                      JAKARTA PUSAT
+                    </td>
+<td class="p-3 align-middle text-center font-label-mono text-label-mono">
+                      0
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-low dark:bg-primary-container border border-secondary-fixed-dim text-label-mono font-label-mono text-primary dark:text-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary dark:bg-secondary-fixed"></span>
+                        Published
+                      </span>
+</td>
+<td class="p-3 align-middle">
+<div class="flex items-center gap-2.5">
+<img class="w-12 h-12 rounded border border-outline-variant bg-surface-container-lowest p-0.5 shrink-0 object-contain" data-alt="High-contrast black and white square QR code for military event registration, crisp geometric modules on a pure white background, clean institutional digital pass style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ4kL1Al6c_o2G018ht6B3qbwv0tKAlAXMi1hxehWkqTGnCgnWSvYoV4Vo2Yf5O14mZWzWcYAaCcws6DzLo7gMJHIOwD8hc2oNSboH-AadRzt_p2kTvG5JNVbzy_ppFYq1jqjeZgiJYkkTobts-t6FOwAbzCgnS0K47f3_BG8YjEqSDEaNvm-PPyKUgsqq8SOsusdwfGYoRUiJRdh9LV_wH6CwVkwTzlHwf8q0ApY"/>
+<div class="flex flex-col gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>Download QR</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+<span>Buka Link</span>
+</button>
+</div>
+</div>
+</td>
+<td class="p-3 align-middle">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Import dari Excel</span>
+</button>
+</td>
+<td class="p-3 align-middle text-center">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-primary-container dark:bg-primary text-on-primary hover:bg-primary text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">dashboard</span>
+<span>Buka</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="event-row bg-surface-bright dark:bg-primary-container/30 hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors" data-status="Published">
+<td class="p-3 text-center align-middle">
+<input class="row-cb w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 align-middle">
+<a class="font-semibold text-primary dark:text-secondary-fixed hover:underline" href="#">Acara Uji Coba 10 TA-2026</a>
+</td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-mono text-label-mono">
+                      29 Nov. 2026, 10.00
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface dark:text-inverse-on-surface">
+                      JABODETABEK
+                    </td>
+<td class="p-3 align-middle text-center font-label-mono text-label-mono">
+                      0
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-low dark:bg-primary-container border border-secondary-fixed-dim text-label-mono font-label-mono text-primary dark:text-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary dark:bg-secondary-fixed"></span>
+                        Published
+                      </span>
+</td>
+<td class="p-3 align-middle">
+<div class="flex items-center gap-2.5">
+<img class="w-12 h-12 rounded border border-outline-variant bg-surface-container-lowest p-0.5 shrink-0 object-contain" data-alt="High-contrast black and white square QR code for military event registration, crisp geometric modules on a pure white background, clean institutional digital pass style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYIXK6qUA6chtIrdtxo69WtR0U9lqWdlwjmFM4fdHXgxz5oNrjRGGt56vl296GTyR2Gu5IEodl8tgUwXXaDi2AUCYOlGn4w7dd6lOqQndLaqnyfMaFA-RHeDO8wrTTifINrkfLP-YTf43AzjAWHa_bWzKhouWAU2I0bdlPRkyhSGxBecXtdgz-VvasRzJCDzbXQlk7JSpzg1VFFlipcYYVbWZ5KULyoNHAFSvrAoI"/>
+<div class="flex flex-col gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>Download QR</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+<span>Buka Link</span>
+</button>
+</div>
+</div>
+</td>
+<td class="p-3 align-middle">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Import dari Excel</span>
+</button>
+</td>
+<td class="p-3 align-middle text-center">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-primary-container dark:bg-primary text-on-primary hover:bg-primary text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">dashboard</span>
+<span>Buka</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="event-row bg-surface-container-lowest dark:bg-inverse-surface hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors" data-status="Draft">
+<td class="p-3 text-center align-middle">
+<input class="row-cb w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-3 align-middle">
+<a class="font-semibold text-primary dark:text-secondary-fixed hover:underline" href="#">Uji coba yang kesekian kali</a>
+</td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface-variant dark:text-surface-variant font-label-mono text-label-mono">
+                      25 Nov. 2026, 10.00
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap text-on-surface dark:text-inverse-on-surface">
+                      JAKARTA PUSAT
+                    </td>
+<td class="p-3 align-middle text-center font-label-mono text-label-mono">
+                      0
+                    </td>
+<td class="p-3 align-middle whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-low dark:bg-primary-container border border-outline-variant text-label-mono font-label-mono text-on-surface-variant dark:text-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Draft
+                      </span>
+</td>
+<td class="p-3 align-middle">
+<div class="flex items-center gap-2.5">
+<img class="w-12 h-12 rounded border border-outline-variant bg-surface-container-lowest p-0.5 shrink-0 object-contain" data-alt="High-contrast black and white square QR code for military event registration, crisp geometric modules on a pure white background, clean institutional digital pass style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeYh0S1HKq1Qqt8m1s7Bsah2XuDQJhQZXSLMUwgile-DWJPU7QcdJ3rVou5dz9ipkqWAUOcgOU7Df3pM-74sYHaZ6q0s21V6icnnHusgSoRBC_C6cUIrOVp8hLTlyr04Npzl8cCqbzKV5Z7KxyrebiML0dNYEt-T_xLWog9kU4tLjgmewgOb3kAEb_LlYSauViKBIVTHsFjp5BLyIRuphjBaH0ZJn_JP16JPj6QWk"/>
+<div class="flex flex-col gap-1">
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>Download QR</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant dark:border-outline text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+<span>Buka Link</span>
+</button>
+</div>
+</div>
+</td>
+<td class="p-3 align-middle">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-primary-container text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Import dari Excel</span>
+</button>
+</td>
+<td class="p-3 align-middle text-center">
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-primary-container dark:bg-primary text-on-primary hover:bg-primary text-code-sm font-code-sm whitespace-nowrap transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">dashboard</span>
+<span>Buka</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right 3/12: FILTER Panel -->
+<aside class="xl:col-span-3 bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded overflow-hidden">
+<div class="bg-primary-container dark:bg-primary px-4 py-2.5 border-b border-outline-variant dark:border-outline flex items-center justify-between">
+<span class="text-label-caps font-label-caps text-on-primary">FILTER</span>
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">filter_list</span>
+</div>
+<div class="p-4 space-y-4">
+<button class="flex items-center gap-2 text-body-sm font-body-sm text-primary dark:text-secondary-fixed hover:underline" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Tampilkan hitungan</span>
+</button>
+<div class="space-y-2 pt-2 border-t border-outline-variant dark:border-outline">
+<div class="text-label-caps font-label-caps text-on-surface-variant dark:text-on-primary-container">Berdasarkan status</div>
+<ul class="space-y-1 text-body-sm font-body-sm" id="status-filter-list">
+<li>
+<button class="filter-btn w-full text-left px-2.5 py-1.5 rounded font-semibold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-primary-container border-l-2 border-primary dark:border-secondary-fixed" data-filter="All" type="button">
+                    Semua
+                  </button>
+</li>
+<li>
+<button class="filter-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors" data-filter="Draft" type="button">
+                    Draft
+                  </button>
+</li>
+<li>
+<button class="filter-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors" data-filter="Published" type="button">
+                    Published
+                  </button>
+</li>
+<li>
+<button class="filter-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors" data-filter="Ongoing" type="button">
+                    Ongoing
+                  </button>
+</li>
+<li>
+<button class="filter-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors" data-filter="Completed" type="button">
+                    Completed
+                  </button>
+</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline px-6 py-3 text-center">
+<p class="text-label-caps font-label-caps text-on-surface-variant dark:text-on-primary-container">
+      MARKAS BESAR TENTARA NASIONAL INDONESIA • PUSINFOLAHTA TNI
+    </p>
+</footer>
+<script>
+    // Theme Toggle (Light / Dark Mode)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeToggleIcon = document.getElementById('theme-toggle-icon');
+    const themeToggleText = document.getElementById('theme-toggle-text');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      themeToggleText.textContent = isDark ? 'MODE TERANG' : 'MODE GELAP';
+    });
+
+    // Mobile Sidebar Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+      sidebar.classList.toggle('z-40');
+    });
+
+    // Checkbox Selection Counter
+    const selectAllCb = document.getElementById('select-all-cb');
+    const rowCbs = document.querySelectorAll('.row-cb');
+    const selectionCounter = document.getElementById('selection-counter');
+
+    function updateCounter() {
+      const checkedCount = Array.from(rowCbs).filter(cb => cb.checked).length;
+      selectionCounter.textContent = `${checkedCount} dari 8 terpilih`;
+    }
+
+    selectAllCb.addEventListener('change', (e) => {
+      rowCbs.forEach(cb => cb.checked = e.target.checked);
+      updateCounter();
+    });
+
+    rowCbs.forEach(cb => {
+      cb.addEventListener('change', updateCounter);
+    });
+
+    // Status Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const eventRows = document.querySelectorAll('.event-row');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterVal = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors';
+        });
+        btn.className = 'filter-btn w-full text-left px-2.5 py-1.5 rounded font-semibold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-primary-container border-l-2 border-primary dark:border-secondary-fixed';
+
+        eventRows.forEach(row => {
+          const rowStatus = row.getAttribute('data-status');
+          if (filterVal === 'All' || rowStatus === filterVal) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Search Filter
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+
+    function performSearch() {
+      const query = searchInput.value.toLowerCase().trim();
+      eventRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') performSearch();
+    });
+  </script>
+</body></html>
