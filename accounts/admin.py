@@ -9,4 +9,5 @@ class CustomUserAdmin(UserAdmin):
     add_fieldsets = UserAdmin.add_fieldsets + (("Role Sistem", {"fields": ("role",)}),)
     list_display = ("username", "email", "role", "is_active")
     list_filter = ("role", "is_active")
+    search_fields = ("username", "email")
     
