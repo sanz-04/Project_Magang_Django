@@ -1,0 +1,647 @@
+{% load i18n static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% blocktranslate with site=site_title|default:"PUSINFOLAHTA TNI" %}Masuk | {{ site }}{% endblocktranslate %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #172819;
+      --primary-container: #2c3e2d;
+      --on-primary: #ffffff;
+      --on-primary-container: #94a993;
+      --secondary: #775a19;
+      --secondary-container: #fed488;
+      --secondary-fixed: #ffdea5;
+      --surface: #f6fbf5;
+      --surface-lowest: #ffffff;
+      --surface-low: #f0f5f0;
+      --surface-container: #ebefea;
+      --surface-high: #e5e9e4;
+      --surface-highest: #dfe4df;
+      --on-surface: #181d1a;
+      --on-surface-variant: #434842;
+      --outline: #747871;
+      --outline-variant: #c3c8c0;
+      --error: #ba1a1a;
+      --error-container: #ffdad6;
+      --on-error-container: #93000a;
+      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--surface);
+      color: var(--on-surface);
+      font: 400 14px/22px var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.dark {
+      --surface: #0b120c;
+      --surface-lowest: #152116;
+      --surface-low: #1a271c;
+      --surface-container: #152116;
+      --surface-high: #1a271c;
+      --surface-highest: #283a2a;
+      --on-surface: #f1f5f0;
+      --on-surface-variant: #9eb09f;
+      --outline-variant: #283a2a;
+    }
+    a { color: inherit; }
+    .mono { font-family: var(--mono); }
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- Header ---------- */
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 251, 245, .92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 8px rgba(0, 0, 0, .04);
+      border-bottom: 1px solid transparent;
+    }
+    body.dark header.site { background: rgba(16, 25, 17, .95); border-bottom-color: #283a2a; }
+    .header-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: .5rem; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary-container); color: var(--secondary-fixed);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-mark .material-symbols-outlined { font-size: 18px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title {
+      font-size: 16px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; color: var(--primary);
+    }
+    body.dark .brand-title { color: var(--on-surface); }
+    .brand-sub { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--on-surface-variant); }
+    .header-right { display: flex; align-items: center; gap: .5rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .25rem;
+      padding: .25rem .5rem; border-radius: 8px;
+      background: var(--surface-high); font-family: var(--mono); font-size: 11px;
+      text-transform: uppercase; color: var(--on-surface-variant);
+    }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .375rem;
+      padding: .25rem .5rem; border-radius: 8px; border: 0; cursor: pointer;
+      background: var(--surface-high); color: var(--on-surface); font: inherit;
+    }
+    .btn-ghost .material-symbols-outlined { font-size: 16px; color: var(--secondary); }
+    .btn-ghost .ghost-label { font: 700 11px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--primary);
+      display: grid; place-items: center; color: var(--on-primary);
+    }
+    .avatar .material-symbols-outlined { font-size: 18px; }
+
+    /* ---------- Banner ---------- */
+    main { min-height: calc(100vh - 64px); padding: 2.5rem 0; }
+    .banner {
+      display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+      padding: .375rem 1rem; border-radius: 8px; margin-bottom: 1.5rem;
+      background: var(--surface-high); box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      color: var(--secondary); font-weight: 700; letter-spacing: .08em;
+    }
+    body.dark .banner { background: #152116; border: 1px solid #283a2a; }
+    .banner .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .banner .muted { color: var(--on-surface-variant); font-weight: 500; }
+    .center-col { display: flex; flex-direction: column; align-items: center; }
+
+    /* ---------- Grid ---------- */
+    .mosaic {
+      width: 100%; max-width: 56rem;
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .col-left { grid-column: span 4; order: 1; }
+      .col-right { grid-column: span 8; order: 2; }
+    }
+    .col-left { display: flex; flex-direction: column; gap: 1rem; order: 2; }
+    .col-right { order: 1; }
+    .panel {
+      background: var(--surface-lowest); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04); padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    body.dark .panel { border: 1px solid #283a2a; }
+    .panel-head-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--on-surface-variant);
+    }
+    .badge-solid {
+      display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px;
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+    }
+    .station-label { font-size: 12px; color: var(--on-surface-variant); }
+    .station-name { font-size: 20px; font-weight: 600; line-height: 28px; color: var(--primary); }
+    body.dark .station-name { color: var(--on-surface); }
+    .node { font-family: var(--mono); font-size: 11px; color: var(--on-surface-variant); }
+    .telemetry {
+      background: var(--surface-low); border-radius: 8px; padding: .5rem;
+      display: flex; flex-direction: column; gap: .25rem;
+    }
+    body.dark .telemetry { border: 1px solid #283a2a; }
+    .telemetry-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11px; color: var(--on-surface-variant);
+    }
+    .telemetry-row strong { color: var(--primary); }
+    body.dark .telemetry-row strong { color: var(--on-surface); }
+    .telemetry svg { width: 100%; height: 32px; color: var(--primary-container); }
+    body.dark .telemetry svg { color: var(--secondary-container); }
+    .note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--on-surface-variant); }
+
+    .notice {
+      background: var(--surface-container); border-radius: 12px; padding: 1rem;
+      display: flex; align-items: flex-start; gap: .5rem;
+    }
+    body.dark .notice { background: #152116; border: 1px solid #283a2a; }
+    .notice .material-symbols-outlined { font-size: 20px; color: var(--error); flex-shrink: 0; margin-top: 2px; }
+    .notice .kicker { color: var(--primary); }
+    body.dark .notice .kicker { color: var(--on-surface); }
+
+    /* ---------- Login card ---------- */
+    .login-card {
+      background: var(--surface-lowest); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 12px 28px rgba(23, 36, 24, .12); display: flex; flex-direction: column;
+    }
+    body.dark .login-card { border: 1px solid #283a2a; }
+    .card-cap {
+      background: var(--primary-container); color: var(--on-primary-container);
+      padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: .5rem;
+    }
+    body.dark .card-cap { background: #1a271c; border-bottom: 1px solid #283a2a; }
+    .cap-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .cap-brand { display: flex; align-items: center; gap: .5rem; }
+    .cap-mark {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--primary);
+      display: grid; place-items: center; color: var(--secondary-container); flex-shrink: 0;
+    }
+    .cap-mark .material-symbols-outlined { font-size: 24px; }
+    .cap-kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--secondary-container);
+    }
+    .cap-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -.005em; color: var(--on-primary); }
+    .cap-meta { display: flex; flex-direction: column; align-items: flex-end; }
+    .cap-meta .mono { font-size: 11px; text-transform: uppercase; }
+    .cap-meta .gold { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-fixed); }
+    .cap-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem; }
+    .cap-sub p { margin: 0; font-size: 12px; color: var(--surface-highest); }
+    .cap-lock {
+      display: inline-flex; align-items: center; gap: .375rem; padding: 2px 8px; border-radius: 4px;
+      background: var(--primary); color: var(--secondary-fixed);
+      font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+    }
+    .cap-lock .material-symbols-outlined { font-size: 14px; }
+
+    form.login-form { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    @media (min-width: 768px) { form.login-form { padding: 2.5rem; } }
+
+    .errors {
+      padding: .75rem 1rem; border-radius: 8px; border: 1px solid var(--error);
+      background: var(--error-container); color: var(--on-error-container);
+      font-size: 12px; font-weight: 600;
+    }
+    .errors ul { margin: 0; padding-left: 1.1rem; }
+    .field { display: flex; flex-direction: column; gap: .25rem; }
+    .field-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .field label {
+      display: inline-flex; align-items: center; gap: .25rem;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--on-surface-variant);
+    }
+    body.dark .field label { color: var(--on-surface); }
+    .req { color: var(--error); font-weight: 700; }
+    .field-ref { font-family: var(--mono); font-size: 11px; color: var(--on-surface-variant); }
+    .input-shell {
+      display: flex; align-items: stretch; border-radius: 8px; overflow: hidden;
+      background: var(--surface-lowest); border: 1px solid var(--outline-variant);
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    body.dark .input-shell { background: #101911; border-color: #283a2a; }
+    .input-shell:focus-within {
+      border-color: var(--primary-container);
+      box-shadow: 0 0 0 2px rgba(44, 62, 45, .18);
+    }
+    .input-affix {
+      display: flex; align-items: center; padding: 0 .5rem;
+      background: var(--surface-low); color: var(--on-surface-variant);
+    }
+    body.dark .input-affix { background: #1a271c; }
+    .input-affix .material-symbols-outlined { font-size: 20px; color: var(--primary); }
+    body.dark .input-affix .material-symbols-outlined { color: var(--secondary-container); }
+    .input-shell input {
+      flex: 1; min-width: 0; border: 0; background: transparent;
+      padding: .625rem .5rem; font: 400 14px/22px var(--font); color: var(--on-surface);
+    }
+    body.dark .input-shell input { color: #f1f5f0; }
+    .input-shell input:focus { outline: none; }
+    .input-shell input::placeholder { color: rgba(67, 72, 66, .5); }
+    body.dark .input-shell input::placeholder { color: rgba(158, 176, 159, .5); }
+    .toggle-btn {
+      display: inline-flex; align-items: center; gap: .25rem; margin: .35rem .375rem;
+      padding: .25rem .375rem; border: 0; border-radius: 4px; cursor: pointer;
+      background: var(--surface-high); color: var(--on-surface); font: inherit;
+    }
+    body.dark .toggle-btn { background: #1a271c; }
+    .toggle-btn .material-symbols-outlined { font-size: 18px; color: var(--secondary); }
+    .toggle-btn .toggle-label { font-family: var(--mono); font-size: 11px; font-weight: 500; }
+    .hint-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+    .hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--on-surface-variant); }
+    .tag-inline {
+      display: inline-flex; align-items: center; gap: .25rem; padding: 2px 6px; border-radius: 4px;
+      background: var(--surface-container); font-family: var(--mono); font-size: 11px;
+      font-weight: 600; color: var(--primary); white-space: nowrap;
+    }
+    body.dark .tag-inline { background: #1a271c; border: 1px solid #283a2a; color: var(--on-surface); }
+    .tag-inline .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); }
+
+    .security-box {
+      display: flex; align-items: flex-start; gap: .5rem; padding: .5rem;
+      border-radius: 8px; background: var(--surface-low);
+    }
+    body.dark .security-box { background: #1a271c; border: 1px solid #283a2a; }
+    .security-box .material-symbols-outlined { font-size: 18px; color: var(--secondary); flex-shrink: 0; }
+    .security-box span.txt { font-size: 12px; line-height: 1.5; color: var(--on-surface-variant); }
+    .security-box strong { color: var(--primary); font-weight: 700; }
+    body.dark .security-box strong { color: var(--on-surface); }
+
+    .submit-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .875rem 1.5rem; border: 0; border-radius: 8px; cursor: pointer;
+      background: var(--primary); color: var(--on-primary);
+      font: 700 16px/24px var(--font); letter-spacing: .06em; text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(23, 36, 24, .18);
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .submit-btn:hover { background: var(--primary-container); box-shadow: 0 6px 16px rgba(23, 36, 24, .22); }
+    .submit-btn .material-symbols-outlined { font-size: 22px; color: var(--secondary-fixed); }
+    .submit-btn .go { color: var(--on-primary); font-size: 20px; }
+
+    .helpdesk {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem;
+      padding: .5rem; border-radius: 8px; background: var(--surface-low);
+    }
+    body.dark .helpdesk { background: #1a271c; border: 1px solid #283a2a; }
+    .helpdesk-left { display: flex; align-items: center; gap: .25rem; color: var(--on-surface-variant); font-size: 12px; }
+    .helpdesk-left .material-symbols-outlined { font-size: 18px; color: var(--secondary); }
+    .helpdesk-codes { display: flex; gap: .5rem; }
+    .helpdesk-codes span {
+      padding: 2px 8px; border-radius: 4px; background: var(--surface-highest);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--primary);
+    }
+    body.dark .helpdesk-codes span { background: #152116; border: 1px solid #283a2a; color: var(--on-surface); }
+    .helpdesk-codes span.gold { color: var(--secondary); }
+    body.dark .helpdesk-codes span.gold { color: var(--secondary-container); }
+
+    .card-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem;
+      padding: .5rem 1.5rem; background: var(--surface-low);
+      font-family: var(--mono); font-size: 11px; color: var(--on-surface-variant);
+    }
+    body.dark .card-foot { background: #101911; border-top: 1px solid #283a2a; }
+    .card-foot .sig { display: inline-flex; align-items: center; gap: .25rem; }
+    .card-foot .sig .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); }
+
+    /* ---------- Checklist ---------- */
+    .checklist {
+      width: 100%; max-width: 56rem; margin-top: 1.5rem;
+      display: grid; grid-template-columns: 1fr; gap: 1rem;
+    }
+    @media (min-width: 768px) { .checklist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .check-item {
+      display: flex; align-items: flex-start; gap: .5rem; padding: .5rem;
+      background: var(--surface-lowest); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    body.dark .check-item { border: 1px solid #283a2a; }
+    .check-icon {
+      width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0;
+      background: var(--primary-container); color: var(--secondary-container);
+      display: grid; place-items: center;
+    }
+    .check-icon .material-symbols-outlined { font-size: 16px; }
+    .check-item .kicker { display: block; color: var(--primary); }
+    body.dark .check-item .kicker { color: var(--on-surface); }
+    .check-item p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--on-surface-variant); }
+
+    /* ---------- Footer ---------- */
+    footer.site { background: var(--surface-low); border-top: 1px solid var(--outline-variant); }
+    .footer-main {
+      display: flex; flex-direction: column; gap: 1.5rem; padding: 2.5rem 0;
+    }
+    @media (min-width: 768px) { .footer-main { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+    .footer-about { max-width: 28rem; display: flex; flex-direction: column; gap: .25rem; }
+    .footer-brand { display: flex; align-items: center; gap: .5rem; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--primary); }
+    body.dark .footer-brand { color: var(--on-surface); }
+    .footer-brand .material-symbols-outlined { font-size: 14px; color: var(--secondary-container); background: var(--primary-container); padding: 4px; border-radius: 6px; }
+    .footer-about p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--on-surface-variant); }
+    .footer-law { display: flex; align-items: center; gap: .25rem; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-surface-variant); }
+    .footer-law .material-symbols-outlined { font-size: 14px; color: var(--secondary); }
+    .footer-addr { display: flex; flex-direction: column; gap: .25rem; }
+    .footer-addr .kicker { color: var(--primary); }
+    body.dark .footer-addr .kicker { color: var(--on-surface); }
+    .footer-addr p { margin: 0; font-size: 12px; color: var(--on-surface-variant); }
+    .footer-copy { background: var(--surface-container); padding: .5rem 0; }
+    .footer-copy .inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem;
+      font-family: var(--mono); font-size: 11px; color: var(--on-surface-variant);
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrapper header-inner">
+      <div class="brand">
+        <div class="brand-mark"><span class="material-symbols-outlined">shield</span></div>
+        <div class="brand-text">
+          <span class="brand-title">PUSINFOLAHTA TNI</span>
+          <span class="brand-sub">PORTAL AUTENTIKASI RESMI</span>
+        </div>
+        <span class="chip" style="margin-left:.5rem"><span class="dot"></span>TLS 1.3 / EAL6+</span>
+      </div>
+      <div class="header-right">
+        <button type="button" class="btn-ghost" id="darkModeToggle" title="Ubah Mode Tampilan">
+          <span class="material-symbols-outlined" id="darkModeIcon">dark_mode</span>
+          <span class="ghost-label" id="darkModeText">Mode Gelap</span>
+        </button>
+        <span class="chip" style="border-radius:8px;padding:.375rem .5rem"><span class="dot"></span>SESI TERKUNCI</span>
+        <div class="avatar"><span class="material-symbols-outlined">person</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrapper center-col">
+      <div class="banner">
+        <span class="dot"></span>
+        <span>SEC-LEVEL: TERBATAS // KLASIFIKASI KHUSUS PANITIA PUSINFOLAHTA TNI</span>
+        <span class="muted">| OP-VER: 4.8.2-SEC</span>
+      </div>
+
+      <div class="mosaic">
+        <div class="col-left">
+          <section class="panel">
+            <div class="panel-head-row">
+              <span class="kicker">Gateway Operasional</span>
+              <span class="badge-solid">SIBER-01</span>
+            </div>
+            <div>
+              <div class="station-label">Stasiun Masuk:</div>
+              <div class="station-name">Meja Presensi Utama</div>
+              <div class="node">NODE: CILANGKAP-DISP-781A</div>
+            </div>
+            <div class="telemetry">
+              <div class="telemetry-row"><span>LATENSI JARINGAN MILITER</span><strong>14 MS</strong></div>
+              <svg fill="none" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 25 L30 25 L40 10 L50 32 L60 22 L75 22 L85 8 L95 30 L110 20 L130 20 L140 5 L150 25 L200 25"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                <path d="M0 25 L30 25 L40 10 L50 32 L60 22 L75 22 L85 8 L95 30 L110 20 L130 20 L140 5 L150 25 L200 25 L200 40 L0 40 Z"
+                      fill="currentColor" fill-opacity="0.1"></path>
+              </svg>
+              <div class="telemetry-row"><span>ENKRIPSI: TLS 1.3</span><strong style="color:var(--secondary)">HASH: SHA-256</strong></div>
+            </div>
+            <p class="note">
+              Petugas meja registrasi diwajibkan melakukan validasi fisik identitas peserta dan mencocokkan
+              data QR Barcode dengan daftar tamu resmi yang disahkan Komandan Pusat.
+            </p>
+          </section>
+
+          <section class="notice">
+            <span class="material-symbols-outlined">warning</span>
+            <div>
+              <span class="kicker">Perhatian Protokol Siber</span>
+              <p class="note" style="margin-top:.25rem">
+                Setiap aktivitas otorisasi dicatat ke dalam audit trail Satkomlek Pusinfolahta TNI. Dilarang keras
+                memindahtangankan NIK, kredensial, atau instrumen scanner kepada personel yang tidak memiliki
+                Surat Perintah Tugas (SPT).
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-right">
+          <div class="login-card">
+            <div class="card-cap">
+              <div class="cap-row">
+                <div class="cap-brand">
+                  <div class="cap-mark"><span class="material-symbols-outlined">verified_user</span></div>
+                  <div>
+                    <span class="cap-kicker">Otorisasi Tingkat Panitia</span>
+                    <h1 class="cap-title">PORTAL LOGIN PETUGAS MEJA REGISTRASI</h1>
+                  </div>
+                </div>
+                <div class="cap-meta">
+                  <span class="mono">Protokol Kedinasan</span>
+                  <span class="gold">Kredensial Satgas</span>
+                </div>
+              </div>
+              <div class="cap-sub">
+                <p>Sistem Registrasi &amp; Presensi Resmi Kegiatan Kedinasan Pusinfolahta TNI</p>
+                <span class="cap-lock"><span class="material-symbols-outlined">lock</span>AUTENTIKASI 2-FAKTOR &bull; TLS 1.3</span>
+              </div>
+            </div>
+
+            <form class="login-form" method="post" action="{{ app_path }}" id="login-form">
+              {% csrf_token %}
+              {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+              <div class="sr-only"><label for="id_username">Username</label></div>
+
+              {% if form.non_field_errors %}
+                <div class="errors" role="alert">{{ form.non_field_errors }}</div>
+              {% endif %}
+              {% if form.errors and not form.non_field_errors %}
+                <div class="errors" role="alert">Kredensial tidak valid. Periksa kembali username dan kata sandi.</div>
+              {% endif %}
+
+              <div class="field">
+                <div class="field-top">
+                  <label for="id_username">
+                    <span>1. USERNAME / NRP PETUGAS</span>
+                    <span class="req">*</span>
+                  </label>
+                  <span class="field-ref">REQ-ID: FIELD_01</span>
+                </div>
+                <div class="input-shell">
+                  <div class="input-affix"><span class="material-symbols-outlined">badge</span></div>
+                  <input type="text" name="username" id="id_username" autocomplete="username"
+                         placeholder="Masukkan username petugas" required autofocus
+                         value="{{ form.username.value|default_if_none:'' }}">
+                  <div class="input-affix" style="background:transparent"><span class="material-symbols-outlined">contact_phone</span></div>
+                </div>
+                {% if form.username.errors %}<div class="errors">{{ form.username.errors }}</div>{% endif %}
+                <p class="hint">Gunakan akun petugas yang terdaftar pada Surat Perintah (Sprint) panitia.</p>
+              </div>
+
+              <div class="field">
+                <div class="field-top">
+                  <label for="id_password">
+                    <span>2. KATA SANDI KREDENSIAL</span>
+                    <span class="req">*</span>
+                  </label>
+                  <span class="tag-inline"><span class="dot"></span>DOMAIN TERVERIFIKASI</span>
+                </div>
+                <div class="input-shell">
+                  <div class="input-affix"><span class="material-symbols-outlined">fingerprint</span></div>
+                  <input type="password" name="password" id="id_password" autocomplete="current-password"
+                         placeholder="Masukkan kata sandi" required>
+                  <button type="button" class="toggle-btn" id="togglePassBtn"
+                          onclick="toggleFieldVisibility('id_password','togglePassIcon','togglePassText')"
+                          title="Sembunyikan / Tampilkan Kata Sandi">
+                    <span class="material-symbols-outlined" id="togglePassIcon">visibility_off</span>
+                    <span class="toggle-label" id="togglePassText">Buka Sensor</span>
+                  </button>
+                </div>
+                {% if form.password.errors %}<div class="errors">{{ form.password.errors }}</div>{% endif %}
+                <div class="hint-row">
+                  <p class="hint">Fitur sensor karakter tersedia untuk pengamanan saat bertugas di meja registrasi publik.</p>
+                  <span class="field-ref" style="color:var(--secondary)">GOV-AUTH</span>
+                </div>
+              </div>
+
+              <div class="security-box">
+                <span class="material-symbols-outlined">security</span>
+                <span class="txt">
+                  <strong>Ingat Sesi di Perangkat Kedinasan Terpercaya ini.</strong>
+                  Sesi otomatis dihentikan setelah maksimal 8 jam operasional meja registrasi atau saat
+                  penutupan gerbang acara kedinasan.
+                </span>
+              </div>
+
+              <div>
+                <button class="submit-btn" type="submit">
+                  <span class="material-symbols-outlined">lock_open</span>
+                  <span>Masuk ke Dasbor Panitia &amp; Scanner</span>
+                  <span class="material-symbols-outlined go">arrow_forward</span>
+                </button>
+              </div>
+
+              <div class="helpdesk">
+                <div class="helpdesk-left">
+                  <span class="material-symbols-outlined">support_agent</span>
+                  <span>Kendala Akses Kredensial Panitia?</span>
+                </div>
+                <div class="helpdesk-codes">
+                  <span>Helpdesk Siber Ext. 5502</span>
+                  <span class="gold">VoIP #8821</span>
+                </div>
+              </div>
+            </form>
+
+            <div class="card-foot">
+              <span class="sig"><span class="dot"></span>SIGNATURE: TNI-PCL-SHA256-AUTHENTICATED</span>
+              <span>TERMINAL TOKEN: 0x9AF41B82</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-icon"><span class="material-symbols-outlined">qr_code_scanner</span></div>
+          <div>
+            <span class="kicker">1. Scanner Siaga</span>
+            <p>Pastikan modul kamera QR terhubung dengan USB Optical 2D Barcode scanner.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><span class="material-symbols-outlined">print</span></div>
+          <div>
+            <span class="kicker">2. Thermal Printer</span>
+            <p>Cek ketersediaan kertas lanyard badge tamu VIP dan delegasi TNI.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><span class="material-symbols-outlined">security</span></div>
+          <div>
+            <span class="kicker">3. Verifikasi Identitas</span>
+            <p>Cocokkan pangkat, korps, dan kesatuan tamu dengan database panitia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrapper footer-main">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="material-symbols-outlined">verified</span>
+          <span>Pusinfolahta TNI</span>
+        </div>
+        <p>
+          Pusat Informasi dan Pengolahan Data Tentara Nasional Indonesia. Portal Otorisasi Akses Komando
+          Operasional, Pengamanan Data Kedinasan, dan Sertifikasi Kredensial Panitia Militer.
+        </p>
+        <div class="footer-law">
+          <span class="material-symbols-outlined">gavel</span>
+          <span>Kerahasiaan Dokumen Negara Dilindungi Undang-Undang</span>
+        </div>
+      </div>
+      <div class="footer-addr">
+        <span class="kicker">Markas Besar Tentara Nasional Indonesia</span>
+        <p>Gedung Pusinfolahta TNI, Cilangkap, Jakarta Timur, DKI Jakarta 13870</p>
+        <span class="field-ref" style="color:var(--secondary);font-weight:600">DISPATCH TERMINAL ID: MABES-SEC-GATE-01</span>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <div class="wrapper inner">
+        <span>&copy; 2025 PUSINFOLAHTA TNI. HAK CIPTA DILINDUNGI PROTOKOL MILITER.</span>
+        <span>STATUS ENKRIPSI: AKTIF (GOV-GRADE RSA-4096)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = "tni-theme";
+      var root = document.documentElement;
+      var body = document.body;
+
+      function apply(isDark) {
+        body.classList.toggle("dark", isDark);
+        var icon = document.getElementById("darkModeIcon");
+        var text = document.getElementById("darkModeText");
+        if (icon) { icon.textContent = isDark ? "light_mode" : "dark_mode"; }
+        if (text) { text.textContent = isDark ? "Mode Terang" : "Mode Gelap"; }
+      }
+
+      try { apply(localStorage.getItem(KEY) === "dark"); } catch (e) { /* storage diblokir */ }
+
+      document.getElementById("darkModeToggle").addEventListener("click", function () {
+        var isDark = !body.classList.contains("dark");
+        apply(isDark);
+        try { localStorage.setItem(KEY, isDark ? "dark" : "light"); } catch (e) { /* abaikan */ }
+      });
+    })();
+
+    function toggleFieldVisibility(inputId, iconId, textId) {
+      var input = document.getElementById(inputId);
+      var icon = document.getElementById(iconId);
+      var text = document.getElementById(textId);
+      if (!input) { return; }
+      var isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      if (icon) { icon.textContent = isPassword ? "visibility" : "visibility_off"; }
+      if (text) { text.textContent = isPassword ? "Sensor" : "Buka Sensor"; }
+    }
+  </script>
+</body>
+</html>
