@@ -204,7 +204,7 @@
     .nav-link-active { background: var(--olive-container); color: var(--on-olive); font-weight: 600; }
     .nav-link-active:hover { background: var(--olive-container); color: var(--on-olive); }
     .top-actions { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
-    .theme-toggle, .admin-link {
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -220,22 +220,13 @@
       text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-    }
-    .theme-toggle {
       background: var(--surface-low);
       border: 1px solid var(--border);
       color: var(--muted);
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
     }
     .theme-toggle:hover { background: var(--surface-container); color: var(--text); }
     .theme-toggle .material-symbols-outlined { font-size: 18px; color: var(--gold-ink); }
-    .admin-link {
-      background: var(--gold-bg);
-      border: 1px solid transparent;
-      color: var(--on-gold);
-    }
-    .admin-link:hover { background: var(--gold-bg-hover); color: var(--on-gold-hover); }
-    .admin-link .material-symbols-outlined { font-size: 18px; }
     .page { min-height: 60vh; padding: 2.5rem 0 0; }
     .container {
       width: 100%;
@@ -819,8 +810,8 @@
       :root { --gutter: 1rem; }
       .topbar-inner { min-height: 64px; }
       .brand-name { font-size: 14px; line-height: 20px; letter-spacing: .03em; }
-      .theme-text, .admin-text { display: none; }
-      .theme-toggle, .admin-link { width: 44px; padding: 0; }
+      .theme-text { display: none; }
+      .theme-toggle { width: 44px; padding: 0; }
       .page { padding-top: 1rem; }
       .banner, .steps-card { padding: 1rem; }
       .card-head, .summary-head { padding: .875rem 1rem; }
@@ -846,18 +837,12 @@
       </div>
       <nav class="top-nav" aria-label="Navigasi utama">
         <a class="nav-link nav-link-active" aria-current="page" href="{% url 'registrations:register' event.id %}">Formulir Registrasi</a>
-        <a class="nav-link" href="{% url 'dashboard:index' %}">Dasbor Panitia</a>
-        <a class="nav-link" href="{% url 'scanner:index' %}">Scanner</a>
       </nav>
       <div class="top-actions">
         <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Aktifkan mode gelap">
           <span class="material-symbols-outlined" id="themeIcon" aria-hidden="true">dark_mode</span>
           <span class="theme-text" id="themeText">Mode Gelap</span>
         </button>
-        <a class="admin-link" href="{% url 'admin:index' %}" aria-label="Akses Admin atau Panitia">
-          <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
-          <span class="admin-text">Akses Admin</span>
-        </a>
       </div>
     </div>
   </header>
@@ -1154,9 +1139,6 @@
       </div>
       <nav class="footer-nav" aria-label="Navigasi footer">
         <a href="{% url 'registrations:register' event.id %}">Formulir Registrasi</a>
-        <a href="{% url 'dashboard:index' %}">Dasbor Panitia</a>
-        <a href="{% url 'scanner:index' %}">Scanner</a>
-        <a href="{% url 'admin:index' %}">Akses Admin</a>
       </nav>
       <p class="footer-copy">&copy; {% now "Y" %} Pusinfolahta TNI</p>
     </div>
