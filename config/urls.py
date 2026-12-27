@@ -19,8 +19,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # Diputus sementara (halaman yang terhubung dengan login scanner)
-    # path("scanner/", include("scanner.urls")),
-    # path("dashboard/", include("dashboard.urls")),
+    path("scanner/", include("scanner.urls")),
+    path("dashboard/", include("dashboard.urls")),
     path("", include("registrations.urls")),
 ]
