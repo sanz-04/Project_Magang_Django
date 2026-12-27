@@ -13,7 +13,6 @@
       <a class="btn outline" href="{% url 'dashboard:export_xlsx' event.id %}">Unduh Excel</a>
       <a class="btn outline" href="{% url 'dashboard:export_pdf' event.id %}">Unduh PDF</a>
     {% endif %}
-    {% if can_mark %}<a class="btn olive" href="{% url 'scanner:scan' event.id %}">Buka scanner</a>{% endif %}
   </div>
 </div>
 

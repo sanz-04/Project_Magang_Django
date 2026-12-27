@@ -16,7 +16,7 @@ from registrations.models import Registration
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
-    list_display = ("event_name", "start_time", "location", "quota", "status", "register_link", "import_link", "dashboard_link")
+    list_display = ("event_name", "start_time", "location", "quota", "status", "register_link", "import_link")
     list_filter = ("status",)
     search_fields = ("event_name", "location")
 
