@@ -9,7 +9,7 @@
 <body>
   <div class="topbar">
     <span class="brand">PUSINFOLAHTA TNI &middot; DASHBOARD</span>
-    <a href="{% url 'dashboard:index' %}">Acara</a>
+    {% if user.role != "scanner" %}<a href="{% url 'dashboard:index' %}">Acara</a>{% endif %}
     {% if user.role == "scanner" %}<a href="{% url 'scanner:index' %}">Scanner</a>{% endif %}
     <span class="label" style="color:#fff;opacity:.75;margin-left:auto">{{ user.username }}</span>
   </div>

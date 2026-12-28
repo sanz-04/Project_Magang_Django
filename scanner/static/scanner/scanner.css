@@ -27,6 +27,7 @@ input:focus { outline:none; border:1.5px solid var(--olive); box-shadow:0 0 0 2p
 .btn:hover { background:#D4AF37; }
 .btn.secondary { background:var(--olive); color:#fff; border-color:var(--olive); }
 .btn.outline { background:transparent; color:var(--olive); border-color:var(--olive); }
+.btn.btn-sm { display:inline-block; width:auto; padding:6px 12px; font-size:12px; white-space:nowrap; }
 .btn[disabled] { opacity:.5; cursor:not-allowed; }
 .errorlist { list-style:none; margin:6px 0 0; padding:0; color:var(--bad); font-size:.9rem; }
 .msg { padding:10px 12px; border-radius:4px; margin-bottom:12px; border:1px solid var(--bad); background:var(--bad-tint); color:var(--bad); }
