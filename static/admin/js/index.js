@@ -140,6 +140,24 @@
         toggle.focus();
       });
 
+      sidebar.querySelectorAll(".nav-group-toggle").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var panel = document.getElementById(button.getAttribute("aria-controls"));
+          if (!panel) return;
+          var willOpen;
+          if (isDesktop() && body.classList.contains("sidebar-collapsed")) {
+            setDesktopCollapsed(false);
+            willOpen = true;
+          } else {
+            willOpen = button.getAttribute("aria-expanded") !== "true";
+          }
+          button.setAttribute("aria-expanded", String(willOpen));
+          panel.hidden = !willOpen;
+          var group = button.closest(".nav-group");
+          if (group) group.classList.toggle("is-open", willOpen);
+        });
+      });
+
       sidebar.addEventListener("click", function (e) {
         if (!isDesktop() && e.target.closest("a")) setMobileOpen(false);
       });

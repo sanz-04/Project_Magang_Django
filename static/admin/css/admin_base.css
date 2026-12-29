@@ -145,6 +145,9 @@ a.dropdown-item {
 a.nav-item {
   color: var(--muted);
 }
+a.nav-subitem {
+  color: var(--muted);
+}
 a.shortcut-item {
   color: var(--text);
 }

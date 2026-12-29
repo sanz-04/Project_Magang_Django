@@ -16,17 +16,17 @@
   {% block dark-mode-vars %}
     <link rel="stylesheet" href="{% static "admin/css/dark_mode.css" %}" {% csp_nonce_attr %}>
   {% endblock %}
-  <link rel="stylesheet" href="{% static 'admin/css/index.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/css/index.css' %}?v=20261229-2">
   {% block responsive %}
     <link rel="stylesheet" href="{% static "admin/css/responsive.css" %}" {% csp_nonce_attr %}>
     {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% static "admin/css/responsive_rtl.css" %}" {% csp_nonce_attr %}>{% endif %}
   {% endblock %}
-  <link rel="stylesheet" href="{% static 'admin/css/admin_base.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/css/admin_base.css' %}?v=20261229-2">
   {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% block stylesheet_rtl %}{% static "admin/css/rtl.css" %}{% endblock %}" {% csp_nonce_attr %}>{% endif %}
   {% block extrastyle %}{% endblock %}
   {% block extrahead %}{% endblock %}
   {% block blockbots %}<meta name="robots" content="NONE,NOARCHIVE">{% endblock %}
-  <script src="{% static 'admin/js/index.js' %}" defer></script>
+  <script src="{% static 'admin/js/index.js' %}?v=20261229-2" defer></script>
 </head>
 <body class="{% if is_popup %}popup {% endif %}{% block bodyclass %}{% endblock %}"
   data-admin-utc-offset="{% now "Z" %}"
@@ -119,12 +119,42 @@
             <span class="sidebar-text">Beranda</span>
           </a>
           {% for app in available_apps %}
-            {% with first_model=app.models.0 %}
-            <a class="nav-item{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" href="{% if app.models|length == 1 and first_model.admin_url %}{{ first_model.admin_url }}{% elif app.models|length == 1 and first_model.add_url %}{{ first_model.add_url }}{% else %}{{ app.app_url|default:'#' }}{% endif %}" title="{{ app.name }}" aria-label="{{ app.name }}">
-              <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
-              <span class="sidebar-text">{{ app.name }}</span>
-            </a>
-            {% endwith %}
+            {% if app.models|length == 1 %}
+              {% with first_model=app.models.0 %}
+              <a class="nav-item{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" href="{% if first_model.admin_url %}{{ first_model.admin_url }}{% elif first_model.add_url %}{{ first_model.add_url }}{% else %}{{ app.app_url|default:'#' }}{% endif %}" title="{{ app.name }}" aria-label="{{ app.name }}">
+                <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
+                <span class="sidebar-text">{{ app.name }}</span>
+              </a>
+              {% endwith %}
+            {% elif app.models|length > 1 %}
+              <div class="nav-group{% if opts.app_label == app.app_label or app_label == app.app_label %} is-active is-open{% endif %}">
+                <button type="button" class="nav-item nav-group-toggle{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" aria-expanded="{% if opts.app_label == app.app_label or app_label == app.app_label %}true{% else %}false{% endif %}" aria-controls="nav-group-{{ app.app_label }}" aria-label="{{ app.name }}" title="{{ app.name }}">
+                  <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
+                  <span class="sidebar-text nav-group-label">{{ app.name }}</span>
+                  <span class="material-symbols-outlined nav-group-chevron sidebar-text" aria-hidden="true">expand_more</span>
+                </button>
+                <div class="nav-subnav" id="nav-group-{{ app.app_label }}"{% if not opts.app_label == app.app_label and not app_label == app.app_label %} hidden{% endif %}>
+                  {% for model in app.models %}
+                    {% if model.admin_url %}
+                      <a class="nav-subitem{% if model.admin_url in request.path %} active{% endif %}" href="{{ model.admin_url }}" title="{{ model.name }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
+                        <span class="nav-subdot" aria-hidden="true"></span>
+                        <span>{{ model.name }}</span>
+                      </a>
+                    {% elif model.add_url %}
+                      <a class="nav-subitem{% if model.add_url in request.path %} active{% endif %}" href="{{ model.add_url }}" title="{{ model.name }}"{% if model.add_url in request.path %} aria-current="page"{% endif %}>
+                        <span class="nav-subdot" aria-hidden="true"></span>
+                        <span>{{ model.name }}</span>
+                      </a>
+                    {% else %}
+                      <span class="nav-subitem is-disabled">
+                        <span class="nav-subdot" aria-hidden="true"></span>
+                        <span>{{ model.name }}</span>
+                      </span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
           {% endfor %}
         </nav>
         <div class="side-note sidebar-text">{{ available_apps|length }} modul aktif</div>
