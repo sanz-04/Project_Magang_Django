@@ -1,0 +1,459 @@
+/* Menjembatani tampilan halaman bawaan Django Admin dengan kerangka Beranda */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6fbf5;
+  --body-bg: #f6fbf5;
+  --body-fg: #181d1a;
+  --body-quiet-color: #434842;
+  --body-medium-color: #2c3e2d;
+  --body-loud-color: #172819;
+  --link-fg: #2c3e2d;
+  --link-hover-color: #775a19;
+  --link-selected-fg: #775a19;
+  --hairline-color: rgba(195, 200, 192, .6);
+  --border-color: #c3c8c0;
+  --darkened-bg: #f0f5f0;
+  --selected-bg: #ebefea;
+  --selected-row: rgba(254, 212, 136, .35);
+  --primary: #172819;
+  --primary-fg: #ffffff;
+  --secondary: #775a19;
+  --header-bg: #172819;
+  --header-color: #ffffff;
+  --header-link-color: #ffffff;
+  --button-bg: #2c3e2d;
+  --button-fg: #ffffff;
+  --button-hover-bg: #172819;
+  --default-button-bg: #172819;
+  --default-button-hover-bg: #2c3e2d;
+  --close-button-bg: #747871;
+  --close-button-hover-bg: #434842;
+  --delete-button-bg: #ba1a1a;
+  --delete-button-hover-bg: #93000a;
+  --object-tools-bg: #2c3e2d;
+  --object-tools-fg: #ffffff;
+  --object-tools-hover-bg: #172819;
+  --breadcrumbs-bg: transparent;
+  --breadcrumbs-fg: #181d1a;
+  --breadcrumbs-link-fg: #2c3e2d;
+  --message-info-bg: #ccefff;
+  --message-info-icon: url(../img/icon-info.svg);
+  --message-success-bg: #dfd;
+  --message-success-icon: url(../img/icon-yes.svg);
+  --message-warning-bg: #ffc;
+  --message-warning-icon: url(../img/icon-alert.svg);
+  --message-error-bg: #ffefef;
+  --message-error-icon: url(../img/icon-no.svg);
+  --message-debug-bg: #efefef;
+  --message-debug-icon: url(../img/icon-debug.svg);
+  --font-family-primary: var(--font);
+  --font-family-monospace: var(--mono);
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #172819;
+  --body-bg: #172819;
+  --body-fg: #edf2ed;
+  --body-quiet-color: #b7ccb5;
+  --body-medium-color: #dfe4df;
+  --body-loud-color: #ffffff;
+  --link-fg: #b7ccb5;
+  --link-hover-color: #ffdea5;
+  --link-selected-fg: #ffdea5;
+  --hairline-color: rgba(116, 120, 113, .5);
+  --border-color: #4b564c;
+  --darkened-bg: #2c3e2d;
+  --selected-bg: #2f3d30;
+  --selected-row: rgba(254, 212, 136, .2);
+  --primary: #2c3e2d;
+  --primary-fg: #ffffff;
+  --header-bg: #2c3e2d;
+  --header-color: #ffffff;
+  --header-link-color: #ffffff;
+  --button-bg: #2c3e2d;
+  --button-hover-bg: #3c5040;
+  --default-button-bg: #172819;
+  --default-button-hover-bg: #2c3e2d;
+  --close-button-bg: #4b564c;
+  --close-button-hover-bg: #5c685d;
+  --object-tools-bg: #2c3e2d;
+  --object-tools-fg: #ffffff;
+  --object-tools-hover-bg: #172819;
+  --breadcrumbs-bg: transparent;
+  --breadcrumbs-fg: #edf2ed;
+  --breadcrumbs-link-fg: #ffdea5;
+  --message-info-bg: #2c3e2d;
+  --message-success-bg: #254a2c;
+  --message-warning-bg: #6b5214;
+  --message-error-bg: #6e1414;
+  --message-debug-bg: #374238;
+}
+
+/* Mencegah aturan underline bawaan Django menimpa link di kerangka kustom */
+.skip-link,
+.topbar a,
+.sidenav a,
+.site-footer a,
+.profile-dropdown a,
+.quick-link,
+.shortcut-item,
+.model-link,
+.act,
+.recent-link,
+.btn-add,
+.btn-mini,
+.btn-icon,
+.event-link,
+.user-link,
+.facet-link,
+.filter-body a {
+  text-decoration: none !important;
+}
+a.model-link:hover,
+a.recent-link:hover,
+.event-link:hover,
+.user-link:hover,
+.facet-link:hover,
+.filter-body a:hover {
+  text-decoration: underline !important;
+}
+.quick-link:hover,
+.btn-mini:hover,
+.btn-icon:hover,
+.topbar a:hover,
+.sidenav a:hover,
+.site-footer a:hover {
+  text-decoration: none !important;
+}
+
+/* Warna link chrome & Beranda mengikuti index.css, bukan a:link bawaan Django */
+a.brand {
+  color: var(--on-primary);
+}
+a.icon-button {
+  color: var(--secondary-fixed);
+}
+a.topbar-notifications {
+  color: var(--on-primary-muted);
+}
+a.dropdown-item {
+  color: var(--text);
+}
+a.nav-item {
+  color: var(--muted);
+}
+a.nav-subitem {
+  color: var(--muted);
+}
+a.shortcut-item {
+  color: var(--text);
+}
+a.quick-link,
+a.model-link,
+a.recent-link {
+  color: var(--link);
+}
+
+/* base.css mengunci html/body setinggi 100% layar; lepaskan agar footer terdorong ke bawah konten */
+html,
+body {
+  height: auto;
+}
+body {
+  min-height: 100vh;
+}
+.workspace {
+  flex: 1 0 auto;
+}
+
+/* Layout konten utama */
+main.content {
+  font-family: var(--font);
+  color: var(--text);
+  gap: 0;
+}
+#content {
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flow-root;
+}
+#content.colMS,
+#content.colSM,
+#content.colM {
+  margin-right: 0;
+  margin-left: 0;
+}
+#content-main {
+  float: none;
+  width: 100%;
+}
+#content-related {
+  float: none;
+  width: auto;
+  margin: 0;
+  position: static;
+}
+#content-main.app-list .module {
+  margin-bottom: 1.25rem;
+}
+.dashboard #content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.dashboard ul.messagelist {
+  margin: 0;
+}
+.popup main.content {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  gap: 0;
+}
+.popup #content {
+  padding: 20px;
+}
+
+/* Breadcrumb */
+.admin-breadcrumbs {
+  margin-bottom: 1.25rem;
+}
+ol.breadcrumbs {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  color: var(--muted);
+}
+ol.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  list-style: none;
+}
+ol.breadcrumbs li:not([aria-current="page"])::after {
+  content: "›";
+  margin-left: .5rem;
+  color: var(--outline);
+}
+ol.breadcrumbs li[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+ol.breadcrumbs a {
+  color: var(--link) !important;
+  text-decoration: none !important;
+}
+ol.breadcrumbs a:hover {
+  text-decoration: underline !important;
+}
+
+/* Judul & object tools */
+.titles-and-tools {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.titles h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.titles h2 {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.object-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.object-tools li,
+.object-tools li + li {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.object-tools a,
+.object-tools a:link,
+.object-tools a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 40px;
+  float: none;
+  padding: .5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: #ffffff !important;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+}
+.object-tools a:hover,
+.object-tools a:focus {
+  background: var(--default-button-bg);
+  color: #ffffff !important;
+}
+.object-tools a.addlink,
+.object-tools a.viewsitelink {
+  background: var(--secondary-container);
+  color: #261900 !important;
+  border-color: var(--secondary);
+}
+.object-tools a.addlink:hover,
+.object-tools a.viewsitelink:hover {
+  background: var(--secondary-fixed-dim);
+}
+
+/* Panel, tabel, dan form bawaan Django agar serasi */
+#content .module {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  box-shadow: var(--shadow-sm);
+}
+#content .module h2,
+#content .module caption,
+.module caption {
+  background: var(--primary-container);
+  color: var(--on-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-radius: 0;
+}
+#content table thead th,
+#result_list thead th {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-bottom: 0;
+}
+html.dark #content table thead th,
+html.dark #result_list thead th {
+  background: var(--primary-container) !important;
+  color: #ffffff !important;
+}
+#result_list tbody tr:hover {
+  background: var(--surface-low) !important;
+}
+#result_list tbody td a {
+  color: var(--link);
+}
+#content input[type="text"],
+#content input[type="password"],
+#content input[type="email"],
+#content input[type="number"],
+#content input[type="url"],
+#content input[type="search"],
+#content select,
+#content textarea,
+.form-row input[type="text"],
+.form-row select,
+.form-row textarea {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+#content input:focus,
+#content select:focus,
+#content textarea:focus {
+  border-color: var(--primary-container);
+  outline: 2px solid var(--secondary-container);
+  outline-offset: 1px;
+}
+.form-row label {
+  color: var(--text);
+}
+.form-row.help {
+  color: var(--muted);
+}
+.help {
+  color: var(--muted);
+}
+.submit-row {
+  background: var(--surface-low) !important;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+.submit-row input {
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.submit-row input.default {
+  background: var(--primary-container) !important;
+  color: #ffffff !important;
+}
+.collapse {
+  background: transparent;
+}
+.errornote {
+  border-radius: 4px;
+}
+#content-related {
+  background: transparent;
+}
+
+/* Pesan (pesan sukses/error Django) */
+ul.messagelist {
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+ul.messagelist li {
+  border-radius: 4px;
+  font-family: var(--font);
+}
+
+@media (max-width: 767px) {
+  main.content {
+    padding: 1rem;
+  }
+  .titles-and-tools {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
