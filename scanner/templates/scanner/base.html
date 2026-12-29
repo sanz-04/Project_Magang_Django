@@ -7,10 +7,18 @@
   <link rel="stylesheet" href="{% static 'scanner/scanner.css' %}">
 </head>
 <body>
-  <div class="topbar">
-    <span class="brand">{% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}</span>
-  </div>
-  <div class="wrap">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'scanner:index' %}">{% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}</a>
+      {% if user.is_authenticated %}
+      <nav class="topnav" aria-label="Navigasi petugas">
+        <span class="user-tag mono">{{ user.username }}</span>
+        {% if user.role != "scanner" %}<a href="{% url 'dashboard:index' %}" class="navlink">Dashboard</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="wrap">
     {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
   </main>
