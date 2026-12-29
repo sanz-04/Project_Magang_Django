@@ -7,30 +7,25 @@
   <link rel="stylesheet" href="{% static 'scanner/scanner.css' %}">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="{% url 'scanner:index' %}">
-        {% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}
-      </a>
+  <div class="topbar">
+    <span class="brand">PUSINFOLAHTA TNI &middot; SCANNER</span>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'scanner:logout' %}" style="margin:0">{% csrf_token %}
+      <span class="brand">{% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}</span>
       {% if user.is_authenticated %}
-      <nav class="topnav" aria-label="Navigasi petugas">
-        <span class="user-tag mono">{{ user.username }}</span>
-        <a href="{% url 'dashboard:index' %}" class="navlink">Dashboard</a>
-        <form method="post" action="{% url 'scanner:logout' %}" class="logout-form">
-          {% csrf_token %}
-          <button type="submit" class="linkbtn">Keluar</button>
-        </form>
-      </nav>
-      {% endif %}
-    </div>
-  </header>
-
-  <main class="wrap">
-    {% if messages %}
-      {% for m in messages %}
-        <div class="msg{% if m.tags %} msg-{{ m.tags }}{% endif %}">{{ m }}</div>
-      {% endfor %}
+      <a href="{% url 'dashboard:index' %}" style="color:#fff;margin-right:12px">Dashboard</a>
+      <form method="post" action="{% url 'scanner:logout' %}" style="margin:0">{% csrf_token %}
+        <button type="submit" class="linkbtn">Keluar</button>
+      </form>
     {% endif %}
+  </div>
+  <div class="wrap">
+    {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+  <div class="topbar">
+    <span class="brand">{% block brand %}PUSINFOLAHTA TNI &middot; SCANNER{% endblock %}</span>
+  </div>
+  <div class="wrap">
+    {% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
   </main>
 </body>

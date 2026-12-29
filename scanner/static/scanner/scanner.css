@@ -1,5 +1,5 @@
 /* Sistem desain "Sovereign Command Interface":
-   Olive #2C3E2D, Emas #C5A059, Sudut 4px, Tanpa bentuk pil */
+Olive #2C3E2D, Emas #C5A059, Sudut 4px, Tanpa bentuk pil */
 :root {
   --olive: #2C3E2D;
   --olive-dark: #172418;
@@ -282,6 +282,10 @@ input[type=radio]:focus-visible {
   background: var(--well);
   text-decoration: none;
 }
+.btn.btn-sm { display: inline-block; 
+  width: auto; padding: 6px 12px; 
+  font-size: 12px; white-space: nowrap; 
+}
 .btn[disabled] {
   opacity: .5;
   cursor: not-allowed;
@@ -490,3 +494,4 @@ table.grid tbody tr:nth-child(even) td { background: var(--bg); }
   .overlay { padding: 18px 14px; }
   .overlay .headline { font-size: 1.55rem; }
 }
+

@@ -4,7 +4,8 @@
 {% block content %}
 <div id="app" data-scan-url="{% url 'scanner:scan_api' event.id %}" data-gate="{{ gate }}" data-auto-hide-ms="2500">
   {% csrf_token %}
-
+  <h1>{{ event.event_name }}</h1>
+  <p class="label" style="margin:0 0 12px">Pintu: <span class="mono">{{ gate }}</span> &middot; <a class="btn outline btn-sm" href="{% url 'scanner:index' %}">Ganti</a></p>
   <section class="panel panel-framed">
     <header class="panel-head">
       <span>Pos Pemindaian Aktif</span>
