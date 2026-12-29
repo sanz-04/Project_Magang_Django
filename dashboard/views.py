@@ -26,6 +26,8 @@ def _event(event_id):
 
 @role_required(VIEW_ROLES)
 def index(request):
+    if getattr(request.user, "role", "") == "scanner":
+        return redirect("scanner:index")
     events = Event.objects.filter(status__in=VISIBLE_STATUSES).order_by("-start_time")
     return render(request, "dashboard/index.html", {"rows": [(e, event_mini(e)) for e in events]})
 

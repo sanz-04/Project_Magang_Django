@@ -18,9 +18,23 @@ from registrations.qr import render_qr_png
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
-    list_display = ("event_name", "start_time", "location", "quota", "status", "register_link", "import_link", "dashboard_link")
     list_filter = ("status",)
     search_fields = ("event_name", "location")
+
+    def get_list_display(self, request):
+        # Scanner diarahkan ke halaman pilih acara scanner saat klik "Buka".
+        is_scanner = getattr(request.user, "role", "") == "scanner"
+
+        @admin.display(description="Dashboard")
+        def dashboard_link(obj):
+            if obj.status == Event.Status.DRAFT:
+                return "-"          # dashboard hanya untuk acara yang sudah dipublikasikan
+            if is_scanner:
+                return format_html('<a href="{}">Buka</a>', reverse("scanner:index"))
+            return format_html('<a href="{}">Buka</a>', reverse("dashboard:event", args=[obj.pk]))
+
+        return ("event_name", "start_time", "location", "quota", "status",
+                "register_link", "import_link", dashboard_link)
 
     @admin.display(description="Undangan")
     def import_link(self, obj):
@@ -54,12 +68,6 @@ class EventAdmin(admin.ModelAdmin):
             reg_url,
         )
 
-    @admin.display(description="Dashboard")
-    def dashboard_link(self, obj):
-        if obj.status == Event.Status.DRAFT:
-            return "-"          # dashboard hanya untuk acara yang sudah dipublikasikan
-        return format_html('<a href="{}">Buka</a>', reverse("dashboard:event", args=[obj.pk]))
-    
     def get_urls(self):
         # URL khusus harus di depan agar tidak tertangkap pola bawaan admin
         custom = [

@@ -9,12 +9,9 @@
 <body>
   <div class="topbar">
     <span class="brand">PUSINFOLAHTA TNI &middot; DASHBOARD</span>
-    <a href="{% url 'dashboard:index' %}">Acara</a>
-    {% if user.role == "scanner" or user.role == "super_admin" %}<a href="{% url 'scanner:index' %}">Scanner</a>{% endif %}
-    <form method="post" action="{% url 'scanner:logout' %}">{% csrf_token %}
-      <span class="label" style="color:#fff;opacity:.75">{{ user.username }}</span>
-      <button type="submit" class="linkbtn">Keluar</button>
-    </form>
+    {% if user.role != "scanner" %}<a href="{% url 'dashboard:index' %}">Acara</a>{% endif %}
+    {% if user.role == "scanner" %}<a href="{% url 'scanner:index' %}">Scanner</a>{% endif %}
+    <span class="label" style="color:#fff;opacity:.75;margin-left:auto">{{ user.username }}</span>
   </div>
   <div class="container">
     {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}

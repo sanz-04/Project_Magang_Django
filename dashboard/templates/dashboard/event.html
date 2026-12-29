@@ -3,7 +3,13 @@
 {% block content %}
 <div class="pagehead">
   <div>
-    <div class="label crumb"><a href="{% url 'dashboard:index' %}">Dashboard</a> &rsaquo; Acara</div>
+    <div class="label crumb">
+      {% if user.role == "scanner" %}
+        <a href="{% url 'scanner:index' %}">Scanner</a> &rsaquo; Acara
+      {% else %}
+        <a href="{% url 'dashboard:index' %}">Dashboard</a> &rsaquo; Acara
+      {% endif %}
+    </div>
     <h1>{{ event.event_name }}</h1>
     <p class="muted" style="margin:6px 0 0">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}
       &middot; <span class="badge">{{ event.get_status_display }}</span></p>
@@ -13,7 +19,6 @@
       <a class="btn outline" href="{% url 'dashboard:export_xlsx' event.id %}">Unduh Excel</a>
       <a class="btn outline" href="{% url 'dashboard:export_pdf' event.id %}">Unduh PDF</a>
     {% endif %}
-    {% if can_mark %}<a class="btn olive" href="{% url 'scanner:scan' event.id %}">Buka scanner</a>{% endif %}
   </div>
 </div>
 

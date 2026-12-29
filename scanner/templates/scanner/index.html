@@ -49,6 +49,21 @@
       <div class="actions">
         <button type="submit" class="btn">Buka Scanner</button>
       </div>
+      <table class="grid">
+        <thead><tr><th></th><th>Acara</th><th>Hadir / Terkonfirmasi</th><th></th></tr></thead>        
+        <tbody>
+        {% for event, stats in rows %}
+          <tr>
+            <td><input type="radio" name="event" value="{% url 'scanner:scan' event.id %}" {% if forloop.first %}checked{% endif %} aria-label="{{ event.event_name }}"></td>
+            <td><strong>{{ event.event_name }}</strong><br><span class="label">{{ event.start_time|date:"j F Y, H:i" }}</span></td>
+            <td class="mono">{{ stats.attended }} / {{ stats.expected }}</td>
+            <td><a class="btn outline btn-sm" href="{% url 'dashboard:event' event.id %}">Dashboard</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div style="height:14px"></div>
+      <button type="submit" class="btn">Buka scanner</button>
     </form>
     {% else %}
       <div class="well">
