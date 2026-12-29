@@ -154,6 +154,18 @@ a.recent-link {
   color: var(--link);
 }
 
+/* base.css mengunci html/body setinggi 100% layar; lepaskan agar footer terdorong ke bawah konten */
+html,
+body {
+  height: auto;
+}
+body {
+  min-height: 100vh;
+}
+.workspace {
+  flex: 1 0 auto;
+}
+
 /* Layout konten utama */
 main.content {
   font-family: var(--font);
