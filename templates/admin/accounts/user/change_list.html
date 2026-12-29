@@ -166,8 +166,6 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="{% url 'admin:index' %}">Beranda</a>
           <span class="sep">&rsaquo;</span>
-          <a href="{% url 'admin:app_list' app_label=cl.opts.app_label %}">{{ cl.opts.app_config.verbose_name }}</a>
-          <span class="sep">&rsaquo;</span>
           <span class="current">{{ cl.opts.verbose_name_plural|capfirst }}</span>
         </nav>
       </div>

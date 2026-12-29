@@ -119,10 +119,12 @@
             <span class="sidebar-text">Beranda</span>
           </a>
           {% for app in available_apps %}
-            <a class="nav-item{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" href="{% if request.path == admin_index_url %}#{{ app.app_label }}{% else %}{{ app.app_url|default:'#' }}{% endif %}" title="{{ app.name }}" aria-label="{{ app.name }}">
+            {% with first_model=app.models.0 %}
+            <a class="nav-item{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" href="{% if app.models|length == 1 and first_model.admin_url %}{{ first_model.admin_url }}{% elif app.models|length == 1 and first_model.add_url %}{{ first_model.add_url }}{% else %}{{ app.app_url|default:'#' }}{% endif %}" title="{{ app.name }}" aria-label="{{ app.name }}">
               <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
               <span class="sidebar-text">{{ app.name }}</span>
             </a>
+            {% endwith %}
           {% endfor %}
         </nav>
         <div class="side-note sidebar-text">{{ available_apps|length }} modul aktif</div>
