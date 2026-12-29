@@ -1,0 +1,191 @@
+{% load i18n static tz %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE|default:"id" }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr,auto' }}" class="dark" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title|default:"Administrasi" }} | PUSINFOLAHTA TNI{% endblock %}</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% block stylesheet %}{% static "admin/css/base.css" %}{% endblock %}" {% csp_nonce_attr %}>
+  {% block dark-mode-vars %}
+    <link rel="stylesheet" href="{% static "admin/css/dark_mode.css" %}" {% csp_nonce_attr %}>
+  {% endblock %}
+  <link rel="stylesheet" href="{% static 'admin/css/index.css' %}">
+  {% block responsive %}
+    <link rel="stylesheet" href="{% static "admin/css/responsive.css" %}" {% csp_nonce_attr %}>
+    {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% static "admin/css/responsive_rtl.css" %}" {% csp_nonce_attr %}>{% endif %}
+  {% endblock %}
+  <link rel="stylesheet" href="{% static 'admin/css/admin_base.css' %}">
+  {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% block stylesheet_rtl %}{% static "admin/css/rtl.css" %}{% endblock %}" {% csp_nonce_attr %}>{% endif %}
+  {% block extrastyle %}{% endblock %}
+  {% block extrahead %}{% endblock %}
+  {% block blockbots %}<meta name="robots" content="NONE,NOARCHIVE">{% endblock %}
+  <script src="{% static 'admin/js/index.js' %}" defer></script>
+</head>
+<body class="{% if is_popup %}popup {% endif %}{% block bodyclass %}{% endblock %}"
+  data-admin-utc-offset="{% now "Z" %}"
+  data-admin-server-timezone="{% get_current_timezone as time_zone %}{{ time_zone }}">
+
+{% if not is_popup %}
+  {% if user.is_authenticated %}<a class="skip-link" href="#main-content">Lewati ke konten utama</a>{% endif %}
+  {% block header %}
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          {% if user.is_authenticated and has_permission %}
+            <button type="button" class="icon-button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" title="Buka/Tutup Sidebar" aria-label="Buka atau tutup navigasi">
+              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
+          {% endif %}
+          <a class="brand" href="{% url 'admin:index' %}" style="text-decoration:none;">
+            <span class="brand-mark" aria-hidden="true"><span class="material-symbols-outlined">shield</span></span>
+            <div class="brand-copy">
+              <div class="brand-title">
+                <span class="brand-title-full">PUSINFOLAHTA TNI &mdash; ADMINISTRASI SITUS</span>
+                <span class="brand-title-short">ADMINISTRASI SITUS</span>
+              </div>
+              <div class="brand-sub">SISTEM MANAJEMEN &amp; OTORISASI DATA KEDINASAN</div>
+            </div>
+          </a>
+        </div>
+
+        {% if user.is_authenticated %}
+          <div class="topbar-actions">
+            <a class="icon-button topbar-notifications" href="{% url 'admin:index' %}#recent-actions" title="Lihat tindakan terbaru" aria-label="Lihat tindakan terbaru">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            </a>
+            <div class="topbar-divider" aria-hidden="true"></div>
+            <div class="profile-menu" id="profile-menu-container">
+              <button type="button" class="icon-button profile-toggle" id="profile-menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="profile-dropdown" title="Menu akun {{ user.get_username }}" aria-label="Buka menu akun">
+                <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+              </button>
+              <div class="profile-dropdown" id="profile-dropdown" hidden>
+                <div class="profile-id">
+                  <div class="profile-id-name">{{ user.get_username|upper }}</div>
+                  <div class="profile-id-role">
+                    {% if user.is_superuser %}Super Admin{% else %}{{ user.get_role_display|default:"Administrator" }}{% endif %}
+                  </div>
+                </div>
+                <a class="dropdown-item" href="{% url 'admin:password_change' %}">
+                  <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                  <span>GANTI SANDI</span>
+                </a>
+                <button type="button" class="dropdown-item" id="theme-toggle">
+                  <span class="material-symbols-outlined" id="theme-icon" aria-hidden="true">light_mode</span>
+                  <span id="theme-label">MODE TERANG</span>
+                </button>
+                <div class="dropdown-divider" aria-hidden="true"></div>
+                <form method="post" action="{% url 'admin:logout' %}" class="logout-form">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item danger">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span>KELUAR</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+            <button type="button" class="icon-button theme-toggle-mobile" id="theme-toggle-mobile" title="Ganti tema" aria-label="Ganti tema tampilan">
+              <span class="material-symbols-outlined" id="theme-icon-mobile" aria-hidden="true">light_mode</span>
+            </button>
+          </div>
+        {% endif %}
+        {% block nav-global %}{% endblock %}
+      </div>
+    </header>
+    {% if user.is_authenticated and has_permission %}<div class="sidebar-overlay" id="sidebar-overlay" hidden></div>{% endif %}
+  {% endblock %}
+
+  <div class="workspace">
+  {% block nav-sidebar %}
+    {% if user.is_authenticated and has_permission %}
+      {% url 'admin:index' as admin_index_url %}
+      <aside class="sidenav" id="sidebar" aria-label="Navigasi administrasi">
+        <div class="sidenav-head">
+          <div class="sidenav-mark" aria-hidden="true"><span class="material-symbols-outlined">admin_panel_settings</span></div>
+          <div class="sidebar-text">
+            <div class="sidenav-title">Administrasi Situs</div>
+            <div class="sidenav-sub">Sistem Registrasi TNI</div>
+          </div>
+        </div>
+        <nav class="sidenav-nav">
+          <a class="nav-item{% if request.path == admin_index_url %} active{% endif %}" href="{{ admin_index_url }}" title="Beranda" aria-label="Beranda"{% if request.path == admin_index_url %} aria-current="page"{% endif %}>
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span class="sidebar-text">Beranda</span>
+          </a>
+          {% for app in available_apps %}
+            <a class="nav-item{% if opts.app_label == app.app_label or app_label == app.app_label %} active{% endif %}" href="{% if request.path == admin_index_url %}#{{ app.app_label }}{% else %}{{ app.app_url|default:'#' }}{% endif %}" title="{{ app.name }}" aria-label="{{ app.name }}">
+              <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
+              <span class="sidebar-text">{{ app.name }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+        <div class="side-note sidebar-text">{{ available_apps|length }} modul aktif</div>
+      </aside>
+    {% endif %}
+  {% endblock %}
+{% endif %}
+
+  <main class="content" id="main-content" tabindex="-1">
+    {% block nav-breadcrumbs %}
+      {% if not is_popup and user.is_authenticated %}
+        <nav class="admin-breadcrumbs" aria-label="Breadcrumbs">
+          {% block breadcrumbs %}
+            <ol class="breadcrumbs">
+              <li><a href="{% url 'admin:index' %}">Beranda</a></li>
+              {% if title %}<li aria-current="page">{{ title }}</li>{% endif %}
+            </ol>
+          {% endblock %}
+        </nav>
+      {% endif %}
+    {% endblock %}
+
+    <div id="content" class="{% block coltype %}colM{% endblock %}">
+      {% block messages %}
+        {% if messages %}
+          <ul class="messagelist">{% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message|capfirst }}</li>
+          {% endfor %}</ul>
+        {% endif %}
+      {% endblock messages %}
+
+      {% if not is_popup %}
+        {% block page_header %}
+          <div class="titles-and-tools">
+            <div class="titles">
+              {% block pretitle %}{% endblock %}
+              {% block content_title %}{% if title %}<h1>{{ title }}</h1>{% endif %}{% endblock %}
+              {% block content_subtitle %}{% if subtitle %}<h2>{{ subtitle }}</h2>{% endif %}{% endblock %}
+            </div>
+            {% block object-tools %}{% endblock %}
+          </div>
+        {% endblock %}
+      {% endif %}
+
+      {% block content %}
+        {{ content }}
+      {% endblock %}
+      {% block sidebar %}{% endblock %}
+    </div>
+  </main>
+
+{% if not is_popup %}
+  </div>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="sig">MARKAS BESAR TENTARA NASIONAL INDONESIA &bull; PUSINFOLAHTA TNI</div>
+      <div class="copy">&copy; {% now "Y" %} Sistem Registrasi &amp; Administrasi Kedinasan. Hak Cipta Dilindungi.</div>
+    </div>
+    {% block footer %}{% endblock %}
+  </footer>
+{% endif %}
+
+{% block extrabody %}{% endblock %}
+</body>
+</html>

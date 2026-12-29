@@ -1,8 +1,9 @@
     (function () {
       try {
-        if (localStorage.getItem("tni-theme") === "light") {
-          document.documentElement.classList.remove("dark");
-        }
+        var stored = localStorage.getItem("tni-theme");
+        var isDark = stored === null ? true : stored === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
       } catch (e) { /* penyimpanan diblokir */ }
     })();
 
@@ -29,6 +30,8 @@
 
       function updateUI(isDark) {
         root.classList.toggle("dark", isDark);
+        root.dataset.theme = isDark ? "dark" : "light";
+        if (document.body) document.body.classList.toggle("dark", isDark);
         if (icon) icon.textContent = isDark ? "light_mode" : "dark_mode";
         if (iconMobile) iconMobile.textContent = isDark ? "light_mode" : "dark_mode";
         if (label) label.textContent = isDark ? "MODE TERANG" : "MODE GELAP";
@@ -43,7 +46,10 @@
       function toggleTheme() {
         var isDark = !root.classList.contains("dark");
         updateUI(isDark);
-        try { localStorage.setItem(KEY, isDark ? "dark" : "light"); } catch (e) { /* abaikan */ }
+        try {
+          localStorage.setItem(KEY, isDark ? "dark" : "light");
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+        } catch (e) { /* abaikan */ }
       }
 
       var toggle = document.getElementById("theme-toggle");
