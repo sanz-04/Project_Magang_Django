@@ -227,7 +227,17 @@
       display: grid; place-items: center; color: #172819;
     }
     .qr-tile .material-symbols-outlined { font-size: 26px; }
-    .link-actions { display: flex; flex-direction: column; gap: .25rem; }
+    .link-actions { display: flex; align-items: center; gap: .375rem; }
+    .btn-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; flex-shrink: 0; padding: 0;
+      border-radius: 4px; border: 1px solid var(--border); background: transparent;
+      color: var(--text); text-decoration: none; cursor: pointer;
+    }
+    .btn-icon:hover { background: var(--surface-low); }
+    .btn-icon:active { background: var(--surface-container); }
+    .btn-icon:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+    .btn-icon .material-symbols-outlined { font-size: 20px; }
     .btn-mini {
       display: inline-flex; align-items: center; gap: .25rem; padding: .125rem .5rem;
       border-radius: 4px; border: 1px solid var(--border); background: transparent;
@@ -471,14 +481,18 @@
                                 <span class="material-symbols-outlined">qr_code_2</span>
                               </div>
                               <div class="link-actions">
-                                <a class="btn-mini" href="{% url 'registrations:register' event.pk %}" target="_blank" rel="noopener">
-                                  <span class="material-symbols-outlined">open_in_new</span>
-                                  <span>Buka Link</span>
+                                <a class="btn-icon" href="{% url 'admin:events_event_qr' event.pk %}?download=1"
+                                   title="Unduh QR pendaftaran" aria-label="Unduh QR pendaftaran">
+                                  <span class="material-symbols-outlined" aria-hidden="true">download</span>
                                 </a>
-                                <button type="button" class="btn-mini js-copy"
-                                        data-url="{{ request.scheme }}://{{ request.get_host }}{% url 'registrations:register' event.pk %}">
-                                  <span class="material-symbols-outlined">content_copy</span>
-                                  <span>Salin Link</span>
+                                <a class="btn-icon" href="{% url 'registrations:register' event.pk %}" target="_blank" rel="noopener"
+                                   title="Buka link pendaftaran" aria-label="Buka link pendaftaran">
+                                  <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                                </a>
+                                <button type="button" class="btn-icon js-copy"
+                                        data-url="{{ request.scheme }}://{{ request.get_host }}{% url 'registrations:register' event.pk %}"
+                                        title="Salin link pendaftaran" aria-label="Salin link pendaftaran">
+                                  <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
                                 </button>
                               </div>
                             </div>
