@@ -1,0 +1,225 @@
+{% extends "admin/base.html" %}
+{% load i18n log static %}
+
+{% block title %}PUSINFOLAHTA TNI &mdash; Administrasi Situs{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard admin-home{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block page_header %}{% endblock %}
+
+{% block content %}
+      <section class="banner" aria-labelledby="welcome-title">
+        <div class="banner-main">
+          <div class="banner-icon" aria-hidden="true"><span class="material-symbols-outlined">waving_hand</span></div>
+          <div>
+            <h1 id="welcome-title">Selamat Datang, {{ user.get_username|upper }}</h1>
+            <p>Pusat kendali modul data, otorisasi personel, dan pemantauan log aktivitas sistem Pusinfolahta TNI.</p>
+            <div class="banner-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <span>SESI AKTIF &bull; {% if user.is_superuser %}SUPER ADMIN{% else %}{{ user.get_role_display|default:"ADMIN"|upper }}{% endif %}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="col-left">
+          <section class="card" aria-labelledby="profile-name">
+            <div class="profile-cover" aria-hidden="true"></div>
+            <div class="profile-body">
+              <div class="avatar" aria-hidden="true">
+                {{ user.get_username|slice:":2"|upper }}
+                {% if user.is_active %}<span class="avatar-status" title="Akun aktif"></span>{% endif %}
+              </div>
+              <h2 class="profile-name" id="profile-name">{{ user.get_full_name|default:user.get_username|upper }}</h2>
+              <p class="profile-role">
+                {% if user.is_superuser %}Super Admin{% else %}{{ user.get_role_display|default:"Administrator" }}{% endif %}
+                &bull; Pusinfolahta TNI
+              </p>
+              <div class="profile-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>STATUS: {{ user.is_active|yesno:"AKTIF,NONAKTIF" }} &bull; TEROTORISASI</span>
+              </div>
+              <div class="profile-meta">
+                <div class="meta-box">
+                  <div class="meta-label">UNIT</div>
+                  <div class="meta-value">Pusinfolahta TNI</div>
+                </div>
+                <div class="meta-box">
+                  <div class="meta-label">MODUL AKTIF</div>
+                  <div class="meta-value">{{ app_list|length }} Modul</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="shortcuts-title">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                <h2 id="shortcuts-title">Panduan &amp; Pintasan</h2>
+              </div>
+              <span class="card-head-meta">SISTEM</span>
+            </div>
+            <div class="shortcut-list">
+              {% if perms.accounts.view_user %}
+                <a class="shortcut-item" href="{% url 'admin:accounts_user_changelist' %}">
+                  <span class="shortcut-main">
+                    <span class="shortcut-icon" aria-hidden="true"><span class="material-symbols-outlined">manage_accounts</span></span>
+                    <span>
+                      <span class="shortcut-title">Manajemen Pengguna</span>
+                      <span class="shortcut-desc" style="display:block">Kelola akun &amp; hak akses</span>
+                    </span>
+                  </span>
+                  <span class="material-symbols-outlined shortcut-chevron" aria-hidden="true">chevron_right</span>
+                </a>
+              {% endif %}
+              {% if perms.events.view_event %}
+                <a class="shortcut-item" href="{% url 'admin:events_event_changelist' %}">
+                  <span class="shortcut-main">
+                    <span class="shortcut-icon is-gold" aria-hidden="true"><span class="material-symbols-outlined">event</span></span>
+                    <span>
+                      <span class="shortcut-title">Manajemen Events</span>
+                      <span class="shortcut-desc" style="display:block">Jadwal &amp; kegiatan kedinasan</span>
+                    </span>
+                  </span>
+                  <span class="material-symbols-outlined shortcut-chevron" aria-hidden="true">chevron_right</span>
+                </a>
+              {% endif %}
+              {% if perms.scanner.view_scanlog %}
+                <a class="shortcut-item" href="{% url 'admin:scanner_scanlog_changelist' %}">
+                  <span class="shortcut-main">
+                    <span class="shortcut-icon" aria-hidden="true"><span class="material-symbols-outlined">qr_code_scanner</span></span>
+                    <span>
+                      <span class="shortcut-title">Log Pemindaian QR</span>
+                      <span class="shortcut-desc" style="display:block">Pantau log scan &amp; pengiriman QR</span>
+                    </span>
+                  </span>
+                  <span class="material-symbols-outlined shortcut-chevron" aria-hidden="true">chevron_right</span>
+                </a>
+              {% endif %}
+              {% if not perms.accounts.view_user and not perms.events.view_event and not perms.scanner.view_scanlog %}
+                <p class="empty-note">Belum ada pintasan yang tersedia untuk akun ini.</p>
+              {% endif %}
+            </div>
+          </section>
+        </div>
+
+        <div class="col-right">
+          {% if perms.events.view_event or perms.accounts.view_user or perms.registrations.view_registration or perms.scanner.view_scanlog %}
+            <div class="quick-grid">
+              {% if perms.events.view_event %}
+                <article class="quick-card">
+                  <span class="quick-icon is-gold" aria-hidden="true"><span class="material-symbols-outlined">event</span></span>
+                  <h3>Events</h3>
+                  <p>Kelola jadwal, lokasi, kuota, dan status kegiatan.</p>
+                  <a class="quick-link" href="{% url 'admin:events_event_changelist' %}">Buka Events</a>
+                </article>
+              {% endif %}
+              {% if perms.accounts.view_user %}
+                <article class="quick-card">
+                  <span class="quick-icon" aria-hidden="true"><span class="material-symbols-outlined">manage_accounts</span></span>
+                  <h3>Pengguna</h3>
+                  <p>Kelola akun, peran, dan status aktif petugas.</p>
+                  <a class="quick-link" href="{% url 'admin:accounts_user_changelist' %}">Buka Pengguna</a>
+                </article>
+              {% endif %}
+              {% if perms.registrations.view_registration or perms.scanner.view_scanlog %}
+                <article class="quick-card">
+                  <span class="quick-icon" aria-hidden="true"><span class="material-symbols-outlined">how_to_reg</span></span>
+                  <h3>Registrations &amp; Scanner</h3>
+                  <p>Pantau pendaftaran, pengiriman QR, dan log pemindaian.</p>
+                  {% if perms.registrations.view_registration %}
+                    <a class="quick-link" href="{% url 'admin:registrations_registration_changelist' %}">Buka Registrations</a>
+                  {% else %}
+                    <a class="quick-link" href="{% url 'admin:scanner_scanlog_changelist' %}">Buka Scanner</a>
+                  {% endif %}
+                </article>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <section class="card" aria-labelledby="modules-title">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                <h2 id="modules-title">Modul Administrasi Sistem</h2>
+              </div>
+              <span class="card-head-meta">{{ app_list|length }} MODUL</span>
+            </div>
+            {% for app in app_list %}
+              <div class="module-group" id="{{ app.app_label }}">
+                <div class="module-head">
+                  <div class="module-head-left">
+                    <span class="material-symbols-outlined" data-app="{{ app.app_label }}" aria-hidden="true">apps</span>
+                    <h3>{{ app.name|upper }}</h3>
+                  </div>
+                  <span class="module-code">MOD-{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                </div>
+                {% for model in app.models %}
+                  <div class="module-row">
+                    {% if model.admin_url %}
+                      <a class="model-link" href="{{ model.admin_url }}">{{ model.name }}</a>
+                    {% else %}
+                      <span class="model-link">{{ model.name }}</span>
+                    {% endif %}
+                    <div class="row-actions">
+                      {% if model.add_url %}
+                        <a class="act add" href="{{ model.add_url }}">+ Tambah</a>
+                      {% endif %}
+                      {% if model.admin_url %}
+                        {% if model.view_only %}
+                          <a class="act view" href="{{ model.admin_url }}">Lihat</a>
+                        {% else %}
+                          <a class="act change" href="{{ model.admin_url }}">Ubah</a>
+                        {% endif %}
+                      {% endif %}
+                    </div>
+                  </div>
+                {% empty %}
+                  <div class="module-row"><span class="empty-note" style="padding:0">Tidak ada model yang dapat diakses.</span></div>
+                {% endfor %}
+              </div>
+            {% empty %}
+              <p class="empty-note">Anda tidak memiliki izin untuk melihat modul apa pun.</p>
+            {% endfor %}
+          </section>
+
+          <section class="card" id="recent-actions" aria-labelledby="recent-title">
+            {% get_admin_log 10 as admin_log for_user user %}
+            <div class="recent-head">
+              <div>
+                <h2 id="recent-title">Tindakan terbaru</h2>
+                <p>Tindakan saya</p>
+              </div>
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+            </div>
+            <ul class="recent-list">
+              {% for entry in admin_log %}
+                <li>
+                  <span class="material-symbols-outlined recent-act-icon{% if entry.action_flag == 1 %} is-add{% elif entry.action_flag == 3 %} is-delete{% endif %}" aria-hidden="true">
+                    {% if entry.action_flag == 1 %}add{% elif entry.action_flag == 3 %}close{% else %}edit{% endif %}
+                  </span>
+                  <div class="recent-content">
+                    {% with entry_url=entry.get_admin_url %}
+                      {% if entry_url %}
+                        <a class="recent-link" href="{{ entry_url }}">{{ entry.object_repr }}</a>
+                      {% else %}
+                        <span class="recent-link">{{ entry.object_repr }}</span>
+                      {% endif %}
+                    {% endwith %}
+                    <span class="recent-sub">
+                      {{ entry.content_type.name|capfirst }} &mdash;
+                      {% if entry.action_flag == 1 %}tambah{% elif entry.action_flag == 3 %}hapus{% else %}ubah{% endif %}
+                      {% if entry.get_change_message %}&middot; {{ entry.get_change_message }}{% endif %}
+                    </span>
+                  </div>
+                </li>
+              {% empty %}
+                <li><span class="empty-note" style="padding:0">Belum ada tindakan tercatat untuk akun ini.</span></li>
+              {% endfor %}
+            </ul>
+          </section>
+        </div>
+      </div>
+{% endblock %}

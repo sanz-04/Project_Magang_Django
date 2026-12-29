@@ -3,55 +3,460 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Pendaftaran{% endblock %}</title>
+  <title>{% block title %}Pendaftaran{% endblock %} &middot; Pusinfolahta TNI</title>
   <style>
-    :root { --bg:#f3f5f7; --card:#fff; --ink:#1b2530; --muted:#5b6876; --line:#cfd8e0;
-            --accent:#1f5f3f; --accent-ink:#fff; --err:#b3261e; --ok:#1b6b3a; }
+    /* Sistem desain "Sovereign Command Interface":
+       Olive #2C3E2D, Emas #C5A059, Sudut 4px, Tanpa bentuk pil */
+    :root {
+      --olive: #2C3E2D;
+      --olive-dark: #172418;
+      --olive-table: #1E2C1F;
+      --gold: #C5A059;
+      --gold-hover: #D4AF37;
+      --gold-border: #B38F44;
+      --bg: #F8FAF8;
+      --card: #FFFFFF;
+      --well: #EFF3EF;
+      --well-line: #CBD5CB;
+      --line: #D6DDD6;
+      --hairline: #E0E6E0;
+      --ink: #1F2421;
+      --muted: #5A645D;
+      --ok: #1B5E20;
+      --ok-tint: #E8F5E9;
+      --bad: #B71C1C;
+      --bad-tint: #FFEBEE;
+      --warn: #785A1A;
+      --warn-tint: #FFDEA5;
+      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink);
-           font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    .wrap { max-width:560px; margin:0 auto; padding:16px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
-    h1 { font-size:1.35rem; margin:0 0 4px; }
-    h2 { font-size:1.05rem; margin:0 0 12px; }
-    .muted { color:var(--muted); font-size:.92rem; margin:0 0 12px; }
-    .field { margin-bottom:14px; }
-    label { display:block; font-weight:600; margin-bottom:4px; }
-    .hint { color:var(--muted); font-size:.85rem; margin:4px 0 0; }
-    input[type=text], input[type=search], input[type=email], input[type=tel], select, textarea {
-      width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
-    input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
-    .choice { display:flex; gap:10px; align-items:center; padding:12px; border:1px solid var(--line);
-              border-radius:8px; margin-bottom:8px; font-weight:500; cursor:pointer; }
-    .choice input { width:auto; }
-    .btn { display:block; width:100%; padding:13px; border:0; border-radius:8px; background:var(--accent);
-           color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer;text-decoration:none; text-align:center; }
-    .btn[disabled] { opacity:.5; cursor:not-allowed; }
-    .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
-    .link { background:none; border:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit; padding:0; }
-    .errorlist { list-style:none; margin:4px 0 0; padding:0; color:var(--err); font-size:.9rem; }
-    .msg { padding:10px 12px; border-radius:8px; margin-bottom:12px; }
-    .msg.error { background:#fdecea; color:var(--err); }
-    .msg.success { background:#e8f5ec; color:var(--ok); }
-    .results { list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--line); border-radius:8px; max-height:260px; overflow:auto; }
-    .results button { display:block; width:100%; text-align:left; padding:10px 12px; border:0; background:#fff; font:inherit; cursor:pointer; }
-    .results li + li button { border-top:1px solid var(--line); }
-    .results button:hover, .results button:focus { background:#eef5f1; }
-    .results small { display:block; color:var(--muted); }
-    .chosen { padding:10px 12px; background:#eef5f1; border-radius:8px; margin:0 0 8px; }
-    dl { margin:0; } dt { color:var(--muted); font-size:.85rem; } dd { margin:0 0 10px; font-weight:600; }
-    .msg.warning { background:#fff4e0; color:#8a5a00; }
-    .qr { display:block; margin:0 auto 12px; width:100%; max-width:340px; height:auto; image-rendering:pixelated; }
-    ul.plain { list-style:none; margin:0 0 12px; padding:0; }
-    ul.plain li { padding:6px 0; border-bottom:1px solid var(--line); }
-    .ok { color:var(--ok); font-weight:600; } .bad { color:var(--err); font-weight:600; }
-    [hidden] { display:none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Command Topbar */
+    .topbar {
+      background: var(--olive);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar .brand {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .topbar .dept {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+
+    /* Kontainer */
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* Panel & Card (Level 1 Architectural Outline, radius 4px) */
+    .card,
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .card { padding: 18px; }
+    .panel-framed { border-top: 2px solid var(--gold); }
+    .panel-head {
+      background: var(--olive);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-body { padding: 18px 16px; }
+
+    /* Inset Well */
+    .well {
+      background: var(--well);
+      border: 1px solid var(--well-line);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Badge & Chip (persegi 4px, tanpa pil) */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .badge-gold {
+      background: var(--olive-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .clearance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      background: var(--well);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+    .clearance-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .clearance-pip.ok { background: var(--ok); }
+    .clearance-pip.bad { background: var(--bad); }
+
+    /* Tipografi */
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .label-caps {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+    .req { color: var(--bad); }
+
+    /* Form & Input */
+    .field { margin-bottom: 14px; }
+    .field label,
+    #picker label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+    input[type=text],
+    input[type=search],
+    input[type=email],
+    input[type=tel],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font: 14px/1.4 var(--font);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border: 1.5px solid var(--olive);
+      box-shadow: 0 0 0 2px rgba(44, 62, 45, .15);
+    }
+
+    /* Input OTP khusus */
+    .otp-input-wrap input[type=text] {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .38em;
+      text-align: center;
+      padding: 12px 14px;
+    }
+    .otp-input-wrap input[type=text]::placeholder {
+      color: var(--line);
+      font-weight: 500;
+    }
+
+    .choice {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      background: #FFFFFF;
+    }
+    .choice:hover { background: var(--bg); border-color: var(--olive); }
+    .choice input { width: auto; accent-color: var(--olive); }
+
+    /* Tombol sesuai Sovereign Command Interface */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      background: var(--gold);
+      color: var(--ink);
+      font: 600 14px/1.2 var(--font);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn:hover:not([disabled]) {
+      background: var(--gold-hover);
+      text-decoration: underline;
+      text-decoration-color: var(--olive-dark);
+      text-underline-offset: 3px;
+    }
+    .btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .btn.secondary {
+      background: var(--olive);
+      color: #FFFFFF;
+      border-color: var(--olive);
+    }
+    .btn.secondary:hover:not([disabled]) {
+      background: var(--olive-dark);
+      text-decoration: none;
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--olive);
+      border-color: var(--olive);
+    }
+    .btn.outline:hover:not([disabled]) {
+      background: var(--well);
+      text-decoration: none;
+    }
+    .link {
+      background: none;
+      border: 0;
+      color: var(--olive);
+      text-decoration: underline;
+      cursor: pointer;
+      font: 600 13px var(--font);
+      padding: 0;
+    }
+
+    /* Error & Alerts */
+    .errorlist {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      color: var(--bad);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      background: var(--well);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .msg.error { background: var(--bad-tint); border-color: var(--bad); color: var(--bad); }
+    .msg.success { background: var(--ok-tint); border-color: var(--ok); color: var(--ok); }
+    .msg.warning { background: var(--warn-tint); border-color: var(--gold-border); color: var(--warn); }
+
+    /* Search & Misc (register / done compatibility) */
+    .results { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; max-height: 260px; overflow: auto; background: #FFFFFF; }
+    .results button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; background: #FFFFFF; font: inherit; cursor: pointer; }
+    .results li + li button { border-top: 1px solid var(--hairline); }
+    .results button:hover, .results button:focus { background: var(--well); }
+    .results small { display: block; color: var(--muted); font-size: 12px; }
+    .chosen { padding: 10px 12px; background: var(--well); border: 1px solid var(--well-line); border-radius: 4px; margin: 0 0 10px; }
+    dl { margin: 0; }
+    dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    dd { margin: 2px 0 12px; font-weight: 600; }
+    .qr { display: block; margin: 0 auto 12px; width: 100%; max-width: 340px; height: auto; image-rendering: pixelated; }
+    ul.plain { list-style: none; margin: 0 0 12px; padding: 0; }
+    ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+    .ok { color: var(--ok); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    [hidden] { display: none !important; }
+
+    /* OTP Metadata Grid */
+    .otp-meta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      align-items: center;
+    }
+    .otp-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .otp-meta-val {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Event header & form sections (halaman pendaftaran) */
+    .event-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .event-head h1 { margin: 2px 0 0; }
+    .event-meta { margin-bottom: 18px; }
+    .event-meta strong { font-weight: 600; }
+
+    .form-section {
+      border-top: 1px solid var(--hairline);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .form-section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .step-num {
+      display: inline-block;
+      padding: 3px 7px;
+      background: var(--olive);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1.2;
+    }
+    .subhead {
+      margin: 18px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+    .choice-group { display: grid; gap: 8px; }
+    .actions { margin-top: 20px; }
+
+    /* Radio 18x18px sesuai spec */
+    .choice input[type=radio] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--olive);
+      border-radius: 50%;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .choice input[type=radio]::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--olive);
+      transform: scale(0);
+      transition: transform .12s ease-in-out;
+    }
+    .choice input[type=radio]:checked::before { transform: scale(1); }
+    .choice input[type=radio]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 14px 12px 24px; }
+      .card, .panel-body { padding: 14px; }
+      .otp-meta { grid-template-columns: 1fr; }
+      .otp-meta-val { text-align: left; }
+      .event-head { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">{% block brand %}PUSINFOLAHTA TNI &middot; PENDAFTARAN{% endblock %}</span>
+      <span class="dept">PROTOKOL RESMI</span>
+    </div>
+  </header>
+  <main class="wrap">
     {% if messages %}{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
-  </div>
+  </main>
 </body>
 </html>

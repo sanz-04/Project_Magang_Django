@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilih pengguna untuk diubah | PUSINFOLAHTA TNI — ADMINISTRASI SITUS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#d3e8d0",
+            "secondary": "#775a19",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#94a993",
+            "on-secondary-fixed": "#261900",
+            "surface": "#f6fbf5",
+            "secondary-fixed": "#ffdea5",
+            "secondary-fixed-dim": "#e9c176",
+            "on-tertiary-container": "#98a896",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#edf2ed",
+            "on-tertiary-fixed-variant": "#3c4a3c",
+            "surface-dim": "#d7dbd6",
+            "on-secondary-fixed-variant": "#5d4201",
+            "on-primary-fixed": "#0e1f10",
+            "primary": "#172819",
+            "primary-fixed-dim": "#b7ccb5",
+            "on-surface-variant": "#434842",
+            "inverse-primary": "#b7ccb5",
+            "surface-variant": "#dfe4df",
+            "inverse-surface": "#2c322e",
+            "surface-container": "#ebefea",
+            "on-tertiary-fixed": "#121f13",
+            "surface-container-high": "#e5e9e4",
+            "on-primary-fixed-variant": "#394b39",
+            "primary-container": "#2c3e2d",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#d7e7d4",
+            "surface-bright": "#f6fbf5",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f0f5f0",
+            "on-secondary-container": "#785a1a",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c3c8c0",
+            "tertiary": "#1a271b",
+            "on-error": "#ffffff",
+            "surface-tint": "#506350",
+            "on-background": "#181d1a",
+            "tertiary-container": "#2f3d30",
+            "on-surface": "#181d1a",
+            "outline": "#747871",
+            "background": "#f6fbf5",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#bbcbb8",
+            "secondary-container": "#fed488",
+            "surface-container-highest": "#dfe4df"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin-tablet": "2rem",
+            "gutter-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-mobile": "1rem",
+            "gutter": "1.5rem",
+            "margin": "3rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-mono": ["JetBrains Mono"],
+            "label-caps": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "code-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "code-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-[#0b120c] text-on-surface dark:text-[#f1f5f0] font-body-md text-body-md min-h-screen flex flex-col transition-colors duration-150">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-[#152116] text-on-primary dark:text-[#f1f5f0] border-b border-outline-variant dark:border-[#283a2a] flex justify-between items-center w-full px-6 py-3 shrink-0">
+<div class="flex items-center gap-4">
+<button aria-label="Buka Menu" class="md:hidden text-on-primary p-1 rounded hover:bg-primary-container dark:hover:bg-[#1f2f21] transition-colors duration-150" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<a class="text-title-md font-title-md text-on-primary dark:text-[#f1f5f0] uppercase tracking-wider font-bold" href="#">
+        PUSINFOLAHTA TNI — ADMINISTRASI SITUS
+      </a>
+</div>
+<div class="flex items-center gap-3 md:gap-5">
+<span class="hidden lg:inline-block font-label-caps text-label-caps text-secondary-fixed uppercase tracking-wider">
+        SELAMAT DATANG, JILLIEL
+      </span>
+<nav class="hidden md:flex items-center gap-4 font-label-caps text-label-caps">
+<a class="text-on-primary-container dark:text-[#9eb09f] hover:text-on-primary dark:hover:text-[#f1f5f0] transition-colors duration-150 uppercase" href="#">
+          LIHAT SITUS
+        </a>
+<span class="text-outline dark:text-[#283a2a]">/</span>
+<a class="text-on-primary-container dark:text-[#9eb09f] hover:text-on-primary dark:hover:text-[#f1f5f0] transition-colors duration-150 uppercase" href="#">
+          GANTI SANDI
+        </a>
+<span class="text-outline dark:text-[#283a2a]">/</span>
+<a class="text-secondary-fixed hover:text-secondary-container transition-colors duration-150 uppercase font-bold" href="#">
+          Keluar
+        </a>
+</nav>
+<div class="flex items-center gap-2 border-l border-outline dark:border-[#283a2a] pl-3">
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-primary-container dark:bg-[#1f2f21] text-secondary-fixed hover:bg-tertiary-container dark:hover:bg-[#283a2a] border border-transparent dark:border-[#283a2a] transition-colors duration-150 font-label-caps text-label-caps" id="darkModeToggle" title="Mode Gelap" type="button">
+<span class="material-symbols-outlined text-[18px]" id="darkModeIcon">dark_mode</span>
+<span class="hidden sm:inline" id="darkModeText">MODE GELAP</span>
+</button>
+<button class="p-1.5 rounded text-on-primary-container dark:text-[#9eb09f] hover:text-on-primary dark:hover:text-[#f1f5f0] hover:bg-primary-container dark:hover:bg-[#1f2f21] transition-colors duration-150" title="Notifikasi" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-1.5 rounded text-on-primary-container dark:text-[#9eb09f] hover:text-on-primary dark:hover:text-[#f1f5f0] hover:bg-primary-container dark:hover:bg-[#1f2f21] transition-colors duration-150" title="Foto Profil Admin Pusinfolahta TNI" type="button">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col w-64 shrink-0 bg-surface-container-lowest dark:bg-[#152116] border-r border-outline-variant dark:border-[#283a2a] p-4 space-y-2" id="sideNav">
+<div class="pb-3 mb-2 border-b border-outline-variant dark:border-[#283a2a]">
+<div class="text-title-md font-title-md text-on-surface dark:text-[#f1f5f0] font-bold">
+          Administrasi Situs
+        </div>
+<div class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f]">
+          Sistem Registrasi TNI
+        </div>
+</div>
+<nav aria-label="Navigasi Modul Administrasi" class="flex flex-col space-y-1 flex-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 text-on-surface-variant dark:text-[#9eb09f] pl-3 hover:bg-surface-container-low dark:hover:bg-[#1f2f21] hover:text-on-surface dark:hover:text-[#f1f5f0] rounded-r transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-body-md text-body-md">Accounts</span></a>
+<a class="flex items-center gap-3 py-2.5 pr-3 text-primary dark:text-secondary-fixed font-bold border-l-2 border-primary dark:border-secondary-fixed pl-3 bg-surface-container-low dark:bg-[#1f2f21] rounded-r transition-colors duration-150" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-body-md text-body-md">Autentikasi dan Otorisasi</span></a>
+<a class="flex items-center gap-3 py-2.5 pr-3 text-on-surface-variant dark:text-[#9eb09f] pl-3 hover:bg-surface-container-low dark:hover:bg-[#1f2f21] hover:text-on-surface dark:hover:text-[#f1f5f0] rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 text-on-surface-variant dark:text-[#9eb09f] pl-3 hover:bg-surface-container-low dark:hover:bg-[#1f2f21] hover:text-on-surface dark:hover:text-[#f1f5f0] rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="font-body-md text-body-md">Invitations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 text-on-surface-variant dark:text-[#9eb09f] pl-3 hover:bg-surface-container-low dark:hover:bg-[#1f2f21] hover:text-on-surface dark:hover:text-[#f1f5f0] rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="font-body-md text-body-md">Registrations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 text-on-surface-variant dark:text-[#9eb09f] pl-3 hover:bg-surface-container-low dark:hover:bg-[#1f2f21] hover:text-on-surface dark:hover:text-[#f1f5f0] rounded-r transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span class="font-body-md text-body-md">Scanner</span>
+</a>
+</nav>
+<div class="pt-3 border-t border-outline-variant dark:border-[#283a2a]">
+<div class="px-3 py-2 bg-surface-container-low dark:bg-[#0b120c] rounded border border-outline-variant dark:border-[#283a2a]">
+<div class="font-label-caps text-label-caps text-on-surface-variant dark:text-[#9eb09f] uppercase">STATUS SISTEM</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-primary dark:bg-secondary-fixed-dim"></span>
+<span class="font-label-mono text-label-mono text-on-surface dark:text-[#f1f5f0]">OPERASIONAL</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface dark:bg-[#0b120c]">
+<!-- Breadcrumb Bar -->
+<div class="bg-surface-container-low dark:bg-[#152116] border-b border-outline-variant dark:border-[#283a2a] px-6 py-2.5">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f]"><a class="hover:text-primary dark:hover:text-secondary-fixed transition-colors" href="#">Beranda</a><span>›</span><a class="hover:text-primary dark:hover:text-secondary-fixed transition-colors" href="#">Autentikasi dan Otorisasi</a><span>›</span><span class="text-on-surface dark:text-[#f1f5f0] font-semibold">Grup</span></nav>
+</div>
+<!-- Content Container -->
+<div class="p-6 flex-1">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface dark:text-[#f1f5f0]">Pilih grup untuk diubah</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f] mt-0.5">Manajemen grup otorisasi dan hak akses Sistem Registrasi TNI.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-secondary-fixed-dim hover:bg-secondary-container text-on-secondary-fixed border border-secondary font-label-caps text-label-caps uppercase transition-colors duration-150 shrink-0" href="#"><span class="material-symbols-outlined text-[18px]">add</span><span>TAMBAHKAN GRUP</span></a>
+</div>
+<!-- 12-Column Grid: Table (9 cols) + Filter Panel (3 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Main Column -->
+<div class="space-y-4 lg:col-span-12">
+<!-- Search & Action Bar Card -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded p-4 space-y-4">
+<!-- Search Row -->
+<form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2" id="searchForm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-[#9eb09f] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-lowest dark:bg-[#0b120c] border border-outline-variant dark:border-[#283a2a] rounded font-body-md text-body-md text-on-surface dark:text-[#f1f5f0] placeholder:text-on-surface-variant dark:placeholder:text-[#9eb09f] focus:outline-none focus:border-primary dark:focus:border-secondary-fixed" id="searchInput" placeholder="Cari nama grup..." type="text"/>
+</div>
+<button class="px-4 py-2 rounded bg-primary-container hover:bg-primary dark:bg-[#283a2a] dark:hover:bg-[#324935] text-on-primary dark:text-[#f1f5f0] font-label-caps text-label-caps uppercase transition-colors duration-150" type="submit">
+                  Cari
+                </button>
+</form>
+<!-- Bulk Action Row -->
+<div class="flex flex-wrap items-center gap-3 pt-3 border-t border-outline-variant dark:border-[#283a2a]">
+<label class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#9eb09f] font-medium" for="bulkAction">
+                  Aksi:
+                </label>
+<select class="px-3 py-1.5 bg-surface-container-lowest dark:bg-[#0b120c] border border-outline-variant dark:border-[#283a2a] rounded font-body-sm text-body-sm text-on-surface dark:text-[#f1f5f0] focus:outline-none focus:border-primary dark:focus:border-secondary-fixed" id="bulkAction">
+<option value="">- Select an option -</option>
+<option value="delete">Hapus pengguna terpilih</option>
+<option value="deactivate">Nonaktifkan pengguna terpilih</option>
+</select>
+<button class="px-3.5 py-1.5 rounded border border-primary dark:border-secondary-fixed text-primary dark:text-secondary-fixed hover:bg-surface-container-low dark:hover:bg-[#1f2f21] font-label-caps text-label-caps uppercase transition-colors duration-150" type="button">
+                  Berjalan
+                </button>
+<span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f] ml-auto" id="selectionCounter">0 dari 1 terpilih</span>
+</div>
+</div>
+<!-- Users Data Table -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary dark:bg-[#1f2f21] text-on-primary dark:text-[#f1f5f0] border-b border-outline-variant dark:border-[#283a2a]"><th class="w-10 px-4 py-3"><input aria-label="Pilih semua grup" class="w-4 h-4 rounded border-outline-variant dark:border-[#283a2a] dark:bg-[#0b120c] text-primary focus:ring-primary" id="selectAllCheckbox" type="checkbox"/></th><th class="px-4 py-3 font-label-caps text-label-caps uppercase tracking-wider">GRUP</th></tr>
+</thead>
+<tbody class="divide-y divide-outline-variant dark:divide-[#283a2a]" id="userTableBody"><tr class="user-row bg-surface-container-lowest dark:bg-[#152116] hover:bg-surface-container-low dark:hover:bg-[#1f2f21] transition-colors" data-username="JILLIEL"><td class="px-4 py-3"><input aria-label="Pilih JILLIEL" class="row-checkbox w-4 h-4 rounded border-outline-variant dark:border-[#283a2a] dark:bg-[#0b120c] text-primary focus:ring-primary" type="checkbox"/></td><td class="px-4 py-3"><a class="font-body-md text-body-md font-semibold text-primary dark:text-secondary-fixed hover:underline" href="#">JILLIEL</a></td></tr></tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="px-4 py-2.5 bg-surface-container-low dark:bg-[#1f2f21] border-t border-outline-variant dark:border-[#283a2a] flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface-variant dark:text-[#9eb09f]" id="tableCountFooter">1 grup</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Filter Panel -->
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto bg-surface-container-lowest dark:bg-[#152116] border-t border-outline-variant dark:border-[#283a2a] px-6 py-3 text-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant dark:text-[#9eb09f] uppercase tracking-wider">
+          MARKAS BESAR TENTARA NASIONAL INDONESIA • PUSINFOLAHTA TNI
+        </p>
+</footer>
+</main>
+</div>
+<script>
+    // Dark Mode Toggle
+    const htmlEl = document.documentElement;
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const darkModeIcon = document.getElementById('darkModeIcon');
+    const darkModeText = document.getElementById('darkModeText');
+
+    function updateDarkModeUI(isDark) {
+      darkModeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      darkModeText.textContent = isDark ? 'MODE TERANG' : 'MODE GELAP';
+      darkModeToggle.title = isDark ? 'Mode Terang' : 'Mode Gelap';
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      updateDarkModeUI(isDark);
+    });
+
+    // Mobile SideNav Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sideNav = document.getElementById('sideNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      sideNav.classList.toggle('hidden');
+      sideNav.classList.toggle('fixed');
+      sideNav.classList.toggle('inset-y-0');
+      sideNav.classList.toggle('left-0');
+      sideNav.classList.toggle('z-50');
+    });
+
+    // Checkbox Selection Counter
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+    const selectionCounter = document.getElementById('selectionCounter');
+
+    function updateCounter() {
+      const visibleRows = Array.from(document.querySelectorAll('.user-row')).filter(r => !r.classList.contains('hidden'));
+      const checkedCount = visibleRows.filter(r => r.querySelector('.row-checkbox').checked).length;
+      selectionCounter.textContent = `${checkedCount} dari ${visibleRows.length} terpilih`;
+    }
+
+    selectAllCheckbox.addEventListener('change', (e) => {
+      rowCheckboxes.forEach(cb => {
+        if (!cb.closest('.user-row').classList.contains('hidden')) {
+          cb.checked = e.target.checked;
+        }
+      });
+      updateCounter();
+    });
+
+    rowCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        updateCounter();
+      });
+    });
+
+    // Search & Filter Logic
+    let currentRole = 'Semua';
+    let currentActive = 'Semua';
+    const searchInput = document.getElementById('searchInput');
+    const searchForm = document.getElementById('searchForm');
+    const tableCountFooter = document.getElementById('tableCountFooter');
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const rows = document.querySelectorAll('.user-row');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const username = row.dataset.username.toLowerCase();
+        const email = row.dataset.email.toLowerCase();
+        const role = row.dataset.role;
+        const active = row.dataset.active;
+
+        const matchesSearch = !query || username.includes(query) || email.includes(query);
+        const matchesRole = currentRole === 'Semua' || role === currentRole;
+        const matchesActive = currentActive === 'Semua' || active === currentActive;
+
+        if (matchesSearch && matchesRole && matchesActive) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+          row.querySelector('.row-checkbox').checked = false;
+        }
+      });
+
+      tableCountFooter.textContent = `${visibleCount} pengguna`;
+      selectAllCheckbox.checked = false;
+      updateCounter();
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+    });
+
+    document.querySelectorAll('.filter-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.filterRole;
+        document.querySelectorAll('.filter-role-btn').forEach(b => {
+          b.className = 'filter-role-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-[#9eb09f] hover:bg-surface-container-low dark:hover:bg-[#1f2f21]';
+        });
+        btn.className = 'filter-role-btn w-full text-left px-2.5 py-1.5 rounded font-semibold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-[#1f2f21] border-l-2 border-primary dark:border-secondary-fixed';
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-active-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentActive = btn.dataset.filterActive;
+        document.querySelectorAll('.filter-active-btn').forEach(b => {
+          b.className = 'filter-active-btn w-full text-left px-2.5 py-1.5 rounded text-on-surface-variant dark:text-[#9eb09f] hover:bg-surface-container-low dark:hover:bg-[#1f2f21]';
+        });
+        btn.className = 'filter-active-btn w-full text-left px-2.5 py-1.5 rounded font-semibold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-[#1f2f21] border-l-2 border-primary dark:border-secondary-fixed';
+        applyFilters();
+      });
+    });
+  </script>
+</body></html>

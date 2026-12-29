@@ -1,0 +1,322 @@
+{% extends "admin/base.html" %}
+{% load i18n admin_urls admin_list static %}
+
+{% block title %}Pilih pengguna untuk diubah | PUSINFOLAHTA TNI{% endblock %}
+{% block bodyclass %}{{ block.super }} app-{{ cl.opts.app_label }} model-{{ cl.opts.model_name }} change-list{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .cl-breadcrumb-bar {
+      background: var(--surface-low); border: 1px solid var(--border);
+      border-radius: .5rem; padding: .625rem 1rem; margin-bottom: 1.25rem;
+    }
+    html.dark .cl-breadcrumb-bar { background: var(--card-bg); }
+    .breadcrumb { display: flex; align-items: center; gap: .5rem; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumb a { text-decoration: none; }
+    .breadcrumb a:hover { color: var(--primary); text-decoration: underline; }
+    html.dark .breadcrumb a:hover { color: var(--secondary-fixed); }
+    .breadcrumb .sep { opacity: .6; }
+    .breadcrumb .current { color: var(--text); font-weight: 600; }
+
+    .page-head { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+    @media (min-width: 640px) { .page-head { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .page-head h1 { margin: 0; font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -.01em; }
+    .page-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .btn-add {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .625rem 1rem; border-radius: 4px; flex-shrink: 0;
+      background: var(--secondary-fixed-dim); color: #261900;
+      border: 1px solid var(--secondary); text-decoration: none;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    a.btn-add { color: #261900; }
+    .btn-add:hover { background: var(--secondary-container); }
+    .btn-add .material-symbols-outlined { font-size: 18px; }
+
+    .cl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    @media (min-width: 1024px) { .cl-grid { grid-template-columns: repeat(12, minmax(0,1fr)); } .cl-grid .col-main { grid-column: span 9; } .cl-grid .col-filter { grid-column: span 3; } }
+
+    .cl-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; }
+    .toolbar { padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    /* Search */
+    .search-row { display: flex; flex-direction: column; gap: .5rem; }
+    @media (min-width: 640px) { .search-row { flex-direction: row; align-items: center; } }
+    .search-box { position: relative; flex: 1; }
+    .search-box .material-symbols-outlined { position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--muted); pointer-events: none; }
+    .search-box input {
+      width: 100%; padding: .5rem .75rem .5rem 2.25rem; border-radius: 4px;
+      border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+      font: 400 14px/22px var(--font);
+    }
+    html.dark .search-box input { background: #101911; }
+    .search-box input:focus { outline: none; border-color: var(--primary-container); box-shadow: 0 0 0 2px rgba(44,62,45,.15); }
+    .btn-search {
+      padding: .5rem 1rem; border: 0; border-radius: 4px; cursor: pointer;
+      background: var(--primary-container); color: var(--on-primary);
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .btn-search:hover { background: var(--primary); }
+
+    /* Actions */
+    .actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface-low); }
+    .actions-row label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .actions-row select {
+      padding: .375rem .75rem; border-radius: 4px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); font: 400 12px var(--font);
+    }
+    html.dark .actions-row select { background: #101911; }
+    .btn-run {
+      padding: .375rem .875rem; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--primary); background: transparent; color: var(--primary);
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    html.dark .btn-run { border-color: var(--secondary-fixed); color: var(--secondary-fixed); }
+    .btn-run:hover { background: var(--surface-low); }
+    .selection-counter { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table.users { width: 100%; border-collapse: collapse; text-align: left; }
+    table.users thead tr { background: var(--primary); color: var(--on-primary); }
+    html.dark table.users thead tr { background: var(--primary-container); }
+    table.users th {
+      padding: .75rem 1rem; font-size: 11px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+    }
+    table.users th.center { text-align: center; }
+    table.users td { padding: .75rem 1rem; border-top: 1px solid var(--hairline); vertical-align: middle; }
+    table.users tbody tr:nth-child(even) { background: var(--page-bg); }
+    html.dark table.users tbody tr:nth-child(even) { background: rgba(23,40,25,.35); }
+    table.users tbody tr:hover { background: var(--surface-low); }
+    .user-link { font-weight: 600; color: var(--primary); text-decoration: none; }
+    a.user-link { color: var(--primary); }
+    html.dark .user-link,
+    html.dark a.user-link { color: var(--secondary-fixed); }
+    .user-link:hover { text-decoration: underline; }
+    .email { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .role-badge {
+      display: inline-flex; align-items: center; padding: .125rem .625rem; border-radius: 4px;
+      background: var(--surface-low); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; color: var(--text); white-space: nowrap;
+    }
+    .role-badge.super { background: var(--primary); border-color: var(--secondary); color: var(--secondary-fixed); }
+    .active-cell { text-align: center; }
+    .active-cell .material-symbols-outlined { font-size: 20px; font-variation-settings: 'FILL' 1; color: var(--primary); }
+    html.dark .active-cell .material-symbols-outlined { color: #b7ccb5; }
+    .active-cell .material-symbols-outlined.no { color: var(--error); }
+    .checkbox-cell { width: 40px; }
+    .checkbox-cell input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .empty-row td { padding: 1.5rem; text-align: center; color: var(--muted); }
+
+    .table-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      padding: .625rem 1rem; background: var(--surface-low);
+      border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+
+    /* Pagination (admin tag) */
+    .paginator { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; font-size: 12px; color: var(--muted); }
+    .paginator ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
+    .paginator a, .paginator .this-page {
+      display: inline-flex; min-width: 28px; justify-content: center;
+      padding: .25rem .5rem; border: 1px solid var(--border); border-radius: 4px;
+      text-decoration: none; color: var(--text); background: var(--card-bg);
+      font-family: var(--mono); font-size: 12px;
+    }
+    .paginator a:hover { background: var(--surface-low); }
+    .paginator .this-page { background: var(--primary-container); color: var(--on-primary); border-color: var(--primary-container); font-weight: 700; }
+    .paginator .showall { margin-left: .5rem; }
+
+    /* Filter panel */
+    .filter-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .filter-head {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--primary-container); color: var(--on-primary);
+      padding: .625rem 1rem; font-size: 11px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    html.dark .filter-head { background: var(--primary); }
+    .filter-head .material-symbols-outlined { font-size: 18px; color: var(--secondary-fixed); }
+    .filter-body { padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+    .filter-body a { color: var(--primary); }
+    html.dark .filter-body a { color: var(--secondary-fixed); }
+    .filter-body details { border-top: 1px solid var(--border); padding-top: .75rem; }
+    .filter-body details:first-of-type { border-top: 0; padding-top: 0; }
+    .filter-body summary { cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .filter-body ul { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .125rem; }
+    .filter-body li a { display: block; padding: .375rem .625rem; border-radius: 4px; text-decoration: none; font-size: 12px; color: var(--muted); }
+    .filter-body li a:hover { background: var(--surface-low); color: var(--text); }
+    .filter-body li.selected a { background: var(--surface-low); border-left: 2px solid var(--primary); color: var(--primary); font-weight: 600; }
+    html.dark .filter-body li.selected a { border-left-color: var(--secondary-fixed); color: var(--secondary-fixed); }
+    .facet-link { display: inline-flex; align-items: center; gap: .375rem; font-size: 12px; font-weight: 500; text-decoration: none; }
+    .facet-link .material-symbols-outlined { font-size: 16px; }
+
+    .errors { padding: .75rem 1rem; border-radius: 4px; border: 1px solid var(--error); background: #ffdad6; color: #93000a; font-size: 12px; font-weight: 600; margin-bottom: 1rem; }
+  </style>
+{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+{% block page_header %}{% endblock %}
+
+{% block content %}
+      <div class="cl-breadcrumb-bar">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'admin:index' %}">Beranda</a>
+          <span class="sep">&rsaquo;</span>
+          <span class="current">{{ cl.opts.verbose_name_plural|capfirst }}</span>
+        </nav>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1>Pilih pengguna untuk diubah</h1>
+          <p>Manajemen akun personel dan hak akses operasional Sistem Registrasi TNI.</p>
+        </div>
+        {% if has_add_permission %}
+          <a class="btn-add" href="{% url cl.opts|admin_urlname:'add' %}">
+            <span class="material-symbols-outlined">add</span>
+            <span>Tambahkan Pengguna</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% if cl.formset and cl.formset.errors %}
+        <div class="errors">{{ cl.formset.non_form_errors }}</div>
+      {% endif %}
+
+      <div class="cl-grid">
+        <div class="col-main" style="display:flex;flex-direction:column;gap:1rem;min-width:0">
+          <div class="cl-card toolbar">
+            <form class="search-row" method="get" role="search">
+              <div class="search-box">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" name="q" value="{{ cl.query }}"
+                       placeholder="Cari nama pengguna atau email..."
+                       aria-label="Cari nama pengguna atau email">
+              </div>
+              {% for pair in cl.params.items %}
+                {% if pair.0 != 'q' %}
+                  <input type="hidden" name="{{ pair.0 }}" value="{{ pair.1 }}">
+                {% endif %}
+              {% endfor %}
+              <button type="submit" class="btn-search">Cari</button>
+            </form>
+          </div>
+
+          <div class="cl-card" style="overflow:hidden">
+            <form id="changelist-form" method="post" novalidate>
+              {% csrf_token %}
+              {% if action_form and cl.show_admin_actions %}
+                <div class="actions-row">
+                  <label for="id_action">Aksi:</label>
+                  {% for field in action_form.hidden_fields %}{{ field }}{% endfor %}
+                  {{ action_form.action }}
+                  <button type="submit" name="index" value="0" class="btn-run">Jalankan</button>
+                  <span class="selection-counter" id="selection-counter">0 dari {{ cl.result_list|length }} terpilih</span>
+                </div>
+              {% endif %}
+              <div class="table-wrap">
+                <table class="users">
+                  <thead>
+                    <tr>
+                      <th class="checkbox-cell">
+                        <input type="checkbox" id="action-toggle" aria-label="Pilih semua pengguna">
+                      </th>
+                      <th>Nama Pengguna</th>
+                      <th>Alamat Email</th>
+                      <th>Role</th>
+                      <th class="center">Aktif</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for obj in cl.result_list %}
+                      <tr data-active="{% if obj.is_active %}Ya{% else %}Tidak{% endif %}"
+                          data-role="{{ obj.get_role_display }}"
+                          data-email="{{ obj.email|default:'-' }}"
+                          data-username="{{ obj.username }}">
+                        <td class="checkbox-cell">
+                          <input type="checkbox" name="_selected_action" value="{{ obj.pk }}"
+                                 class="action-select" aria-label="Pilih {{ obj.username }}">
+                        </td>
+                        <td>
+                          <a class="user-link" href="{% url cl.opts|admin_urlname:'change' obj.pk %}">{{ obj.username }}</a>
+                        </td>
+                        <td class="email">{{ obj.email|default:"-" }}</td>
+                        <td>
+                          <span class="role-badge{% if obj.role == 'super_admin' %} super{% endif %}">{{ obj.get_role_display }}</span>
+                        </td>
+                        <td class="active-cell">
+                          {% if obj.is_active %}
+                            <span class="material-symbols-outlined" title="Aktif">check_circle</span>
+                          {% else %}
+                            <span class="material-symbols-outlined no" title="Tidak aktif">cancel</span>
+                          {% endif %}
+                        </td>
+                      </tr>
+                    {% empty %}
+                      <tr class="empty-row"><td colspan="5">Tidak ada pengguna yang cocok dengan pencarian atau filter.</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-foot">
+                <span>{{ cl.result_count }} pengguna</span>
+                <span class="mono">HALAMAN {{ cl.page_num }} / {{ cl.paginator.num_pages }}</span>
+              </div>
+              {% pagination cl %}
+            </form>
+          </div>
+        </div>
+
+        {% if cl.has_filters %}
+          <aside class="col-filter filter-card">
+            <div class="filter-head">
+              <span>Filter</span>
+              <span class="material-symbols-outlined">filter_list</span>
+            </div>
+            <div class="filter-body">
+              {% if cl.is_facets_optional %}
+                <a class="facet-link" href="{% if cl.add_facets %}{{ cl.add_facet_link }}{% else %}{{ cl.remove_facet_link }}{% endif %}">
+                  <span class="material-symbols-outlined">analytics</span>
+                  <span>{% if cl.add_facets %}Tampilkan hitungan{% else %}Sembunyikan hitungan{% endif %}</span>
+                </a>
+              {% endif %}
+              {% if cl.has_active_filters %}
+                <a class="facet-link" href="{{ cl.clear_all_filters_qs }}">
+                  <span class="material-symbols-outlined">filter_alt_off</span>
+                  <span>Hapus semua filter</span>
+                </a>
+              {% endif %}
+              {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+            </div>
+          </aside>
+        {% endif %}
+      </div>
+{% endblock %}
+
+{% block extrabody %}
+<script>
+  (function () {
+    var toggle = document.getElementById("action-toggle");
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".action-select"));
+    var counter = document.getElementById("selection-counter");
+
+    function update() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      if (counter) { counter.textContent = n + " dari " + boxes.length + " terpilih"; }
+      if (toggle) { toggle.checked = boxes.length > 0 && n === boxes.length; }
+    }
+    if (toggle) {
+      toggle.addEventListener("change", function () {
+        boxes.forEach(function (b) { b.checked = toggle.checked; });
+        update();
+      });
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", update); });
+    update();
+  })();
+</script>
+{% endblock %}

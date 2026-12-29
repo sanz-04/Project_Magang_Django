@@ -1,145 +1,1314 @@
-{% extends "registrations/base.html" %}
-{% block title %}Pendaftaran - {{ event.event_name }}{% endblock %}
-{% block content %}
-<div class="card">
-  <h1>{{ event.event_name }}</h1>
-  <p class="muted">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}</p>
-
-  <form method="post" id="reg-form" novalidate
-        data-search-url="{% url 'registrations:jabatan_search' event.id %}"
-        data-detail-url="{% url 'registrations:jabatan_detail' event.id '00000000-0000-0000-0000-000000000000' %}"
-        data-uo-other="{{ uo_other_id }}">
-    {% csrf_token %}
-
-    <h2>1. Pilih jabatan</h2>
-    {{ form.invitation }}
-    <div id="picker" {% if selected %}hidden{% endif %}>
-      <label for="q">Cari jabatan</label>
-      <input type="search" id="q" placeholder="Ketik nama jabatan atau UO" autocomplete="off">
-      <ul id="results" class="results" hidden></ul>
-    </div>
-    <p id="chosen" class="chosen" {% if not selected %}hidden{% endif %}>
-      Jabatan terpilih: <strong id="chosen-name">{{ selected.position.name }}</strong>
-      <button type="button" id="change" class="link">Ganti</button>
-    </p>
-    {{ form.invitation.errors }}
-
-    <h2 style="margin-top:20px">2. Status kehadiran</h2>
-    {% for radio in form.attendance_status %}
-      <label class="choice">{{ radio.tag }} {{ radio.choice_label }}</label>
-    {% endfor %}
-    {{ form.attendance_status.errors }}
-
-    <div id="blk-person" hidden>
-      <h2 id="person-title" style="margin-top:20px">Data pemegang jabatan</h2>
-      <p class="muted" id="person-hint">Terisi otomatis dari daftar resmi. Ubah jika pemegang jabatan sudah berganti.</p>
-      {% include "registrations/_field.html" with field=form.attendee_name %}
-      {% include "registrations/_field.html" with field=form.attendee_rank %}
-      {% include "registrations/_field.html" with field=form.attendee_matra %}
-    </div>
-
-    <div id="blk-wakil" hidden>
-      {% include "registrations/_field.html" with field=form.attendee_position %}
-      {% include "registrations/_field.html" with field=form.attendee_unit_org %}
-      {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
-      {% include "registrations/_field.html" with field=form.attendee_email hint="QR yang sama akan dikirim ke email Anda dan email wakil. Jika email wakil belum diketahui, tanyakan lebih dulu kepada staf wakil lewat WhatsApp." %}
-    </div>
-
-    <div id="blk-reason" hidden>
-      {% include "registrations/_field.html" with field=form.absence_reason %}
-    </div>
-
-    <h2 style="margin-top:20px">3. Kontak Anda</h2>
-    <p class="muted">Kode OTP dikirim ke email Anda. Nomor HP hanya dicatat untuk konfirmasi dan tidak diverifikasi.</p>
-    {% include "registrations/_field.html" with field=form.contact_email %}
-    {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
-
-    <button type="submit" class="btn">Kirim kode OTP</button>
-  </form>
-</div>
-
-<script>
-(function () {
-  var form = document.getElementById("reg-form");
-  var $ = function (id) { return document.getElementById(id); };
-  var inv = $("id_invitation"), q = $("q"), results = $("results");
-  var picker = $("picker"), chosen = $("chosen"), chosenName = $("chosen-name");
-  var name = $("id_attendee_name"), rank = $("id_attendee_rank"), matra = $("id_attendee_matra");
-  var uo = $("id_attendee_unit_org"), reason = $("id_absence_reason");
-  var timer = null;
-
-  function status() {
-    var r = form.querySelector("input[name=attendance_status]:checked");
-    return r ? r.value : "";
-  }
-
-  function render() {
-    var s = status();
-    $("blk-person").hidden = !(s === "hadir" || s === "diwakilkan");
-    $("blk-wakil").hidden = s !== "diwakilkan";
-    $("blk-reason").hidden = !(s === "diwakilkan" || s === "tidak_hadir");
-    $("person-title").textContent = s === "diwakilkan" ? "Data wakil" : "Data pemegang jabatan";
-    $("person-hint").hidden = s !== "hadir";
-    reason.previousElementSibling.textContent = s === "tidak_hadir"
-      ? "Alasan pejabat tidak hadir (opsional)" : "Alasan pejabat tidak hadir";
-    $("fld-uo-other").hidden = !(s === "diwakilkan" && uo.value && uo.value === form.dataset.uoOther);
-  }
-
-  function search() {
-    fetch(form.dataset.searchUrl + "?q=" + encodeURIComponent(q.value))
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        results.innerHTML = "";
-        if (!data.results.length) {
-          var li = document.createElement("li");
-          li.style.padding = "10px 12px";
-          li.textContent = "Tidak ada jabatan yang cocok atau tersedia.";
-          results.appendChild(li);
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran - {{ event.event_name }} | Pusinfolahta TNI</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("tni-theme") === "dark") {
+          document.documentElement.classList.add("dark");
         }
-        data.results.forEach(function (item) {
-          var li = document.createElement("li"), b = document.createElement("button"), sm = document.createElement("small");
-          b.type = "button";
-          b.textContent = item.name;      // textContent: aman dari injeksi HTML
-          sm.textContent = item.uo;
-          b.appendChild(sm);
-          b.addEventListener("click", function () { choose(item); });
-          li.appendChild(b);
-          results.appendChild(li);
-        });
-        results.hidden = false;
-      });
-  }
-
-  function prefill() {
-    if (!inv.value || status() !== "hadir") return;
-    fetch(form.dataset.detailUrl.replace("00000000-0000-0000-0000-000000000000", inv.value))
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d) return;
-        name.value = d.name; rank.value = d.rank; matra.value = d.matra;
-      });
-  }
-
-  function choose(item) {
-    inv.value = item.id;
-    chosenName.textContent = item.name;
-    picker.hidden = true; chosen.hidden = false; results.hidden = true;
-    prefill();
-  }
-
-  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 250); });
-  q.addEventListener("focus", search);
-  $("change").addEventListener("click", function () {
-    inv.value = ""; chosen.hidden = true; picker.hidden = false; q.value = ""; q.focus(); search();
-  });
-  form.addEventListener("change", function (e) {
-    if (e.target.name === "attendance_status") {
-      if (status() === "diwakilkan") { name.value = ""; rank.value = ""; matra.value = ""; }
-      else if (status() === "hadir") { prefill(); }
+      } catch (e) { /* penyimpanan diblokir */ }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6fbf5;
+      --surface: #ffffff;
+      --surface-low: #f0f5f0;
+      --surface-container: #ebefea;
+      --surface-high: #e5e9e4;
+      --input-bg: #ffffff;
+      --header-bg: rgba(246, 251, 245, .95);
+      --olive: #172819;
+      --olive-container: #2c3e2d;
+      --on-olive: #ffffff;
+      --on-olive-muted: #b7ccb5;
+      --gold-fixed: #ffdea5;
+      --gold-ink: #775a19;
+      --gold-bg: #775a19;
+      --gold-bg-hover: #fed488;
+      --on-gold: #ffffff;
+      --on-gold-hover: #261900;
+      --heading: #181d1a;
+      --brand-ink: #172819;
+      --text: #181d1a;
+      --muted: #434842;
+      --outline: #747871;
+      --border: #c3c8c0;
+      --input-border: #7d877d;
+      --hairline: rgba(195, 200, 192, .7);
+      --error: #ba1a1a;
+      --error-bg: #ffdad6;
+      --error-ink: #93000a;
+      --ok: #1b5e20;
+      --ok-bg: #e8f5e9;
+      --focus: #775a19;
+      --shadow-sm: 0 1px 4px rgba(23, 40, 25, .08);
+      --shadow-md: 0 4px 16px rgba(23, 40, 25, .10);
+      --radius-sm: 2px;
+      --radius: 4px;
+      --radius-lg: 8px;
+      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --max: 1200px;
+      --gutter: 1.5rem;
     }
-    render();
-  });
-  render();
-})();
-</script>
-{% endblock %}
+    .dark {
+      color-scheme: dark;
+      --bg: #0b110c;
+      --surface: #162217;
+      --surface-low: #111a12;
+      --surface-container: #1c2a1e;
+      --surface-high: #2c3e2d;
+      --input-bg: #111a12;
+      --header-bg: rgba(17, 26, 18, .95);
+      --gold-ink: #fed488;
+      --gold-bg: #fed488;
+      --gold-bg-hover: #ffdea5;
+      --on-gold: #261900;
+      --on-gold-hover: #261900;
+      --heading: #f1f5f0;
+      --brand-ink: #d3e8d0;
+      --text: #f1f5f0;
+      --muted: #9cb09e;
+      --outline: #9cb09e;
+      --border: #2a3d2c;
+      --input-border: #58735b;
+      --hairline: rgba(42, 61, 44, .9);
+      --error: #ffb4ab;
+      --error-bg: #5c1a17;
+      --error-ink: #ffdad6;
+      --ok: #a6d8a9;
+      --ok-bg: #17351c;
+      --focus: #fed488;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .35);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, .45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 14px/22px var(--font);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    button, a[href], label, summary, select, input[type="radio"], input[type="checkbox"] { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .6; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .material-symbols-outlined {
+      font-family: "Material Symbols Outlined";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      -webkit-font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: -100px;
+      z-index: 100;
+      padding: .75rem 1rem;
+      border-radius: var(--radius);
+      background: var(--olive-container);
+      color: var(--on-olive);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: .75rem; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: var(--shadow-sm);
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      min-height: 80px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--brand-ink);
+    }
+    .brand-name {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-nav { display: none; align-items: center; gap: .25rem; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .5rem .75rem;
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 18px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface-container); }
+    .nav-link-active { background: var(--olive-container); color: var(--on-olive); font-weight: 600; }
+    .nav-link-active:hover { background: var(--olive-container); color: var(--on-olive); }
+    .top-actions { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .375rem;
+      min-height: 44px;
+      padding: .375rem .75rem;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .theme-toggle:hover { background: var(--surface-container); color: var(--text); }
+    .theme-toggle .material-symbols-outlined { font-size: 18px; color: var(--gold-ink); }
+    .page { min-height: 60vh; padding: 2.5rem 0 0; }
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .messages { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+    .msg {
+      padding: .75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-low);
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .msg.error { background: var(--error-bg); border-color: var(--error); color: var(--error-ink); }
+    .msg.success { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .banner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .banner-main { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; }
+    .banner-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: var(--olive-container);
+      color: var(--on-olive);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .banner-icon .material-symbols-outlined { font-size: 26px; }
+    .eyebrow-row { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
+    .eyebrow {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+    }
+    .sep { color: var(--muted); }
+    .mono-muted { font-family: var(--mono); font-size: 11px; line-height: 14px; color: var(--muted); }
+    h1 {
+      margin: .25rem 0 .375rem;
+      font-size: clamp(1.5rem, 3.4vw, 2rem);
+      line-height: 1.18;
+      letter-spacing: -.015em;
+      font-weight: 700;
+      color: var(--heading);
+      overflow-wrap: anywhere;
+    }
+    .banner-desc { margin: 0; max-width: 62ch; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .banner-status { display: flex; align-items: center; flex-shrink: 0; }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .375rem .75rem;
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--heading);
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+    .steps-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .steps-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .label-caps {
+      margin: 0;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .steps-count { font-family: var(--mono); font-size: 11px; line-height: 14px; font-weight: 600; color: var(--gold-ink); }
+    .steps-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: .5rem;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      min-width: 0;
+      padding: .5rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--surface-container);
+    }
+    .step-active {
+      align-items: center;
+      background: var(--olive-container);
+      color: var(--on-olive);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-high);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-active .step-num { background: var(--gold-fixed); color: #261900; }
+    .step-body { display: flex; flex-direction: column; min-width: 0; }
+    .step-title { font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .step-sub { font-family: var(--mono); font-size: 11px; line-height: 15px; color: var(--muted); overflow-wrap: anywhere; }
+    .step-active .step-sub { color: var(--on-olive-muted); }
+    .step-icon { margin-left: auto; margin-top: 2px; font-size: 20px; color: var(--muted); flex-shrink: 0; }
+    .step-active .step-icon { margin-top: 0; color: var(--gold-fixed); }
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .notice > .material-symbols-outlined { margin-top: 2px; font-size: 22px; color: var(--gold-ink); flex-shrink: 0; }
+    .notice-title { margin: 0 0 .125rem; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--heading); }
+    .notice-text { margin: 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding-bottom: 2.5rem;
+    }
+    .form-col, .aside-col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: 1rem 1.5rem;
+      background: var(--olive-container);
+      color: var(--on-olive);
+    }
+    .card-head-title { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+    .card-head-title .material-symbols-outlined { font-size: 22px; color: var(--gold-fixed); flex-shrink: 0; }
+    .card-head-title h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+    .card-tag {
+      padding: .125rem .5rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, .14);
+      color: var(--on-olive-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .card-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; }
+    .field { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+    .field-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .field label, .field-label {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field select,
+    .field textarea,
+    input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      padding: .55rem .875rem;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(23, 40, 25, .05);
+      transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+    .field textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    input[type="search"]:focus {
+      border-color: var(--focus);
+      background: var(--surface-low);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    .hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 18px; }
+    .muted { margin: 0; color: var(--muted); font-size: 13px; line-height: 20px; }
+    .errorlist {
+      list-style: none;
+      margin: .25rem 0 0;
+      padding: .5rem .75rem;
+      border-radius: var(--radius);
+      background: var(--error-bg);
+      color: var(--error-ink);
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 600;
+    }
+    .errorlist li { margin: 0; }
+    .picker { display: flex; flex-direction: column; gap: .375rem; }
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-wrap .search-icon {
+      position: absolute;
+      left: .75rem;
+      font-size: 20px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap input { padding-left: 2.5rem; }
+    .results {
+      list-style: none;
+      margin: .25rem 0 0;
+      padding: 0;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+    .results li + li { border-top: 1px solid var(--hairline); }
+    .results button {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: .125rem;
+      padding: .6rem .75rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+    }
+    .results button:hover, .results button:focus-visible { background: var(--surface-container); }
+    .results small { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
+    .results-state { padding: .75rem; color: var(--muted); font-size: 13px; line-height: 18px; }
+    .results-state.is-error { color: var(--error); font-weight: 600; }
+    .chosen {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      padding: 1rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .chosen-top { display: flex; align-items: center; gap: .375rem; color: var(--gold-ink); }
+    .chosen-top .material-symbols-outlined { font-size: 18px; }
+    .chosen strong { font-size: 16px; line-height: 24px; color: var(--heading); overflow-wrap: anywhere; }
+    .chosen-uo { font-size: 13px; line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+    .link-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      margin-top: .25rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--gold-ink);
+      font: 600 13px/1.3 var(--font);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .link-btn:hover { color: var(--text); }
+    .choice-group { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+    .choice-card {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      min-width: 0;
+      padding: .875rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .choice-card:hover { background: var(--surface-container); }
+    .choice-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: .125rem 0 0;
+      accent-color: var(--gold-bg);
+      flex-shrink: 0;
+    }
+    .choice-card:has(input:checked), .choice-card.is-checked {
+      border-color: var(--gold-bg);
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--gold-bg);
+    }
+    .choice-body { display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
+    .choice-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--heading); }
+    .choice-desc { font-size: 12px; line-height: 17px; color: var(--muted); }
+    .sub-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+    .subhead {
+      margin: 0;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--heading);
+    }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: 1rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .consent-box > .material-symbols-outlined { margin-top: 2px; font-size: 22px; color: var(--gold-ink); flex-shrink: 0; }
+    .consent-title {
+      margin: 0 0 .25rem;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--heading);
+    }
+    .consent-box p { margin: 0; color: var(--muted); font-size: 13px; line-height: 20px; }
+    .submit-row { display: flex; flex-direction: column; gap: 1rem; }
+    .submit-note { margin: 0; max-width: 40ch; color: var(--muted); font-size: 12px; line-height: 18px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      width: 100%;
+      min-height: 48px;
+      padding: .75rem 1.5rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--gold-bg);
+      color: var(--on-gold);
+      font: 700 11px/16px var(--font);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-sm);
+      transition: background-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .btn-primary:hover { background: var(--gold-bg-hover); color: var(--on-gold-hover); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary .material-symbols-outlined { font-size: 20px; }
+    .summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: 1rem 1.5rem;
+      background: var(--olive);
+      color: var(--on-olive);
+    }
+    .summary-head-title { display: flex; align-items: center; gap: .375rem; min-width: 0; }
+    .summary-head-title .material-symbols-outlined { font-size: 20px; color: var(--gold-fixed); flex-shrink: 0; }
+    .summary-head h2 {
+      margin: 0;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+    .summary-tag { font-family: var(--mono); font-size: 11px; line-height: 14px; font-weight: 700; color: var(--gold-fixed); }
+    .summary-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; }
+    .summary-list { margin: 0; display: flex; flex-direction: column; gap: .75rem; }
+    .summary-row { display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
+    .summary-row dt {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .summary-row dd { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .summary-status {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: .125rem .5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-container);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+    .perforation { height: 1px; margin: .25rem 0; border-top: 1px dashed var(--border); }
+    .summary-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .75rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .summary-foot > div { display: flex; flex-direction: column; gap: .125rem; min-width: 0; }
+    .summary-foot .align-right { margin-left: auto; text-align: right; }
+    .summary-foot-val { font-family: var(--mono); font-size: 11px; line-height: 16px; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
+    .info-title { display: flex; align-items: center; gap: .375rem; color: var(--heading); }
+    .info-title .material-symbols-outlined { font-size: 20px; color: var(--gold-ink); flex-shrink: 0; }
+    .info-title h2 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+    .detail-list { margin: 0; display: flex; flex-direction: column; gap: .875rem; }
+    .detail-row { display: flex; align-items: flex-start; gap: .5rem; }
+    .detail-row > .material-symbols-outlined { margin-top: 2px; font-size: 18px; color: var(--muted); flex-shrink: 0; }
+    .detail-row dt {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .detail-row dd { margin: .125rem 0 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--heading); overflow-wrap: anywhere; }
+    .event-desc {
+      margin: 0;
+      padding-top: .75rem;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 20px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .help-box {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: 1rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .help-box > .material-symbols-outlined { margin-top: 2px; font-size: 22px; color: var(--gold-ink); flex-shrink: 0; }
+    .help-box h2 { margin: 0 0 .25rem; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--heading); }
+    .help-box p { margin: 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .footer { background: var(--surface-low); border-top: 1px solid var(--border); }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem var(--gutter) 1.5rem;
+    }
+    .footer-name { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--heading); }
+    .footer-desc { margin: .125rem 0 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+    .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 .25rem;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .footer-nav a:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-copy {
+      width: 100%;
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+    }
+    @media (min-width: 600px) {
+      .choice-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .submit-row { flex-direction: row; align-items: center; justify-content: space-between; }
+      .btn-primary { width: auto; }
+    }
+    @media (min-width: 768px) {
+      .banner { flex-direction: row; align-items: center; justify-content: space-between; }
+      .banner-status { align-self: auto; }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .step { align-items: center; }
+      .step-icon { margin-top: 0; }
+      .footer-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    }
+    @media (min-width: 1024px) {
+      .layout { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+    }
+    @media (min-width: 1200px) {
+      .top-nav { display: flex; }
+    }
+    @media (min-width: 1350px) {
+      .brand-sub { max-width: 420px; }
+    }
+    @media (max-width: 1349px) {
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 480px) {
+      .sep { display: none; }
+    }
+    @media (max-width: 640px) {
+      :root { --gutter: 1rem; }
+      .topbar-inner { min-height: 64px; }
+      .brand-name { font-size: 14px; line-height: 20px; letter-spacing: .03em; }
+      .theme-text { display: none; }
+      .theme-toggle { width: 44px; padding: 0; }
+      .page { padding-top: 1rem; }
+      .banner, .steps-card { padding: 1rem; }
+      .card-head, .summary-head { padding: .875rem 1rem; }
+      .card-body, .summary-body { padding: 1rem; }
+      .notice, .consent-box, .help-box { padding: .875rem; }
+      .banner-icon { width: 42px; height: 42px; }
+      .banner-icon .material-symbols-outlined { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#reg-form">Lewati ke formulir pendaftaran</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">Pusinfolahta TNI</span>
+        <span class="brand-sub">Sistem Informasi Registrasi Kegiatan Kedinasan</span>
+      </div>
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <a class="nav-link nav-link-active" aria-current="page" href="{% url 'registrations:register' event.id %}">Formulir Registrasi</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Aktifkan mode gelap">
+          <span class="material-symbols-outlined" id="themeIcon" aria-hidden="true">dark_mode</span>
+          <span class="theme-text" id="themeText">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      {% if messages %}
+        <div class="messages" role="status">
+          {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+
+      <section class="banner" aria-labelledby="pageTitle">
+        <div class="banner-main">
+          <span class="banner-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">how_to_reg</span>
+          </span>
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow">Formulir Pendaftaran Kehadiran</span>
+              <span class="sep" aria-hidden="true">&bull;</span>
+              <span class="mono-muted">PUSINFOLAHTA TNI</span>
+            </div>
+            <h1 id="pageTitle">{{ event.event_name }}</h1>
+            <p class="banner-desc">Lengkapi data kehadiran untuk menerima kode verifikasi OTP dan e-tiket QR.</p>
+          </div>
+        </div>
+        <div class="banner-status">
+          <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Pendaftaran dibuka</span>
+        </div>
+      </section>
+
+      <section class="steps-card" aria-labelledby="flowTitle">
+        <div class="steps-head">
+          <h2 id="flowTitle" class="label-caps">Alur Pendaftaran</h2>
+          <span class="steps-count">Tahap 1 dari 3</span>
+        </div>
+        <ol class="steps-grid">
+          <li class="step step-active" aria-current="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-body">
+              <span class="step-title">Langkah 1: Formulir Pendaftaran</span>
+              <span class="step-sub">Pilih jabatan dan isi data kehadiran</span>
+            </span>
+            <span class="material-symbols-outlined step-icon" aria-hidden="true">edit_note</span>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-body">
+              <span class="step-title">Langkah 2: Verifikasi Kode OTP</span>
+              <span class="step-sub">Kode dikirim ke email Anda</span>
+            </span>
+            <span class="material-symbols-outlined step-icon" aria-hidden="true">mark_email_read</span>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-body">
+              <span class="step-title">Langkah 3: Penerbitan E-Tiket QR</span>
+              <span class="step-sub">Diterbitkan setelah OTP terverifikasi</span>
+            </span>
+            <span class="material-symbols-outlined step-icon" aria-hidden="true">qr_code_2</span>
+          </li>
+        </ol>
+        <div class="notice">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          <div>
+            <p class="notice-title">Persetujuan Pemrosesan Data</p>
+            <p class="notice-text">Dengan mengirimkan formulir ini, Anda menyetujui pemrosesan data untuk keperluan verifikasi kehadiran dan penerbitan tiket QR. Kode OTP akan dikirim ke alamat email yang Anda isikan.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <form method="post" id="reg-form" class="form-col" novalidate
+              data-search-url="{% url 'registrations:jabatan_search' event.id %}"
+              data-detail-url="{% url 'registrations:jabatan_detail' event.id '00000000-0000-0000-0000-000000000000' %}"
+              data-uo-other="{{ uo_other_id }}">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <section class="card" aria-labelledby="sec1-title">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                <h2 id="sec1-title">Bagian 1: Pilih Jabatan</h2>
+              </div>
+              <span class="card-tag">Wajib dipilih</span>
+            </div>
+            <div class="card-body">
+              {{ form.invitation }}
+              <div id="picker" class="picker" {% if selected %}hidden{% endif %}>
+                <label for="q" class="field-label">Cari jabatan atau unit organisasi</label>
+                <div class="search-wrap">
+                  <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                  <input type="search" id="q" placeholder="Ketik nama jabatan atau UO" autocomplete="off" aria-controls="results" aria-describedby="search-help">
+                </div>
+                <p id="search-help" class="hint">Daftar hanya memuat jabatan yang masih tersedia untuk kegiatan ini.</p>
+                <ul id="results" class="results" hidden aria-live="polite"></ul>
+              </div>
+              <div id="chosen" class="chosen" {% if not selected %}hidden{% endif %}>
+                <div class="chosen-top">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  <span class="label-caps">Jabatan terpilih</span>
+                </div>
+                <strong id="chosen-name">{{ selected.position.name }}</strong>
+                <span class="chosen-uo" id="chosen-uo">{% if selected %}{{ selected.position.unit_org.name }}{% endif %}</span>
+                <button type="button" id="change" class="link-btn">Ganti jabatan</button>
+              </div>
+              {{ form.invitation.errors }}
+            </div>
+          </section>
+          <section class="card" aria-labelledby="sec2-title">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">how_to_reg</span>
+                <h2 id="sec2-title">Bagian 2: Status Kehadiran</h2>
+              </div>
+              <span class="card-tag">Wajib dipilih</span>
+            </div>
+            <div class="card-body">
+              <div class="choice-group" role="group" aria-labelledby="sec2-title">
+                {% for radio in form.attendance_status %}
+                  <label class="choice-card">
+                    {{ radio.tag }}
+                    <span class="choice-body">
+                      <span class="choice-title">{{ radio.choice_label }}</span>
+                      {% if radio.data.value == "hadir" %}
+                        <span class="choice-desc">Pejabat yang bersangkutan hadir pada kegiatan.</span>
+                      {% elif radio.data.value == "tidak_hadir" %}
+                        <span class="choice-desc">Ketidakhadiran dicatat dan tidak ada tiket diterbitkan.</span>
+                      {% elif radio.data.value == "diwakilkan" %}
+                        <span class="choice-desc">Diwakili personel lain; data wakil wajib dilengkapi.</span>
+                      {% endif %}
+                    </span>
+                  </label>
+                {% endfor %}
+              </div>
+              {{ form.attendance_status.errors }}
+
+              <div id="blk-person" class="sub-block" hidden>
+                <h3 id="person-title" class="subhead">Data pemegang jabatan</h3>
+                <p class="muted" id="person-hint">Terisi otomatis dari daftar resmi. Ubah jika pemegang jabatan sudah berganti.</p>
+                {% include "registrations/_field.html" with field=form.attendee_name %}
+                {% include "registrations/_field.html" with field=form.attendee_rank %}
+                {% include "registrations/_field.html" with field=form.attendee_matra %}
+              </div>
+
+              <div id="blk-wakil" class="sub-block" hidden>
+                {% include "registrations/_field.html" with field=form.attendee_position %}
+                {% include "registrations/_field.html" with field=form.attendee_unit_org %}
+                {% include "registrations/_field.html" with field=form.attendee_unit_other field_id="fld-uo-other" %}
+                {% include "registrations/_field.html" with field=form.attendee_email hint="QR yang sama akan dikirim ke email Anda dan email wakil. Jika email wakil belum diketahui, tanyakan lebih dulu kepada staf wakil lewat WhatsApp." %}
+              </div>
+
+              <div id="blk-reason" class="sub-block" hidden>
+                {% include "registrations/_field.html" with field=form.absence_reason %}
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="sec3-title">
+            <div class="card-head">
+              <div class="card-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">contact_mail</span>
+                <h2 id="sec3-title">Bagian 3: Kontak Anda</h2>
+              </div>
+              <span class="card-tag">Verifikasi OTP</span>
+            </div>
+            <div class="card-body">
+              <p class="muted">Kode OTP dikirim ke email Anda. Nomor HP hanya dicatat untuk konfirmasi dan tidak diverifikasi.</p>
+              <div class="field-grid">
+                {% include "registrations/_field.html" with field=form.contact_email %}
+                {% include "registrations/_field.html" with field=form.contact_phone hint="Contoh: 081234567890" %}
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="submit-title">
+            <div class="card-body">
+              <div class="consent-box">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                <div>
+                  <h2 id="submit-title" class="consent-title">Pernyataan Pengiriman</h2>
+                  <p>Dengan mengirimkan formulir ini, Anda menyetujui pemrosesan data untuk keperluan verifikasi kehadiran dan penerbitan tiket QR. Kode verifikasi OTP akan dikirim ke alamat email Anda.</p>
+                </div>
+              </div>
+              <div class="submit-row">
+                <p class="submit-note">Pastikan jabatan, status kehadiran, dan email sudah benar sebelum mengirim.</p>
+                <button type="submit" class="btn-primary" id="submitBtn">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  <span>Kirim Kode OTP</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <aside class="aside-col" aria-label="Ringkasan pendaftaran dan informasi kegiatan">
+          <section class="card" aria-labelledby="summary-title">
+            <div class="summary-head">
+              <div class="summary-head-title">
+                <span class="material-symbols-outlined" aria-hidden="true">military_tech</span>
+                <h2 id="summary-title">Ringkasan Pendaftaran</h2>
+              </div>
+              <span class="summary-tag">Draf</span>
+            </div>
+            <div class="summary-body">
+              <dl class="summary-list">
+                <div class="summary-row">
+                  <dt>Kegiatan</dt>
+                  <dd>{{ event.event_name }}</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Jabatan terpilih</dt>
+                  <dd id="summary-position">{% if selected %}{{ selected.position.name }}{% else %}Belum dipilih{% endif %}</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Unit organisasi</dt>
+                  <dd id="summary-uo">{% if selected %}{{ selected.position.unit_org.name }}{% else %}Belum tersedia{% endif %}</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Status kehadiran</dt>
+                  <dd id="summary-status" class="summary-status">{% if form.attendance_status.value == "hadir" %}Hadir{% elif form.attendance_status.value == "tidak_hadir" %}Tidak hadir{% elif form.attendance_status.value == "diwakilkan" %}Diwakilkan{% else %}Belum dipilih{% endif %}</dd>
+                </div>
+              </dl>
+              <div class="perforation" aria-hidden="true"></div>
+              <div class="summary-foot">
+                <div>
+                  <span class="label-caps">Tahap saat ini</span>
+                  <span class="summary-foot-val">Formulir pendaftaran</span>
+                </div>
+                <div class="align-right">
+                  <span class="label-caps">Langkah berikutnya</span>
+                  <span class="summary-foot-val">Verifikasi OTP</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="event-info-title">
+            <div class="card-body">
+              <div class="info-title">
+                <span class="material-symbols-outlined" aria-hidden="true">event_seat</span>
+                <h2 id="event-info-title">Rincian Kegiatan</h2>
+              </div>
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+                  <div>
+                    <dt>Waktu dan tanggal</dt>
+                    <dd>{{ event.start_time|date:"l, j F Y" }} pukul {{ event.start_time|date:"H:i" }} WIB</dd>
+                  </div>
+                </div>
+                {% if event.location %}
+                  <div class="detail-row">
+                    <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                    <div>
+                      <dt>Lokasi</dt>
+                      <dd>{{ event.location }}</dd>
+                    </div>
+                  </div>
+                {% endif %}
+                {% if event.registration_deadline %}
+                  <div class="detail-row">
+                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                    <div>
+                      <dt>Batas pendaftaran</dt>
+                      <dd>{{ event.registration_deadline|date:"j F Y, H:i" }} WIB</dd>
+                    </div>
+                  </div>
+                {% endif %}
+              </dl>
+              {% if event.description %}<p class="event-desc">{{ event.description }}</p>{% endif %}
+            </div>
+          </section>
+
+          <section class="help-box" aria-labelledby="help-title">
+            <span class="material-symbols-outlined" aria-hidden="true">headset_mic</span>
+            <div>
+              <h2 id="help-title">Belum menerima kode OTP?</h2>
+              <p>Periksa folder <strong>Spam</strong> atau <strong>Promosi</strong> pada email Anda sebelum meminta kode baru di halaman verifikasi.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Pusinfolahta TNI</p>
+        <p class="footer-desc">Sistem Informasi Registrasi Kegiatan Kedinasan</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="{% url 'registrations:register' event.id %}">Formulir Registrasi</a>
+      </nav>
+      <p class="footer-copy">&copy; {% now "Y" %} Pusinfolahta TNI</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = "tni-theme";
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggleBtn");
+      var icon = document.getElementById("themeIcon");
+      var text = document.getElementById("themeText");
+
+      function updateUI(isDark) {
+        root.classList.toggle("dark", isDark);
+        if (icon) { icon.textContent = isDark ? "light_mode" : "dark_mode"; }
+        if (text) { text.textContent = isDark ? "Mode Terang" : "Mode Gelap"; }
+        if (btn) {
+          btn.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+        }
+      }
+
+      try {
+        updateUI(localStorage.getItem(KEY) === "dark");
+      } catch (e) {
+        updateUI(root.classList.contains("dark"));
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var isDark = !root.classList.contains("dark");
+          updateUI(isDark);
+          try { localStorage.setItem(KEY, isDark ? "dark" : "light"); } catch (e) { /* penyimpanan diblokir */ }
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var form = document.getElementById("reg-form");
+      var $ = function (id) { return document.getElementById(id); };
+      var inv = $("id_invitation"), q = $("q"), results = $("results");
+      var picker = $("picker"), chosen = $("chosen"), chosenName = $("chosen-name"), chosenUo = $("chosen-uo");
+      var name = $("id_attendee_name"), rank = $("id_attendee_rank"), matra = $("id_attendee_matra");
+      var uo = $("id_attendee_unit_org"), reason = $("id_absence_reason");
+      var summaryPosition = $("summary-position"), summaryUo = $("summary-uo"), summaryStatus = $("summary-status");
+      var timer = null, searchSeq = 0, prefillSeq = 0;
+
+      var statusLabels = { hadir: "Hadir", tidak_hadir: "Tidak hadir", diwakilkan: "Diwakilkan" };
+
+      function status() {
+        var r = form.querySelector("input[name=attendance_status]:checked");
+        return r ? r.value : "";
+      }
+
+      function render() {
+        var s = status();
+        $("blk-person").hidden = !(s === "hadir" || s === "diwakilkan");
+        $("blk-wakil").hidden = s !== "diwakilkan";
+        $("blk-reason").hidden = !(s === "diwakilkan" || s === "tidak_hadir");
+        $("person-title").textContent = s === "diwakilkan" ? "Data wakil" : "Data pemegang jabatan";
+        $("person-hint").hidden = s !== "hadir";
+        reason.previousElementSibling.textContent = s === "tidak_hadir"
+          ? "Alasan pejabat tidak hadir (opsional)" : "Alasan pejabat tidak hadir";
+        $("fld-uo-other").hidden = !(s === "diwakilkan" && uo.value && uo.value === form.dataset.uoOther);
+        if (summaryStatus) {
+          summaryStatus.textContent = statusLabels[s] || "Belum dipilih";
+        }
+        var radios = form.querySelectorAll("input[name=attendance_status]");
+        for (var i = 0; i < radios.length; i++) {
+          var card = radios[i].closest ? radios[i].closest(".choice-card") : null;
+          if (card) { card.classList.toggle("is-checked", radios[i].checked); }
+        }
+      }
+
+      function setResultsState(message, isError) {
+        results.innerHTML = "";
+        var li = document.createElement("li");
+        li.className = "results-state" + (isError ? " is-error" : "");
+        li.textContent = message;
+        results.appendChild(li);
+        results.hidden = false;
+      }
+
+      function search() {
+        var seq = ++searchSeq;
+        results.setAttribute("aria-busy", "true");
+        setResultsState("Mencari jabatan...", false);
+        fetch(form.dataset.searchUrl + "?q=" + encodeURIComponent(q.value))
+          .then(function (r) {
+            if (!r.ok) { throw new Error("HTTP " + r.status); }
+            return r.json();
+          })
+          .then(function (data) {
+            if (seq !== searchSeq) { return; }
+            results.setAttribute("aria-busy", "false");
+            var items = Array.isArray(data.results) ? data.results : [];
+            if (!items.length) {
+              setResultsState("Tidak ada jabatan yang cocok atau tersedia.", false);
+              return;
+            }
+            results.innerHTML = "";
+            items.forEach(function (item) {
+              var li = document.createElement("li"), b = document.createElement("button"), sm = document.createElement("small");
+              b.type = "button";
+              b.textContent = item.name;      // textContent: aman dari injeksi HTML
+              sm.textContent = item.uo;
+              b.appendChild(sm);
+              b.addEventListener("click", function () { choose(item); });
+              li.appendChild(b);
+              results.appendChild(li);
+            });
+            results.hidden = false;
+          })
+          .catch(function () {
+            if (seq !== searchSeq) { return; }
+            results.setAttribute("aria-busy", "false");
+            setResultsState("Gagal memuat daftar jabatan. Periksa koneksi Anda lalu coba lagi.", true);
+          });
+      }
+
+      function prefill() {
+        if (!inv.value || status() !== "hadir") { return; }
+        var seq = ++prefillSeq;
+        fetch(form.dataset.detailUrl.replace("00000000-0000-0000-0000-000000000000", inv.value))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || seq !== prefillSeq) { return; }
+            name.value = d.name; rank.value = d.rank; matra.value = d.matra;
+          })
+          .catch(function () { /* isian dapat dilengkapi manual */ });
+      }
+
+      function choose(item) {
+        searchSeq++;
+        inv.value = item.id;
+        chosenName.textContent = item.name;
+        if (chosenUo) { chosenUo.textContent = item.uo; }
+        if (summaryPosition) { summaryPosition.textContent = item.name; }
+        if (summaryUo) { summaryUo.textContent = item.uo; }
+        picker.hidden = true; chosen.hidden = false; results.hidden = true;
+        prefill();
+      }
+
+      q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+      q.addEventListener("focus", search);
+      $("change").addEventListener("click", function () {
+        searchSeq++;
+        inv.value = ""; chosen.hidden = true; picker.hidden = false; q.value = "";
+        if (chosenUo) { chosenUo.textContent = ""; }
+        if (summaryPosition) { summaryPosition.textContent = "Belum dipilih"; }
+        if (summaryUo) { summaryUo.textContent = "Belum tersedia"; }
+        q.focus(); search();
+      });
+      form.addEventListener("change", function (e) {
+        if (e.target.name === "attendance_status") {
+          if (status() === "diwakilkan") {
+            prefillSeq++;
+            name.value = ""; rank.value = ""; matra.value = "";
+          } else if (status() === "hadir") {
+            prefill();
+          } else {
+            prefillSeq++;
+          }
+        }
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
