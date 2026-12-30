@@ -349,7 +349,11 @@
                               <span>Buka</span>
                             </span>
                           {% else %}
-                            <a class="btn-mini solid" href="{% url 'dashboard:event' event.pk %}">
+                            {% if user.role == "scanner" %}
+                              <a class="btn-mini solid" href="{% url 'scanner:index' %}">
+                            {% else %}
+                              <a class="btn-mini solid" href="{% url 'dashboard:event' event.pk %}">
+                            {% endif %}
                               <span class="material-symbols-outlined">dashboard</span>
                               <span>Buka</span>
                             </a>
