@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PUSINFOLAHTA TNI · SCANNER</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#172819",
+            "primary-container": "#2c3e2d",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#94a993",
+            "primary-fixed": "#d3e8d0",
+            "primary-fixed-dim": "#b7ccb5",
+            "secondary": "#775a19",
+            "secondary-container": "#fed488",
+            "secondary-fixed": "#ffdea5",
+            "secondary-fixed-dim": "#e9c176",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#785a1a",
+            "surface": "#f6fbf5",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f0f5f0",
+            "surface-container": "#ebefea",
+            "surface-container-high": "#e5e9e4",
+            "surface-container-highest": "#dfe4df",
+            "on-surface": "#181d1a",
+            "on-surface-variant": "#434842",
+            "outline": "#747871",
+            "outline-variant": "#c3c8c0",
+            "background": "#f6fbf5",
+            "on-background": "#181d1a"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="accessibility-focus">
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #b58938;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-background dark:bg-[#0b120c] text-on-surface dark:text-[#f1f5f0] font-sans antialiased transition-colors duration-300">
+<!-- BEGIN: TopHeader -->
+<header class="w-full bg-surface/95 dark:bg-[#101911]/95 border-b border-outline-variant dark:border-[#283a2a] shadow-sm sticky top-0 z-50 backdrop-blur-md transition-colors duration-300">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+<!-- Brand Identity -->
+<a href="#ganti-acara" aria-label="Ganti Acara / Pintu" title="Pintu 1 · Ganti Acara / Pintu" class="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-primary dark:text-[#f1f5f0] border border-outline-variant dark:border-[#344c36] rounded-lg cursor-pointer transition-colors shadow-sm shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-lg text-secondary dark:text-secondary-fixed">swap_horiz</span><span class="hidden sm:inline text-xs font-bold uppercase tracking-wider">Ganti Acara / Pintu</span></a><div class="flex flex-col min-w-0 mr-auto">
+<h1 class="font-bold text-base sm:text-lg tracking-wide text-primary dark:text-[#f1f5f0] uppercase leading-tight truncate">
+          PUSINFOLAHTA TNI · SCANNER
+        </h1>
+<span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f] tracking-normal uppercase truncate">
+          SISTEM REGISTRASI &amp; PEMINDAIAN KEDINASAN
+        </span>
+</div>
+<!-- Right Controls: Scanner Unit Badge & Dark Mode Toggle -->
+<div class="flex items-center gap-3 shrink-0">
+<span class="inline-flex items-center px-3 py-1.5 text-xs font-mono font-bold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-[#152116] border border-[#b58938] rounded-lg uppercase tracking-wide" data-purpose="scanner-id-badge">
+          Scanner.01
+        </span>
+<button aria-label="Toggle Mode Gelap atau Terang" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-on-surface dark:text-[#f1f5f0] border border-outline dark:border-[#344c36] font-bold text-xs uppercase tracking-wider rounded-lg cursor-pointer transition-colors shadow-sm" id="themeToggleBtn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-base text-secondary dark:text-secondary-fixed" id="themeIcon">dark_mode</span>
+<span id="themeLabel">MODE GELAP</span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 w-full">
+<!-- Command Center Banner Strip -->
+<section aria-labelledby="active-pos-heading" class="w-full bg-[#2c3e2d] dark:bg-[#101911] text-white border-b-2 border-[#b58938] shadow-md transition-colors duration-300">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-5">
+<div class="flex flex-col gap-2">
+<div class="flex flex-wrap items-center gap-2.5">
+<h2 class="text-xs sm:text-sm font-bold tracking-wider uppercase text-secondary-fixed" id="active-pos-heading">
+              POS PEMINDAIAN AKTIF
+            </h2>
+<span aria-hidden="true" class="text-on-primary-container font-mono text-xs">•</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded bg-[#f4f6f4] text-[#172819] font-mono font-bold text-xs uppercase tracking-wide" data-purpose="gate-badge">
+              PINTU 1
+            </span>
+</div>
+<h3 class="text-lg sm:text-2xl font-bold text-white dark:text-[#f1f5f0] tracking-tight">
+            COBA EVENT 12-12 AKHIR TAHUN 2026 -TAHUN BARU
+          </h3>
+
+</div>
+</div>
+</section>
+<!-- Operational Canvas -->
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+<!-- BEGIN: ActiveScannerCard (KPI Stats & Primary Action) -->
+<section aria-label="Statistik Kehadiran dan Kontrol Pemindaian" class="space-y-5" data-purpose="active-scanner-card">
+<!-- Two-Column KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6" data-purpose="attendance-stats">
+<!-- Stat Card 1: Sudah Hadir -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between">
+<p class="text-xs font-bold uppercase tracking-wider text-primary dark:text-primary-fixed">
+                SUDAH HADIR
+              </p>
+<span aria-hidden="true" class="material-symbols-outlined text-primary dark:text-primary-fixed text-xl">check_circle</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<p class="text-3xl sm:text-4xl font-bold text-primary dark:text-[#f1f5f0]">
+                3
+              </p>
+<span class="text-sm font-semibold text-on-surface-variant dark:text-[#9eb09f]">
+                Personel
+              </span>
+</div>
+</div>
+<!-- Stat Card 2: Terkonfirmasi -->
+<div class="bg-surface-container-lowest dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-colors">
+<div class="flex items-center justify-between">
+<p class="text-xs font-bold uppercase tracking-wider text-secondary dark:text-secondary-fixed">
+                TERKONFIRMASI
+              </p>
+<span aria-hidden="true" class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-xl">verified_user</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<p class="text-3xl sm:text-4xl font-bold text-secondary dark:text-secondary-fixed">
+                5
+              </p>
+<span class="text-sm font-semibold text-on-surface-variant dark:text-[#9eb09f]">
+                Personel
+              </span>
+</div>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div>
+<button class="w-full bg-[#2c3e2d] hover:bg-[#172819] active:bg-[#0e1f10] dark:bg-[#b58938] dark:hover:bg-[#9c742b] dark:active:bg-[#825f20] text-white dark:text-[#111a12] font-bold text-sm sm:text-base tracking-wider uppercase py-4 px-6 rounded-xl border-2 border-[#b58938] dark:border-[#e9c176] shadow-md cursor-pointer transition-colors flex items-center justify-center gap-2.5" id="btn-mulai-scan" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-xl">qr_code_scanner</span>
+<span>MULAI SCAN</span>
+</button>
+</div>
+</section>
+<!-- END: ActiveScannerCard -->
+<!-- BEGIN: RecentScanCard -->
+<section aria-labelledby="recent-scan-heading" class="bg-surface-container-lowest dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded-xl shadow-sm overflow-hidden transition-colors" data-purpose="recent-scan-card">
+<!-- Card Header -->
+<div class="bg-[#2c3e2d] dark:bg-[#101911] border-b-2 border-[#b58938] px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary-fixed text-lg">history</span>
+<h2 class="text-white dark:text-[#f1f5f0] font-bold text-xs sm:text-sm tracking-wider uppercase" id="recent-scan-heading">
+              SCAN TERAKHIR
+            </h2>
+</div>
+<!-- Live log indicator badge -->
+<span class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-mono font-semibold text-secondary-fixed border border-[#b58938] rounded uppercase tracking-wider" data-purpose="live-log-badge">
+            LOG LANGSUNG
+          </span>
+</div>
+<!-- Card Body -->
+<div class="p-5 sm:p-6">
+<p class="text-sm font-mono text-on-surface-variant dark:text-[#9eb09f]">
+            Belum ada scan.
+          </p>
+</div>
+</section>
+<!-- END: RecentScanCard -->
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-[#101911] border-t border-outline-variant dark:border-[#283a2a] mt-auto transition-colors duration-300">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-6 flex flex-col gap-2">
+<span class="font-bold text-sm sm:text-base text-primary dark:text-[#f1f5f0] uppercase">
+            Markas Besar Tentara Nasional Indonesia
+          </span>
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-[#9eb09f] max-w-lg leading-relaxed">
+            Pusat Informasi dan Pengolahan Data Tentara Nasional Indonesia (Pusinfolahta TNI). Gedung B-3 Mabes TNI, Cilangkap, Jakarta Timur 13870, Daerah Khusus Ibukota Jakarta.
+          </p>
+<div class="flex flex-wrap items-center gap-4 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f]">
+              SITUASI DATA: RESTRICTED // KEDINASAN
+            </span>
+<span class="font-mono text-[11px] font-semibold text-secondary dark:text-secondary-fixed">
+              KOMINFO COMPLIANT ID-MIL-CERT
+            </span>
+</div>
+</div>
+<div class="md:col-span-3 flex flex-col gap-1.5">
+<span class="text-[11px] font-bold tracking-wider text-on-surface dark:text-[#f1f5f0] uppercase">
+            Protokol &amp; Layanan Siber
+          </span>
+<span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Pusat Pengendalian Operasi Siber TNI</span>
+<span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Helpdesk Tiket: (021) 8459-5500</span>
+<span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Surat Dinas: dukops@pusinfolahta.tni.mil.id</span>
+</div>
+<div class="md:col-span-3 flex flex-col gap-2">
+<span class="text-[11px] font-bold tracking-wider text-on-surface dark:text-[#f1f5f0] uppercase">
+            Status Kriptografi Portal
+          </span>
+<div class="p-3 bg-surface-container dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded-lg transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#2c3e2d] dark:bg-secondary-fixed shrink-0"></span>
+<span class="font-mono text-xs text-primary dark:text-[#f1f5f0] font-bold">
+                TLS 1.3 / SHA-256 ACTIVE
+              </span>
+</div>
+<p class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f] mt-1">
+              Otoritas Sertifikasi Pertahanan Nasional Republik Indonesia
+            </p>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant dark:border-[#283a2a] flex flex-col sm:flex-row items-center justify-between gap-3">
+<p class="text-xs text-on-surface-variant dark:text-[#9eb09f]">
+          © 2025 Pusinfolahta TNI - Markas Besar TNI Cilangkap. Hak Cipta Dilindungi Undang-Undang Republik Indonesia.
+        </p>
+<span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f]">
+          VERIFIKASI ID: ID-MIL-TNI-2025-V2
+        </span>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+<script>
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+        document.documentElement.setAttribute("data-theme", "dark");
+        if (themeIcon) themeIcon.textContent = "light_mode";
+        if (themeLabel) themeLabel.textContent = "MODE TERANG";
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        document.documentElement.setAttribute("data-theme", "light");
+        if (themeIcon) themeIcon.textContent = "dark_mode";
+        if (themeLabel) themeLabel.textContent = "MODE GELAP";
+        localStorage.setItem("theme", "light");
+      }
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const isCurrentDark = document.documentElement.classList.contains("dark");
+        applyTheme(!isCurrentDark);
+      });
+    }
+  </script>
+</body></html>

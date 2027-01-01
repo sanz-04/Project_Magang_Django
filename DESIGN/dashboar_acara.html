@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="id" data-theme="dark" class="dark"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PUSINFOLAHTA TNI · DASHBOARD - COBA EVENT 12-12 AKHIR TAHUN 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="base-typography">
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f4f4f1;
+      color: #1a1f1c;
+    }
+  </style>
+<style data-purpose="focus-states">
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #a67628;
+      outline-offset: 2px;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#172819", "primary-container": "#2c3e2d", "on-primary": "#ffffff", "on-primary-container": "#94a993", "primary-fixed": "#d3e8d0", "primary-fixed-dim": "#b7ccb5", "secondary": "#775a19", "secondary-container": "#fed488", "secondary-fixed": "#ffdea5", "secondary-fixed-dim": "#e9c176", "on-secondary": "#ffffff", "on-secondary-container": "#785a1a", "surface": "#f6fbf5", "surface-container-lowest": "#ffffff", "surface-container-low": "#f0f5f0", "surface-container": "#ebefea", "surface-container-high": "#e5e9e4", "surface-container-highest": "#dfe4df", "on-surface": "#181d1a", "on-surface-variant": "#434842", "outline": "#747871", "outline-variant": "#c3c8c0", "background": "#f6fbf5", "on-background": "#181d1a" }, fontFamily: { sans: ["Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"] } } } };</script></head>
+<body class="min-h-screen flex flex-col antialiased dark:bg-[#0b120c] dark:text-[#f1f5f0] transition-colors duration-300">
+<!-- BEGIN: TopNavigation -->
+<header class="w-full bg-surface/95 dark:bg-[#101911]/95 border-b border-outline-variant dark:border-[#283a2a] shadow-sm sticky top-0 z-50 backdrop-blur-md transition-colors duration-300"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4"><a aria-label="Kembali" class="inline-flex items-center justify-center p-2 bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-primary dark:text-[#f1f5f0] border border-outline-variant dark:border-[#344c36] rounded-lg cursor-pointer transition-colors shadow-sm shrink-0" href="#kembali" title="Kembali"><span aria-hidden="true" class="material-symbols-outlined text-lg text-secondary dark:text-secondary-fixed">arrow_back</span></a><div class="flex flex-col min-w-0 mr-auto"><h1 class="font-bold text-base sm:text-lg tracking-wide text-primary dark:text-[#f1f5f0] uppercase leading-tight truncate">PUSINFOLAHTA TNI · DASHBOARD</h1><span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f] tracking-normal uppercase truncate">SISTEM REGISTRASI &amp; PEMINDAIAN KEDINASAN</span></div><div class="flex items-center gap-3 shrink-0"><span class="inline-flex items-center px-3 py-1.5 text-xs font-mono font-bold text-primary dark:text-secondary-fixed bg-surface-container-low dark:bg-[#152116] border border-[#b58938] rounded-lg uppercase tracking-wide" data-purpose="scanner-id-badge">Scanner.01</span><button aria-label="Toggle Mode Gelap atau Terang" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-high dark:bg-[#1a271c] hover:bg-surface-container-highest dark:hover:bg-[#283a2a] text-on-surface dark:text-[#f1f5f0] border border-outline dark:border-[#344c36] font-bold text-xs uppercase tracking-wider rounded-lg cursor-pointer transition-colors shadow-sm" id="themeToggleBtn" type="button"><span aria-hidden="true" class="material-symbols-outlined text-base text-secondary dark:text-secondary-fixed" id="themeIcon">light_mode</span><span id="themeLabel">MODE TERANG</span></button></div></div></header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: MainDashboardContent -->
+<main class="max-w-[1320px] w-full mx-auto px-6 py-6 flex-1">
+<!-- BEGIN: EventHeader -->
+<section aria-label="Informasi Acara" class="mb-6">
+<!-- Breadcrumb Navigation -->
+<!-- Main Event Title -->
+<h1 class="text-2xl font-extrabold tracking-tight text-[#1a1f1c] uppercase dark:text-slate-100">
+        COBA EVENT 12-12 AKHIR TAHUN 2026 -TAHUN BARU
+      </h1>
+<!-- Event Metadata & Status Badge -->
+<div class="flex flex-wrap items-center gap-2 mt-1.5 text-sm text-[#5c635e] dark:text-slate-300">
+<span>31 Desember 2026, 00:00</span>
+<span>·</span>
+<span>JAKARTA PUSAT</span>
+<span>·</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#eaebe7] text-[#3f4a41] border border-[#d5d8d0] dark:bg-[#1a271c] dark:text-slate-200 dark:border-[#344c36]">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-[#5c635e]"></span>
+          Published
+        </span>
+</div>
+</section>
+<!-- END: EventHeader -->
+<!-- BEGIN: SummaryMetricsGrid -->
+<section aria-label="Ringkasan Kehadiran" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: TERKONFIRMASI -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm flex flex-col justify-between dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-terkonfirmasi">
+<div>
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300">TERKONFIRMASI</h2>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-3xl font-bold text-[#1a1f1c] dark:text-slate-100">5</span>
+<span class="text-sm text-[#5c635e] dark:text-slate-300">/ 30 Undangan</span>
+</div>
+<!-- Progress Bar (16.7%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="16.7" class="w-full h-1.5 bg-[#e5e7e2] rounded-full mt-3 overflow-hidden" role="progressbar">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 16.7%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#f0f1ed] space-y-1.5 text-xs">
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Tingkat Konfirmasi</span>
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">16,7%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Rincian</span>
+<span class="font-semibold text-[#1a1f1c] dark:text-slate-100">Hadir 4 · Wakil 1 · Tidak 0</span>
+</div>
+</div>
+</article>
+<!-- Card 2: SUDAH HADIR -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm flex flex-col justify-between dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-sudah-hadir">
+<div>
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300">SUDAH HADIR</h2>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-3xl font-bold text-[#1a1f1c] dark:text-slate-100">3</span>
+<span class="text-sm text-[#5c635e] dark:text-slate-300">Personel</span>
+</div>
+<!-- Progress Bar (60.0%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="w-full h-1.5 bg-[#e5e7e2] rounded-full mt-3 overflow-hidden" role="progressbar">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#f0f1ed] space-y-1.5 text-xs">
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Tingkat Kedatangan</span>
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">60,0%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Metode</span>
+<span class="font-semibold text-[#1a1f1c] dark:text-slate-100">QR 3 · Manual 0</span>
+</div>
+</div>
+</article>
+<!-- Card 3: BELUM MELAPOR -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm flex flex-col justify-between dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-belum-melapor">
+<div>
+<h2 class="text-[11px] font-bold tracking-wider text-[#a67628] uppercase dark:text-amber-300">BELUM MELAPOR</h2>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-3xl font-bold text-[#a67628] dark:text-amber-300">2</span>
+<span class="text-sm text-[#5c635e] dark:text-slate-300">Personel</span>
+</div>
+<!-- Amber Progress Bar (40.0%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="40" class="w-full h-1.5 bg-[#e5e7e2] rounded-full mt-3 overflow-hidden" role="progressbar">
+<div class="h-full bg-[#a67628] rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#f0f1ed] space-y-1.5 text-xs">
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Menunggu Masuk</span>
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">40,0% Sisa</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[#5c635e] dark:text-slate-300">Belum merespons</span>
+<span class="font-semibold text-[#1a1f1c] dark:text-slate-100">25 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 4: KEHADIRAN MATRA -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-kehadiran-matra">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300">KEHADIRAN MATRA</h2>
+<span class="text-[11px] font-bold text-[#1a1f1c] uppercase dark:text-slate-100">3 HADIR</span>
+</div>
+<div class="space-y-4">
+<!-- TNI AL -->
+<div>
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">TNI AL</span>
+<span class="font-mono font-semibold text-[#1a1f1c] dark:text-slate-100">2 / 3</span>
+</div>
+<div class="w-full h-1.5 bg-[#e5e7e2] rounded-full overflow-hidden">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 66.7%;"></div>
+</div>
+</div>
+<!-- TNI AD -->
+<div>
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">TNI AD</span>
+<span class="font-mono font-semibold text-[#1a1f1c] dark:text-slate-100">1 / 2</span>
+</div>
+<div class="w-full h-1.5 bg-[#e5e7e2] rounded-full overflow-hidden">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5: KEHADIRAN UO -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-kehadiran-uo">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300">KEHADIRAN UO</h2>
+<span class="text-[11px] font-bold text-[#1a1f1c] uppercase dark:text-slate-100">3 HADIR</span>
+</div>
+<div class="space-y-4">
+<!-- MABES TNI -->
+<div>
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">MABES TNI</span>
+<span class="font-mono font-semibold text-[#1a1f1c] dark:text-slate-100">3 / 4</span>
+</div>
+<div class="w-full h-1.5 bg-[#e5e7e2] rounded-full overflow-hidden">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- TNI AD -->
+<div>
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="font-bold text-[#1a1f1c] dark:text-slate-100">TNI AD</span>
+<span class="font-mono font-semibold text-[#1a1f1c] dark:text-slate-100">0 / 1</span>
+</div>
+<div class="w-full h-1.5 bg-[#e5e7e2] rounded-full overflow-hidden">
+<div class="h-full bg-[#2c3e2d] rounded-full" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 6: STATUS PENDAFTARAN -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-status-pendaftaran">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300">STATUS PENDAFTARAN</h2>
+<span class="text-[11px] font-bold text-[#1a1f1c] uppercase dark:text-slate-100">30 UNDANGAN</span>
+</div>
+<ul class="space-y-2.5 text-xs">
+<li class="flex justify-between items-center">
+<span class="font-bold text-[#1a1f1c] uppercase dark:text-slate-100">HADIR SENDIRI</span>
+<span class="font-mono font-bold text-[#1a1f1c] dark:text-slate-100">4</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-bold text-[#1a1f1c] uppercase dark:text-slate-100">DIWAKILKAN</span>
+<span class="font-mono font-bold text-[#1a1f1c] dark:text-slate-100">1</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-bold text-[#1a1f1c] uppercase dark:text-slate-100">TIDAK HADIR</span>
+<span class="font-mono font-bold text-[#1a1f1c] dark:text-slate-100">0</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-bold text-[#1a1f1c] uppercase dark:text-slate-100">BELUM MERESPONS</span>
+<span class="font-mono font-bold text-[#1a1f1c] dark:text-slate-100">25</span>
+</li>
+</ul>
+</article>
+<!-- Card 7: KEDATANGAN PER JAM -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm flex flex-col justify-between dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-kedatangan-per-jam">
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase mb-3 dark:text-slate-300">KEDATANGAN PER JAM</h2>
+<!-- Simple Bar Chart -->
+<div class="flex items-end justify-between gap-2 h-28 pt-4">
+<!-- Bar 11:00 -->
+<div class="flex-1 flex flex-col items-center justify-end h-full">
+<span class="text-[11px] font-bold text-[#1a1f1c] mb-1 dark:text-slate-100">1</span>
+<div class="w-full bg-[#2c3e2d] rounded-t-sm" style="height: 45%;"></div>
+<span class="text-[11px] font-mono text-[#5c635e] mt-1.5 dark:text-slate-300">11:00</span>
+</div>
+<!-- Bar 19:00 -->
+<div class="flex-1 flex flex-col items-center justify-end h-full">
+<span class="text-[11px] font-bold text-[#1a1f1c] mb-1 dark:text-slate-100">2</span>
+<div class="w-full bg-[#2c3e2d] rounded-t-sm" style="height: 85%;"></div>
+<span class="text-[11px] font-mono text-[#5c635e] mt-1.5 dark:text-slate-300">19:00</span>
+</div>
+</div>
+</article>
+<!-- Card 8: PER PINTU / SUMBER -->
+<article class="bg-white border border-[#e2e4df] rounded-md p-5 shadow-sm dark:bg-[#152116] dark:border-[#283a2a]" data-purpose="metric-card-per-pintu">
+<h2 class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase mb-4 dark:text-slate-300">PER PINTU / SUMBER</h2>
+<div class="flex justify-between items-center text-xs">
+<span class="text-[#1a1f1c] font-medium dark:text-slate-100">Pintu 1</span>
+<span class="font-mono font-bold text-[#1a1f1c] dark:text-slate-100">3</span>
+</div>
+</article>
+</section>
+<!-- END: SummaryMetricsGrid -->
+<!-- BEGIN: RefreshTimestamp -->
+<div class="mt-5 space-y-1.5 text-xs text-[#5c635e] dark:text-slate-300">
+<p class="font-mono">Data per 17:01:45 WIB</p>
+<p>Diperbarui otomatis setiap 8 detik.</p>
+</div>
+<!-- END: RefreshTimestamp -->
+<!-- BEGIN: ParticipantTableSection -->
+<section aria-label="Daftar Peserta" class="mt-4 bg-white border border-[#e2e4df] rounded-md shadow-sm overflow-hidden dark:bg-[#152116] dark:border-[#283a2a]">
+<!-- Table Card Header -->
+<div class="bg-[#2c3e2d] text-white px-4 py-2.5 flex justify-between items-center">
+<h2 class="text-xs font-bold tracking-wider uppercase">DAFTAR PESERTA</h2>
+<span class="text-xs font-mono tracking-wider">2 BARIS</span>
+</div>
+<!-- Status Filter Tabs -->
+<div class="bg-[#f4f4f1] border-b border-[#e2e4df] flex flex-wrap text-xs font-bold tracking-wide dark:bg-[#101911] dark:border-[#283a2a]" role="tablist">
+<button aria-selected="true" class="bg-white text-[#1a1f1c] border-b-2 border-[#a67628] px-4 py-3 cursor-pointer dark:bg-[#152116] dark:text-slate-100 dark:bg-[#1a271c] dark:border-[#344c36] dark:hover:bg-[#283a2a]" role="tab" type="button">
+          BELUM MELAPOR 2
+        </button>
+<button aria-selected="false" class="text-[#5c635e] hover:text-[#1a1f1c] px-4 py-3 cursor-pointer transition-colors dark:text-slate-300 dark:hover:text-slate-100" role="tab" type="button">
+          SUDAH HADIR 3
+        </button>
+<button aria-selected="false" class="text-[#5c635e] hover:text-[#1a1f1c] px-4 py-3 cursor-pointer transition-colors dark:text-slate-300 dark:hover:text-slate-100" role="tab" type="button">
+          SEMUA YANG AKAN HADIR 5
+        </button>
+<button aria-selected="false" class="text-[#5c635e] hover:text-[#1a1f1c] px-4 py-3 cursor-pointer transition-colors dark:text-slate-300 dark:hover:text-slate-100" role="tab" type="button">
+          TIDAK HADIR 0
+        </button>
+<button aria-selected="false" class="text-[#5c635e] hover:text-[#1a1f1c] px-4 py-3 cursor-pointer transition-colors dark:text-slate-300 dark:hover:text-slate-100" role="tab" type="button">
+          BELUM MERESPONS 25
+        </button>
+</div>
+<!-- Search & Manual Attendance Filter Bar -->
+<div class="p-4 flex flex-wrap justify-between items-center gap-3 border-b border-[#e2e4df] bg-white dark:bg-[#152116] dark:border-[#283a2a]">
+<!-- Left Search Controls -->
+<div class="flex flex-wrap items-center gap-2">
+<label class="sr-only" for="search-participant">Cari nama, pangkat, jabatan</label>
+<input class="border border-[#d1d5db] rounded px-3 py-1.5 text-sm w-64 text-[#1a1f1c] placeholder-[#8c948e] dark:bg-[#101911] dark:border-[#344c36] dark:text-slate-100 dark:placeholder-slate-400" id="search-participant" placeholder="Cari nama, pangkat, jabatan..." type="text">
+<button class="bg-[#2c3e2d] hover:bg-[#233224] text-white text-xs font-bold px-4 py-2 rounded cursor-pointer transition-colors" type="button">
+            CARI
+          </button>
+<button class="border border-[#d1d5db] bg-white hover:bg-gray-50 text-[#1a1f1c] text-xs font-bold px-4 py-2 rounded cursor-pointer transition-colors dark:bg-[#1a271c] dark:border-[#344c36] dark:text-slate-100 dark:hover:bg-[#283a2a]" type="button">
+            MUAT ULANG DAFTAR
+          </button>
+</div>
+<!-- Right Manual Attendance Reason -->
+<div class="flex items-center gap-2.5">
+<label class="text-[11px] font-bold tracking-wider text-[#5c635e] uppercase dark:text-slate-300" for="manual-reason">
+            ALASAN ABSEN MANUAL
+          </label>
+<select class="border border-[#d1d5db] rounded px-3 py-1.5 text-sm bg-white text-[#1a1f1c] cursor-pointer dark:bg-[#101911] dark:border-[#344c36] dark:text-slate-100" id="manual-reason">
+<option selected="" value="mc">Absen di ruangan (MC)</option>
+<option value="vip">Tamu VIP / Protokol</option>
+<option value="kendala">Kendala QR / Scanner</option>
+</select>
+</div>
+</div>
+<!-- Participants Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="participants-table">
+<thead>
+<tr class="bg-[#1a1f1c] text-white text-[11px] font-bold tracking-wider uppercase">
+<th class="px-4 py-3 w-12" scope="col">NO</th>
+<th class="px-4 py-3" scope="col">NAMA / PANGKAT</th>
+<th class="px-4 py-3" scope="col">JABATAN</th>
+<th class="px-4 py-3" scope="col">UO</th>
+<th class="px-4 py-3" scope="col">MATRA</th>
+<th class="px-4 py-3" scope="col">STATUS</th>
+<th class="px-4 py-3 text-right" scope="col">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e2e4df] text-sm dark:divide-[#283a2a]">
+<!-- Row 1 -->
+<tr class="hover:bg-[#fafaf8] transition-colors dark:hover:bg-[#1a271c]">
+<td class="px-4 py-4 font-mono text-xs text-[#5c635e] align-top dark:text-slate-300">2</td>
+<td class="px-4 py-4 align-top">
+<div class="font-bold text-[#1a1f1c] dark:text-slate-100">MAYJEN TNI (MAR) HENDRIYANTO PUTRA, S.E., M.TR.OPSLA.</div>
+<div class="text-xs text-[#5c635e] mt-0.5 dark:text-slate-300">MAYJEN TNI (MAR)</div>
+</td>
+<td class="px-4 py-4 text-[#1a1f1c] align-top dark:text-slate-100">DANPUSPOM TNI</td>
+<td class="px-4 py-4 text-[#1a1f1c] align-top dark:text-slate-100">MABES TNI</td>
+<td class="px-4 py-4 text-[#1a1f1c] align-top dark:text-slate-100">TNI AL</td>
+<td class="px-4 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium bg-[#fef8ec] text-[#a67628] border border-[#e6d2aa] whitespace-nowrap dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/60">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-[#a67628]"></span>
+                  Belum melapor
+                </span>
+</td>
+<td class="px-4 py-4 text-right align-top">
+<button class="bg-[#a67628] hover:bg-[#8f6420] text-white text-xs font-bold px-3.5 py-2 rounded cursor-pointer transition-colors whitespace-nowrap" type="button">
+                  TANDAI HADIR
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#fafaf8] transition-colors dark:hover:bg-[#1a271c]">
+<td class="px-4 py-4 font-mono text-xs text-[#5c635e] align-top dark:text-slate-300">3</td>
+<td class="px-4 py-4 align-top">
+<div class="font-bold text-[#1a1f1c] dark:text-slate-100">Asep</div>
+<div class="text-xs text-[#5c635e] mt-0.5 dark:text-slate-300">BRIGJEN TNI</div>
+</td>
+<td class="px-4 py-4 align-top">
+<div class="text-[#1a1f1c] dark:text-slate-100">apa aja</div>
+<div class="mt-1 flex flex-wrap items-center gap-1.5">
+<span class="inline-block bg-[#4a442d] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                    PERWAKILAN
+                  </span>
+<span class="text-xs text-[#5c635e] dark:text-slate-300">mewakili KAPUSKES TNI</span>
+</div>
+</td>
+<td class="px-4 py-4 text-[#1a1f1c] align-top dark:text-slate-100">TNI AD</td>
+<td class="px-4 py-4 text-[#1a1f1c] align-top dark:text-slate-100">TNI AD</td>
+<td class="px-4 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium bg-[#fef8ec] text-[#a67628] border border-[#e6d2aa] whitespace-nowrap dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700/60">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-[#a67628]"></span>
+                  Belum melapor
+                </span>
+</td>
+<td class="px-4 py-4 text-right align-top">
+<button class="bg-[#a67628] hover:bg-[#8f6420] text-white text-xs font-bold px-3.5 py-2 rounded cursor-pointer transition-colors whitespace-nowrap" type="button">
+                  TANDAI HADIR
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: ParticipantTableSection -->
+</main><footer class="w-full bg-surface-container-low dark:bg-[#101911] border-t border-outline-variant dark:border-[#283a2a] mt-auto transition-colors duration-300"><div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6"><div class="grid grid-cols-1 md:grid-cols-12 gap-6"><div class="md:col-span-6 flex flex-col gap-2"><span class="font-bold text-sm sm:text-base text-primary dark:text-[#f1f5f0] uppercase">Markas Besar Tentara Nasional Indonesia</span><p class="text-xs sm:text-sm text-on-surface-variant dark:text-[#9eb09f] max-w-lg leading-relaxed">Pusat Informasi dan Pengolahan Data Tentara Nasional Indonesia (Pusinfolahta TNI). Gedung B-3 Mabes TNI, Cilangkap, Jakarta Timur 13870, Daerah Khusus Ibukota Jakarta.</p><div class="flex flex-wrap items-center gap-4 mt-1"><span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f]">SITUASI DATA: RESTRICTED // KEDINASAN</span><span class="font-mono text-[11px] font-semibold text-secondary dark:text-secondary-fixed">KOMINFO COMPLIANT ID-MIL-CERT</span></div></div><div class="md:col-span-3 flex flex-col gap-1.5"><span class="text-[11px] font-bold tracking-wider text-on-surface dark:text-[#f1f5f0] uppercase">Protokol &amp; Layanan Siber</span><span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Pusat Pengendalian Operasi Siber TNI</span><span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Helpdesk Tiket: (021) 8459-5500</span><span class="text-xs text-on-surface-variant dark:text-[#9eb09f]">Surat Dinas: dukops@pusinfolahta.tni.mil.id</span></div><div class="md:col-span-3 flex flex-col gap-2"><span class="text-[11px] font-bold tracking-wider text-on-surface dark:text-[#f1f5f0] uppercase">Status Kriptografi Portal</span><div class="p-3 bg-surface-container dark:bg-[#152116] border border-outline-variant dark:border-[#283a2a] rounded-lg transition-colors"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#2c3e2d] dark:bg-secondary-fixed shrink-0"></span><span class="font-mono text-xs text-primary dark:text-[#f1f5f0] font-bold">TLS 1.3 / SHA-256 ACTIVE</span></div><p class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f] mt-1">Otoritas Sertifikasi Pertahanan Nasional Republik Indonesia</p></div></div></div><div class="pt-4 border-t border-outline-variant dark:border-[#283a2a] flex flex-col sm:flex-row items-center justify-between gap-3"><p class="text-xs text-on-surface-variant dark:text-[#9eb09f]">© 2025 Pusinfolahta TNI - Markas Besar TNI Cilangkap. Hak Cipta Dilindungi Undang-Undang Republik Indonesia.</p><span class="font-mono text-[11px] text-on-surface-variant dark:text-[#9eb09f]">VERIFIKASI ID: ID-MIL-TNI-2025-V2</span></div></div></footer><script>const themeToggleBtn = document.getElementById("themeToggleBtn"); const themeIcon = document.getElementById("themeIcon"); const themeLabel = document.getElementById("themeLabel"); function applyTheme(isDark) { if (isDark) { document.documentElement.classList.add("dark"); document.documentElement.setAttribute("data-theme", "dark"); if (themeIcon) themeIcon.textContent = "light_mode"; if (themeLabel) themeLabel.textContent = "MODE TERANG"; localStorage.setItem("theme", "dark"); } else { document.documentElement.classList.remove("dark"); document.documentElement.setAttribute("data-theme", "light"); if (themeIcon) themeIcon.textContent = "dark_mode"; if (themeLabel) themeLabel.textContent = "MODE GELAP"; localStorage.setItem("theme", "light"); } } const savedTheme = localStorage.getItem("theme"); const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches; if (savedTheme === "dark" || (!savedTheme && prefersDark)) { applyTheme(true); } else { applyTheme(false); } if (themeToggleBtn) { themeToggleBtn.addEventListener("click", () => { const isCurrentDark = document.documentElement.classList.contains("dark"); applyTheme(!isCurrentDark); }); }</script>
+<!-- END: MainDashboardContent -->
+<iframe aria-hidden="true" data-snapdom-internal="" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe>
+
+</body></html>

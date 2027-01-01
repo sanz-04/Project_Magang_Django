@@ -1,0 +1,434 @@
+<!DOCTYPE html><html class="dark" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pilih Acara - Pusinfolahta TNI</title>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            'olive-dark': '#2c3e2d',
+            'page-bg': '#f6fbf5',
+            olive: {
+              900: '#2c3e2d',
+              950: '#1e2b1f',
+            },
+            surface: {
+              light: '#f6fbf5',
+              dark: '#121813',
+            },
+            gold: {
+              DEFAULT: '#b58938',
+              hover: '#9e752c',
+              active: '#876323',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="typography-and-base">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    :focus-visible {
+      outline: 2px solid #2c3e2d;
+      outline-offset: 2px;
+    }
+    html.dark :focus-visible {
+      outline: 2px solid #b58938;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface-light text-slate-900 dark:bg-surface-dark dark:text-slate-100 antialiased transition-colors duration-200">
+<!-- BEGIN: TopNavigation -->
+<header class="bg-white dark:bg-[#1a221b] border-b border-slate-200 dark:border-slate-800 shadow-sm" data-purpose="topbar">
+<div class="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<!-- Left: Olive Accent, Brand Title & Subtitle -->
+<div class="flex items-center gap-3 min-w-0">
+<span aria-hidden="true" class="inline-block w-2.5 h-8 bg-olive-900 dark:bg-gold rounded-sm shrink-0"></span>
+<div class="min-w-0">
+<h1 class="text-sm sm:text-base font-bold tracking-wider text-olive-900 dark:text-white uppercase truncate">
+            PUSINFOLAHTA TNI · DASHBOARD
+          </h1>
+<p class="text-[11px] font-semibold tracking-wider text-slate-600 dark:text-slate-400 uppercase truncate">
+            SISTEM REGISTRASI &amp; PEMINDAIAN KEDINASAN
+          </p>
+</div>
+</div>
+<!-- Right: Status Badge, Theme Toggle, Logout -->
+<div class="flex items-center gap-2 shrink-0">
+<span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+          ADMIN
+        </span>
+<button aria-label="Aktifkan mode terang" aria-pressed="true" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold tracking-wide text-slate-800 dark:text-slate-100 uppercase transition-colors cursor-pointer" id="theme-toggle" type="button">
+<svg aria-hidden="true" class="w-4 h-4 text-gold" fill="none" id="icon-sun" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg aria-hidden="true" class="w-4 h-4 text-olive-900 dark:text-slate-200 hidden" fill="none" id="icon-moon" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="theme-label">MODE TERANG</span>
+</button>
+<button aria-label="Keluar dari sistem" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800/80 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 text-xs font-semibold tracking-wide text-slate-800 dark:text-slate-100 hover:text-red-700 dark:hover:text-red-300 uppercase transition-colors cursor-pointer" id="logout-button" onclick="window.alert('Keluar dari sesi Dashboard PUSINFOLAHTA TNI.')" title="Keluar" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>KELUAR</span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: TopNavigation -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 w-full max-w-[1160px] mx-auto px-6 py-9">
+<!-- BEGIN: PageHeader -->
+<section class="mb-7" data-purpose="page-header">
+
+<h2 class="text-2xl sm:text-[26px] font-bold text-gray-900 dark:text-white tracking-tight mb-1.5">
+        Pilih acara
+      </h2>
+<p class="text-sm text-gray-500 dark:text-slate-400">
+        Setiap acara dihitung sendiri-sendiri. Angka antar acara tidak dijumlahkan.
+      </p>
+</section>
+<!-- END: PageHeader -->
+<!-- BEGIN: EventCardsGrid -->
+<section aria-label="Daftar Acara" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-purpose="event-grid">
+<!-- Card 1: COBA EVENT 12-12 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">PUBLISHED</span>
+<span class="tabular-nums">31 DES 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            COBA EVENT 12-12 AKHIR TAHUN 2026 -TAHUN BARU
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            JAKARTA PUSAT
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">3</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 5 hadir</span>
+</div>
+<!-- Progress Bar (3/5 = 60%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 60%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">5 / 30 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 2: COBA EVENT 11 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">PUBLISHED</span>
+<span class="tabular-nums">25 DES 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            COBA EVENT 11 -TH 2026
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            JAKARTA PUSAT
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">1</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 4 hadir</span>
+</div>
+<!-- Progress Bar (1/4 = 25%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="25" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 25%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">4 / 30 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 3: Acara Uji Coba 10 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">PUBLISHED</span>
+<span class="tabular-nums">29 NOV 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            Acara Uji Coba 10 TA-2026
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            JABODETABEK
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">4</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 11 hadir</span>
+</div>
+<!-- Progress Bar (4/11 = 36.36%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="36" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 36.36%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">14 / 30 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 4: Retreat TNI 2026 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">COMPLETED</span>
+<span class="tabular-nums">23 NOV 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            Retreat TNI 2026
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            MABES TNI CILANGKAP JAKARTA TIMUR
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">0</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 0 hadir</span>
+</div>
+<!-- Progress Bar (0%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 0%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">0 / 80 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 5: ACARA LARI BERSAMA TA-2026 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">PUBLISHED</span>
+<span class="tabular-nums">22 NOV 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            ACARA LARI BERSAMA TA-2026
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            Lapang depan
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">8</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 9 hadir</span>
+</div>
+<!-- Progress Bar (8/9 = 88.89%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="89" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 88.89%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">10 / 80 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 6: KEGIATAN PUSINFOLAHTA TNI TA 2026 - BATCH 2 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">PUBLISHED</span>
+<span class="tabular-nums">19 NOV 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            KEGIATAN PUSINFOLAHTA TNI TA 2026 - BATCH 2
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            MABES TNI CILANGKAP JAKARTA TIMUR
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">0</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 0 hadir</span>
+</div>
+<!-- Progress Bar (0%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 0%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">0 / 30 undangan</span>
+</div>
+</div>
+</article>
+<!-- Card 7: KEGIATAN PUSINFOLAHTA TA 2026 -->
+<article class="bg-white dark:bg-[#1a221b] border border-gray-200/90 dark:border-slate-700 rounded-lg p-5 flex flex-col justify-between hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-200 cursor-pointer" data-purpose="event-card">
+<div>
+<!-- Status and Date -->
+<div class="flex items-center justify-between text-[11px] tracking-wider uppercase text-gray-500 dark:text-slate-400 mb-3">
+<span class="font-medium">COMPLETED</span>
+<span class="tabular-nums">19 NOV 2026</span>
+</div>
+<!-- Event Title & Location -->
+<h3 class="text-[15px] font-bold text-gray-900 dark:text-white leading-snug mb-1">
+            KEGIATAN PUSINFOLAHTA TA 2026
+          </h3>
+<p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+            MABES TNI CILANGKAP JAKARTA TIMUR
+          </p>
+</div>
+<div>
+<!-- Attendance Metric -->
+<div class="flex items-baseline gap-1.5 mb-2.5">
+<span class="text-[26px] font-bold text-gray-900 dark:text-white leading-none tabular-nums">0</span>
+<span class="text-sm text-gray-500 dark:text-slate-400 tabular-nums">/ 0 hadir</span>
+</div>
+<!-- Progress Bar (0%) -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="w-full h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-3.5" role="progressbar">
+<div class="h-full bg-olive-dark dark:bg-gold rounded-full" style="width: 0%;"></div>
+</div>
+<!-- Confirmed Invitations -->
+<div class="flex items-center justify-between text-xs pt-0.5">
+<span class="text-gray-500 dark:text-slate-400">Terkonfirmasi</span>
+<span class="font-semibold text-gray-800 dark:text-slate-200 tabular-nums">0 / 30 undangan</span>
+</div>
+</div>
+</article>
+</section>
+<!-- END: EventCardsGrid -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: OfficialFooter -->
+<footer class="bg-white dark:bg-[#1a221b] border-t border-slate-200 dark:border-slate-800 mt-auto">
+<div class="max-w-[1160px] mx-auto px-6 py-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+<!-- Column 1: Address -->
+<div>
+<h3 class="text-xs font-bold tracking-wider text-olive-900 dark:text-gold uppercase mb-2">
+            MARKAS BESAR TENTARA NASIONAL INDONESIA
+          </h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Pusat Informasi dan Pengolahan Data (PUSINFOLAHTA TNI)<br>
+            Jl. Raya Hankam, Cilangkap, Jakarta Timur 13870
+          </p>
+</div>
+<!-- Column 2: Protocol & Cyber Service -->
+<div>
+<h3 class="text-xs font-bold tracking-wider text-olive-900 dark:text-gold uppercase mb-2">
+            PROTOKOL &amp; LAYANAN SIBER
+          </h3>
+<ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1">
+<li>Otorisasi Terminal: <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">ADMIN</span></li>
+<li>Protokol Akses: <span class="font-semibold text-slate-800 dark:text-slate-200">Kedinasans &amp; Terbatas</span></li>
+</ul>
+</div>
+<!-- Column 3: Cryptography Status -->
+<div>
+<h3 class="text-xs font-bold tracking-wider text-olive-900 dark:text-gold uppercase mb-2">
+            STATUS KRIPTOGRAFI PORTAL
+          </h3>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+<span class="font-mono text-xs font-semibold text-emerald-900 dark:text-emerald-300">
+              TLS 1.3 / SHA-256 ACTIVE
+            </span>
+</div>
+</div>
+</div>
+<!-- Bottom Copyright & Verification ID -->
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+<p>
+          © 2026 PUSINFOLAHTA TNI — Markas Besar Tentara Nasional Indonesia. Hak Cipta Dilindungi.
+        </p>
+<p class="font-mono font-medium text-slate-700 dark:text-slate-300">
+          VERIFIKASI SISTEM: TNI-PF-2026-DSH01
+        </p>
+</div>
+</div>
+</footer>
+<!-- END: OfficialFooter -->
+<!-- Dark Mode Toggle Script -->
+<script data-purpose="theme-toggle">
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function updateThemeUI(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          htmlEl.classList.remove('light');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeLabel.textContent = 'MODE TERANG';
+          toggleBtn.setAttribute('aria-label', 'Aktifkan mode terang');
+          toggleBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          htmlEl.classList.remove('dark');
+          htmlEl.classList.add('light');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeLabel.textContent = 'MODE GELAP';
+          toggleBtn.setAttribute('aria-label', 'Aktifkan mode gelap');
+          toggleBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isDark = !htmlEl.classList.contains('dark');
+        updateThemeUI(isDark);
+      });
+    })();
+  </script>
+
+
+</body></html>
