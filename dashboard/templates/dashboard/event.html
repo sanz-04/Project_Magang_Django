@@ -1,90 +1,1237 @@
-{% extends "dashboard/base.html" %}
-{% block title %}{{ event.event_name }} - Dashboard{% endblock %}
-{% block content %}
-<div class="pagehead">
-  <div>
-    <div class="label crumb">
-      {% if user.role == "scanner" %}
-        <a href="{% url 'scanner:index' %}">Scanner</a> &rsaquo; Acara
-      {% else %}
-        <a href="{% url 'dashboard:index' %}">Dashboard</a> &rsaquo; Acara
-      {% endif %}
+{% load static %}<!doctype html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PUSINFOLAHTA TNI &middot; DASHBOARD - {{ event.event_name }}</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("tni-theme") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) { /* penyimpanan diblokir */ }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f4f4f1;
+      --surface: #f6fbf5;
+      --topbar-bg: rgba(246, 251, 245, .95);
+      --card: #ffffff;
+      --card-border: #e2e4df;
+      --text: #1a1f1c;
+      --text-strong: #1a1f1c;
+      --muted: #5c635e;
+      --muted-soft: #747871;
+      --line-soft: #f0f1ed;
+      --olive: #2c3e2d;
+      --olive-hover: #233224;
+      --amber-text: #8a5f1f;
+      --gold-btn-bg: #8f6420;
+      --gold-btn-hover: #7a5419;
+      --gold-btn-text: #ffffff;
+      --focus: #a67628;
+      --track: #e5e7e2;
+      --bar-fill: #2c3e2d;
+      --bar-fill-amber: #a67628;
+      --panel-tabs: #f4f4f1;
+      --tab-active-bg: #ffffff;
+      --row-hover: #fafaf8;
+      --input-bg: #ffffff;
+      --input-border: #d1d5db;
+      --input-placeholder: #6b736d;
+      --hover-soft: #f3f4f6;
+      --control-bg: #e5e9e4;
+      --control-hover: #dfe4df;
+      --control-border: #c3c8c0;
+      --icon-gold: #775a19;
+      --badge-bg: #f0f5f0;
+      --badge-text: #172819;
+      --badge-border: #b58938;
+      --footer-bg: #f0f5f0;
+      --table-head: #1a1f1c;
+      --success: #059669;
+      --success-border: #a7f3d0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --info-bg: #f1f5f9;
+      --info-border: #cbd5e1;
+      --info-text: #334155;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html.dark {
+      color-scheme: dark;
+      --page-bg: #0b120c;
+      --surface: #101911;
+      --topbar-bg: rgba(16, 25, 17, .95);
+      --card: #152116;
+      --card-border: #283a2a;
+      --text: #f1f5f0;
+      --text-strong: #f1f5f0;
+      --muted: #9eb09f;
+      --muted-soft: #9eb09f;
+      --line-soft: #1e2e21;
+      --amber-text: #fcd34d;
+      --gold-btn-bg: #e9c176;
+      --gold-btn-hover: #f3d58f;
+      --gold-btn-text: #172819;
+      --focus: #e9c176;
+      --track: #283a2a;
+      --bar-fill: #b58938;
+      --bar-fill-amber: #e9c176;
+      --panel-tabs: #101911;
+      --tab-active-bg: #1a271c;
+      --row-hover: #1a271c;
+      --input-bg: #101911;
+      --input-border: #344c36;
+      --input-placeholder: #9eb09f;
+      --hover-soft: #1a271c;
+      --control-bg: #1a271c;
+      --control-hover: #283a2a;
+      --control-border: #344c36;
+      --icon-gold: #e9c176;
+      --badge-bg: #152116;
+      --badge-text: #e9c176;
+      --badge-border: #b58938;
+      --footer-bg: #101911;
+      --table-head: #1a1f1c;
+      --success: #34d399;
+      --success-border: #065f46;
+      --success-bg: rgba(2, 44, 34, .4);
+      --success-text: #6ee7b7;
+      --danger-bg: rgba(69, 10, 10, .4);
+      --danger-border: #991b1b;
+      --danger-text: #fca5a5;
+      --warn-bg: rgba(69, 26, 3, .45);
+      --warn-border: #92400e;
+      --warn-text: #fcd34d;
+      --info-bg: rgba(30, 41, 59, .6);
+      --info-border: #475569;
+      --info-text: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 22px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    .mono { font-family: var(--mono); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: .75rem;
+      z-index: 100;
+      padding: .625rem .875rem;
+      border-radius: 4px;
+      background: #b58938;
+      color: #172819;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: .75rem; }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      min-height: 80px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .back-btn:hover { background: var(--control-hover); }
+    .back-btn svg { width: 20px; height: 20px; color: var(--icon-gold); }
+    .brand { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+      color: var(--text-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 180px;
+      padding: 6px 12px;
+      border: 1px solid var(--badge-border);
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .theme-btn:hover { background: var(--control-hover); }
+    .theme-btn svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--icon-gold); }
+    .theme-btn .icon-sun[hidden],
+    .theme-btn .icon-moon[hidden] { display: none; }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; }
+    }
+    @media (max-width: 639px) {
+      .topbar-inner { min-height: 64px; padding: 0 16px; gap: 12px; }
+      .brand-title { font-size: 14px; }
+      .topbar-actions { gap: 8px; }
+      .user-badge { display: none; }
+    }
+    @media (max-width: 599px) {
+      .back-btn, .theme-btn { width: 44px; height: 44px; min-width: 44px; padding: 0; }
+      .btn-label { display: none; }
+    }
+
+    /* ---------- Main ---------- */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    @media (max-width: 639px) {
+      .main { padding: 16px; }
+    }
+    .messages {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .message {
+      padding: 12px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .message.success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .message.warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .message.error { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+    /* ---------- Event header ---------- */
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .event-header-main { flex: 1 1 320px; min-width: 0; }
+    .event-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+    .event-location { text-transform: uppercase; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--control-bg);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .status-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .event-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn-primary {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--olive-hover); border-color: var(--olive-hover); }
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--input-border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--hover-soft); }
+    .btn-mark {
+      background: var(--gold-btn-bg);
+      border-color: var(--gold-btn-bg);
+      color: var(--gold-btn-text);
+    }
+    .btn-mark:hover { background: var(--gold-btn-hover); border-color: var(--gold-btn-hover); }
+    .btn-undo {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .btn-undo:hover { filter: brightness(.97); }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 11px; }
+
+    /* ---------- Summary cards ---------- */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .metric-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .metric-card-spread { justify-content: space-between; }
+    .metric-label {
+      margin: 0;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metric-label-chart { margin-bottom: 12px; }
+    .metric-label-gate { margin-bottom: 16px; }
+    .metric-card-amber .metric-label { color: var(--amber-text); }
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .metric-value {
+      font-size: 30px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .metric-card-amber .metric-value { color: var(--amber-text); }
+    .metric-unit { font-size: 14px; line-height: 20px; color: var(--muted); }
+    .progress {
+      width: 100%;
+      height: 6px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+    .progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar-fill);
+    }
+    .progress-fill-amber { background: var(--bar-fill-amber); }
+    .metric-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: var(--muted);
+    }
+    .metric-row strong {
+      min-width: 0;
+      font-weight: 600;
+      color: var(--text-strong);
+      text-align: right;
+    }
+    .metric-row .metric-rate { font-weight: 700; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-count {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: var(--text-strong);
+      white-space: nowrap;
+    }
+    .card-empty { margin: 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .breakdown-list { display: flex; flex-direction: column; gap: 16px; }
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .breakdown-name {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+    .breakdown-count { font-weight: 600; color: var(--text-strong); white-space: nowrap; }
+    .mini-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+    .mini-progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar-fill);
+    }
+    .status-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .status-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-list li span:first-child {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-strong);
+    }
+    .status-list li .mono {
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .hour-chart {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      height: 112px;
+      margin-top: 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .hour-col {
+      flex: 1 0 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 30px;
+    }
+    .hour-count {
+      margin-bottom: 4px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .hour-plot {
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hour-bar {
+      width: 100%;
+      min-height: 3px;
+      background: var(--bar-fill);
+      border-radius: 4px 4px 0 0;
+    }
+    .hour-label {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .gate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .gate-row span:first-child { color: var(--text); overflow-wrap: anywhere; }
+    .gate-row .mono { font-weight: 700; color: var(--text-strong); }
+    .data-time {
+      margin: 20px 0 6px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+    .poll-status {
+      margin: 0;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+
+    /* ---------- Participant table ---------- */
+    .participants-section {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--olive);
+      color: #fff;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .panel-head span {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--panel-tabs);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .filter-tabs a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 12px 16px;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+    }
+    .filter-tabs a:hover { color: var(--text-strong); }
+    .filter-tabs a.is-active {
+      background: var(--tab-active-bg);
+      color: var(--text-strong);
+      border-bottom-color: var(--focus);
+    }
+    .filter-tabs .tab-count { font-family: var(--mono); font-weight: 500; }
+
+    .participants-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .tools-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 4px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .search-input::placeholder { color: var(--input-placeholder); }
+    .tools-reason {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .reason-label {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .reason-select {
+      min-height: 38px;
+      max-width: 100%;
+      padding: 6px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 4px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 20px;
+      cursor: pointer;
+    }
+    .table-scroll { overflow-x: auto; }
+    .participants-table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .participants-table th {
+      padding: 12px 16px;
+      background: var(--table-head);
+      color: #fff;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .participants-table th:first-child { width: 52px; }
+    .participants-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 14px;
+      line-height: 20px;
+      vertical-align: top;
+      color: var(--text);
+    }
+    .participants-table tbody tr:last-child td { border-bottom: 0; }
+    .participants-table tbody tr { transition: background-color .15s ease; }
+    .participants-table tbody tr:hover { background: var(--row-hover); }
+    .cell-no { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .participant-name { font-weight: 700; color: var(--text-strong); }
+    .participant-rank { margin-top: 2px; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .rep-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .rep-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #4a442d;
+      color: #fff;
+      font-size: 10px;
+      line-height: 15px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .rep-note { font-size: 12px; line-height: 18px; color: var(--muted); }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .status-badge .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-badge.belum { background: #fef8ec; border-color: #e6d2aa; color: var(--amber-text); }
+    .status-badge.belum .status-dot { background: #a67628; }
+    .status-badge.hadir { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .status-badge.hadir .status-dot { background: var(--success); }
+    .status-badge.tidak_hadir { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .status-badge.tidak_hadir .status-dot { background: #dc2626; }
+    .status-badge.belum_merespons { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .status-badge.belum_merespons .status-dot { background: #64748b; }
+    html.dark .status-badge.belum { background: rgba(69, 26, 3, .6); border-color: #92400e; color: #fcd34d; }
+    html.dark .status-badge.hadir { background: rgba(2, 44, 34, .4); border-color: #065f46; color: #6ee7b7; }
+    html.dark .status-badge.tidak_hadir { background: rgba(69, 10, 10, .4); border-color: #991b1b; color: #fca5a5; }
+    html.dark .status-badge.belum_merespons { background: rgba(30, 41, 59, .6); border-color: #475569; color: #cbd5e1; }
+    .attend-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .cell-action { text-align: right; white-space: nowrap; }
+    .cell-action form { margin: 0; display: inline-flex; }
+    .table-empty { padding: 24px 16px; text-align: center; color: var(--muted); }
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--card-border);
+    }
+    .pager-info { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      margin-top: auto;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--card-border);
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+    .footer-grid h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--text-strong);
+    }
+    .footer-grid p { margin: 0; max-width: 560px; font-size: 12px; line-height: 1.65; color: var(--muted); }
+    .footer-grid ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+    .footer-grid li .mono { font-weight: 600; color: var(--text-strong); }
+    .footer-grid li .value { font-weight: 600; color: var(--text-strong); }
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--success-text);
+    }
+    .status-dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 16px;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .footer-bottom { flex-direction: row; text-align: left; }
+    }
+    .footer-bottom p { margin: 0; }
+    .footer-id { font-family: var(--mono); font-weight: 500; }
+
+    @media (max-width: 639px) {
+      .search-input { width: 100%; flex-basis: 100%; }
+      .tools-left { flex: 1 1 100%; }
+      .tools-reason { flex: 1 1 100%; }
+      .reason-select { flex: 1; min-width: 0; }
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="topbar" data-purpose="topbar">
+    <div class="topbar-inner">
+      <a class="back-btn"
+         href="{% if user.role == 'scanner' %}{% url 'scanner:index' %}{% else %}{% url 'dashboard:index' %}{% endif %}"
+         aria-label="{% if user.role == 'scanner' %}Kembali ke halaman scanner{% else %}Kembali ke daftar acara{% endif %}"
+         title="Kembali">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 12H5m7-7l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <div class="brand">
+        <h1 class="brand-title">PUSINFOLAHTA TNI &middot; DASHBOARD</h1>
+        <p class="brand-sub">SISTEM REGISTRASI &amp; PEMINDAIAN KEDINASAN</p>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="user-badge" data-purpose="scanner-id-badge" title="Akun yang masuk">{{ user.username }}</span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Aktifkan mode terang" aria-pressed="true" title="Ganti tema">
+          <svg class="icon-sun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <svg class="icon-moon" aria-hidden="true" hidden fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="btn-label" id="theme-label">MODE TERANG</span>
+        </button>
+      </div>
     </div>
-    <h1>{{ event.event_name }}</h1>
-    <p class="muted" style="margin:6px 0 0">{{ event.start_time|date:"j F Y, H:i" }}{% if event.location %} &middot; {{ event.location }}{% endif %}
-      &middot; <span class="badge">{{ event.get_status_display }}</span></p>
-  </div>
-  <div class="actions">
-    {% if can_export %}
-      <a class="btn outline" href="{% url 'dashboard:export_xlsx' event.id %}">Unduh Excel</a>
-      <a class="btn outline" href="{% url 'dashboard:export_pdf' event.id %}">Unduh PDF</a>
+  </header>
+
+  <main class="main" id="main-content">
+    {% if messages %}
+      <ul class="messages" role="status">
+        {% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
     {% endif %}
-  </div>
-</div>
 
-<div id="summary" data-url="{% url 'dashboard:summary' event.id %}" data-interval="8000">{% include "dashboard/_summary.html" %}</div>
-<p class="status-line" id="poll-status">Diperbarui otomatis setiap 8 detik.</p>
-
-<div class="panel">
-  <header><span>Daftar peserta</span><span class="mono">{{ page.paginator.count }} baris</span></header>
-  <div class="tabs">
-    {% for key, label, n in tabs %}
-      <a class="{% if key == flt %}on{% endif %}" href="?f={{ key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">{{ label }}<span class="n">{{ n }}</span></a>
-    {% endfor %}
-  </div>
-  <form class="tools" method="get">
-    <input type="hidden" name="f" value="{{ flt }}">
-    <input type="search" name="q" value="{{ q }}" placeholder="Cari nama, pangkat, jabatan, atau UO" aria-label="Cari">
-    <button class="btn olive sm" type="submit">Cari</button>
-    {% if q %}<a class="btn outline sm" href="?f={{ flt }}">Hapus pencarian</a>{% endif %}
-    <a class="btn outline sm" href="{{ here }}">Muat ulang daftar</a>
-    {% if can_mark %}
-      <span style="margin-left:auto" class="label">Alasan absen manual</span>
-      <select id="reason-select" aria-label="Alasan absen manual">{% for k, v in reasons.items %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
-    {% endif %}
-  </form>
-
-  <div class="scroll">
-  <table class="grid">
-    <thead><tr><th>No</th><th>Nama / Pangkat</th><th>Jabatan</th><th>UO</th><th>Matra</th><th>Status</th>{% if can_mark %}<th>Aksi</th>{% endif %}</tr></thead>
-    <tbody>
-    {% for r in page %}
-      <tr>
-        <td class="mono">{{ r.order }}</td>
-        <td><strong>{{ r.name|default:"-" }}</strong>{% if r.rank %}<br><span class="muted small">{{ r.rank }}</span>{% endif %}</td>
-        <td>{{ r.position }}{% if r.is_rep %}<br><span class="tag">PERWAKILAN</span> <span class="muted small">mewakili {{ r.represents }}</span>{% endif %}</td>
-        <td>{{ r.uo }}</td>
-        <td>{{ r.matra|default:"-" }}</td>
-        <td><span class="badge {{ r.status }}">{{ r.status_label }}</span>
-          {% if r.attended %}<br><span class="muted small mono">{{ r.attended_at|date:"H:i:s" }} &middot; {% if r.method == "manual" %}manual{% else %}QR{% endif %}{% if r.gate %} &middot; {{ r.gate }}{% endif %}</span>{% endif %}
-          {% if r.kind == "tidak_hadir" and r.reason %}<br><span class="muted small">{{ r.reason }}</span>{% endif %}</td>
-        {% if can_mark %}
-        <td>
-          {% if r.kind == "expected" and not r.attended %}
-            <form method="post" action="{% url 'dashboard:mark' event.id r.reg_id %}" class="js-confirm" data-confirm="Tandai {{ r.name }} sebagai HADIR?">
-              {% csrf_token %}<input type="hidden" name="reason" value="absen_ruangan"><input type="hidden" name="next" value="{{ here }}">
-              <button class="btn sm" type="submit">Tandai hadir</button></form>
-          {% elif r.can_undo %}
-            <form method="post" action="{% url 'dashboard:undo' event.id r.reg_id %}" class="js-confirm" data-confirm="Batalkan penandaan hadir {{ r.name }}?">
-              {% csrf_token %}<input type="hidden" name="next" value="{{ here }}">
-              <button class="btn danger sm" type="submit">Batalkan</button></form>
+    <section class="event-header" aria-label="Informasi Acara" data-purpose="event-header">
+      <div class="event-header-main">
+        <h1 class="event-title">{{ event.event_name }}</h1>
+        <div class="event-meta">
+          <span>{{ event.start_time|date:"j F Y, H:i" }}</span>
+          {% if event.location %}
+            <span aria-hidden="true">&middot;</span>
+            <span class="event-location">{{ event.location }}</span>
           {% endif %}
-        </td>
-        {% endif %}
-      </tr>
-    {% empty %}
-      <tr><td colspan="7" class="muted" style="padding:24px">Tidak ada data untuk filter ini.</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
+          <span aria-hidden="true">&middot;</span>
+          <span class="status-pill">
+            <span class="status-pill-dot" aria-hidden="true"></span>
+            {{ event.get_status_display }}
+          </span>
+        </div>
+      </div>
+      {% if can_export %}
+      <div class="event-actions">
+        <a class="btn btn-outline" href="{% url 'dashboard:export_xlsx' event.id %}">Unduh Excel</a>
+        <a class="btn btn-outline" href="{% url 'dashboard:export_pdf' event.id %}">Unduh PDF</a>
+      </div>
+      {% endif %}
+    </section>
 
-  {% if page.paginator.num_pages > 1 %}
-  <div class="pager">
-    {% if page.has_previous %}<a class="btn outline sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Sebelumnya</a>{% endif %}
-    <span class="mono">Halaman {{ page.number }} / {{ page.paginator.num_pages }}</span>
-    {% if page.has_next %}<a class="btn outline sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Berikutnya</a>{% endif %}
-  </div>
-  {% endif %}
-</div>
-{% endblock %}
+    <div id="summary" data-url="{% url 'dashboard:summary' event.id %}" data-interval="8000">{% include "dashboard/_summary.html" %}</div>
+    <p class="poll-status" id="poll-status">Diperbarui otomatis setiap 8 detik.</p>
+
+    <section class="participants-section" aria-label="Daftar Peserta" data-purpose="participant-table-section">
+      <div class="panel-head">
+        <h2>Daftar Peserta</h2>
+        <span>{{ page.paginator.count }} Baris</span>
+      </div>
+
+      <nav class="filter-tabs" aria-label="Filter status peserta">
+        {% for key, label, n in tabs %}
+          <a href="?f={{ key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
+             class="{% if key == flt %}is-active{% endif %}"
+             {% if key == flt %}aria-current="page"{% endif %}>{{ label }} <span class="tab-count">{{ n }}</span></a>
+        {% endfor %}
+      </nav>
+
+      <form class="participants-tools" method="get">
+        <div class="tools-left">
+          <input type="hidden" name="f" value="{{ flt }}">
+          <label class="sr-only" for="search-participant">Cari nama, pangkat, jabatan, atau UO</label>
+          <input class="search-input" id="search-participant" type="search" name="q" value="{{ q }}" placeholder="Cari nama, pangkat, jabatan, atau UO">
+          <button class="btn btn-primary" type="submit">Cari</button>
+          <a class="btn btn-outline" href="{{ here }}">Muat ulang daftar</a>
+          {% if q %}<a class="btn btn-outline" href="?f={{ flt }}">Hapus pencarian</a>{% endif %}
+        </div>
+        {% if can_mark %}
+        <div class="tools-reason">
+          <label class="reason-label" for="reason-select">Alasan absen manual</label>
+          <select class="reason-select" id="reason-select">
+            {% for k, v in reasons.items %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+          </select>
+        </div>
+        {% endif %}
+      </form>
+
+      <div class="table-scroll">
+        <table class="participants-table" id="participants-table">
+          <caption class="sr-only">Daftar peserta {{ event.event_name }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Nama / Pangkat</th>
+              <th scope="col">Jabatan</th>
+              <th scope="col">UO</th>
+              <th scope="col">Matra</th>
+              <th scope="col">Status</th>
+              {% if can_mark %}<th scope="col" class="cell-action">Aksi</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in page %}
+            <tr>
+              <td class="cell-no">{{ r.order }}</td>
+              <td>
+                <div class="participant-name">{{ r.name|default:"-" }}</div>
+                {% if r.rank %}<div class="participant-rank">{{ r.rank }}</div>{% endif %}
+              </td>
+              <td>
+                <div>{{ r.position }}</div>
+                {% if r.is_rep %}
+                  <div class="rep-line">
+                    <span class="rep-tag">Perwakilan</span>
+                    <span class="rep-note">mewakili {{ r.represents }}</span>
+                  </div>
+                {% endif %}
+              </td>
+              <td>{{ r.uo }}</td>
+              <td>{{ r.matra|default:"-" }}</td>
+              <td>
+                <span class="status-badge {{ r.status }}"><span class="status-dot" aria-hidden="true"></span>{{ r.status_label }}</span>
+                {% if r.attended %}
+                  <div class="attend-meta mono">{{ r.attended_at|date:"H:i:s" }} &middot; {% if r.method == "manual" %}manual{% else %}QR{% endif %}{% if r.gate %} &middot; {{ r.gate }}{% endif %}</div>
+                {% endif %}
+                {% if r.kind == "tidak_hadir" and r.reason %}
+                  <div class="attend-meta">{{ r.reason }}</div>
+                {% endif %}
+              </td>
+              {% if can_mark %}
+              <td class="cell-action">
+                {% if r.kind == "expected" and not r.attended %}
+                  <form method="post" action="{% url 'dashboard:mark' event.id r.reg_id %}" class="js-confirm" data-confirm="Tandai {{ r.name }} sebagai HADIR?">
+                    {% csrf_token %}
+                    <input type="hidden" name="reason" value="absen_ruangan">
+                    <input type="hidden" name="next" value="{{ here }}">
+                    <button class="btn btn-mark" type="submit">Tandai hadir</button>
+                  </form>
+                {% elif r.can_undo %}
+                  <form method="post" action="{% url 'dashboard:undo' event.id r.reg_id %}" class="js-confirm" data-confirm="Batalkan penandaan hadir {{ r.name }}?">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ here }}">
+                    <button class="btn btn-undo" type="submit">Batalkan</button>
+                  </form>
+                {% endif %}
+              </td>
+              {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="{% if can_mark %}7{% else %}6{% endif %}" class="table-empty">Tidak ada data untuk filter ini.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if page.paginator.num_pages > 1 %}
+      <nav class="pager" aria-label="Navigasi halaman">
+        {% if page.has_previous %}
+          <a class="btn btn-outline btn-sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Sebelumnya</a>
+        {% endif %}
+        <span class="pager-info">Halaman {{ page.number }} / {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}
+          <a class="btn btn-outline btn-sm" href="?f={{ flt }}&amp;q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Berikutnya</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h3>MARKAS BESAR TENTARA NASIONAL INDONESIA</h3>
+          <p>
+            Pusat Informasi dan Pengolahan Data (PUSINFOLAHTA TNI)<br>
+            Jl. Raya Hankam, Cilangkap, Jakarta Timur 13870
+          </p>
+        </div>
+        <div>
+          <h3>AKSES DASHBOARD</h3>
+          <ul>
+            <li>Peran Akun: <span class="mono">{% if user.is_superuser %}SUPER ADMIN{% else %}{{ user.get_role_display|default:"PENGGUNA"|upper }}{% endif %}</span></li>
+            <li>Pengguna: <span class="value">{{ user.get_username }}</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>STATUS SESI</h3>
+          <div class="session-badge">
+            <span class="status-dot-green" aria-hidden="true"></span>
+            <span>SESI AKTIF &middot; TEROTORISASI</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; {% now "Y" %} PUSINFOLAHTA TNI &mdash; Markas Besar Tentara Nasional Indonesia. Hak Cipta Dilindungi.</p>
+        <p class="footer-id">PUSINFOLAHTA TNI &middot; DASHBOARD KEHADIRAN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'dashboard/dashboard.js' %}"></script>
+  <script>
+    (function () {
+      var KEY = "tni-theme";
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById("theme-toggle");
+      var iconSun = document.querySelector(".icon-sun");
+      var iconMoon = document.querySelector(".icon-moon");
+      var themeLabel = document.getElementById("theme-label");
+
+      function updateUI(isDark) {
+        root.classList.toggle("dark", isDark);
+        if (iconSun) iconSun.hidden = !isDark;
+        if (iconMoon) iconMoon.hidden = isDark;
+        if (themeLabel) themeLabel.textContent = isDark ? "MODE TERANG" : "MODE GELAP";
+        if (toggleBtn) {
+          toggleBtn.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+          toggleBtn.setAttribute("aria-pressed", String(isDark));
+        }
+      }
+
+      var stored = null;
+      try { stored = localStorage.getItem(KEY); } catch (e) { /* penyimpanan diblokir */ }
+      updateUI(stored === null ? true : stored === "dark");
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          var isDark = !root.classList.contains("dark");
+          updateUI(isDark);
+          try { localStorage.setItem(KEY, isDark ? "dark" : "light"); } catch (e) { /* abaikan */ }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

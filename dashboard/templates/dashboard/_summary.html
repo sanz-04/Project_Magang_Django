@@ -1,71 +1,137 @@
-<div class="cards">
-  <div class="card">
-    <div class="label"><span>Terkonfirmasi</span></div>
-    <div class="big">{{ s.confirmed }}<small>/ {{ s.total_invitations }} Undangan</small></div>
-    <div class="bar"><i style="width:{{ s.confirm_rate|stringformat:'.1f' }}%"></i></div>
-    <hr>
-    <div class="kv"><span>Tingkat<br>Konfirmasi</span><span class="v mono">{{ s.confirm_rate }}%</span></div>
-    <div class="kv"><span>Rincian</span><span class="v mono">Hadir {{ s.hadir }} &middot; Wakil {{ s.diwakilkan }} &middot; Tidak {{ s.tidak_hadir }}</span></div>
-    {% if s.quota %}<div class="kv"><span>Kuota</span><span class="v mono">{{ s.expected }} / {{ s.quota }} ({{ s.quota_rate }}%)</span></div>{% endif %}
-  </div>
-
-  <div class="card">
-    <div class="label"><span>Sudah hadir</span></div>
-    <div class="big">{{ s.attended }}<small>Personel</small></div>
-    <div class="bar"><i style="width:{{ s.attendance_rate|stringformat:'.1f' }}%"></i></div>
-    <hr>
-    <div class="kv"><span>Tingkat<br>Kedatangan</span><span class="v mono">{{ s.attendance_rate }}%</span></div>
-    <div class="kv"><span>Metode</span><span class="v mono">QR {{ s.methods.qr }} &middot; Manual {{ s.methods.manual }}</span></div>
-  </div>
-
-  <div class="card">
-    <div class="label" style="color:var(--gold-deep)"><span>Belum melapor</span></div>
-    <div class="big gold">{{ s.not_yet }}<small>Personel</small></div>
-    <div class="bar gold"><i style="width:{{ s.not_yet_rate|stringformat:'.1f' }}%"></i></div>
-    <hr>
-    <div class="kv"><span>Menunggu<br>Masuk</span><span class="v mono">{{ s.not_yet_rate }}% Sisa</span></div>
-    <div class="kv"><span>Belum merespons</span><span class="v mono">{{ s.belum_merespons }} undangan</span></div>
-  </div>
-
-  <div class="card">
-    <div class="label"><span>Kehadiran Matra</span><b class="mono">{{ s.attended }} HADIR</b></div>
-    {% for b in s.by_matra %}
-    <div class="brow"><div class="top"><span>{{ b.name }}</span><span class="mono">{{ b.attended }} / {{ b.expected }}</span></div>
-      <div class="bar {% cycle 'c0' 'c1' 'c2' 'c3' %}"><i style="width:{{ b.pct|stringformat:'.1f' }}%"></i></div></div>
-    {% empty %}<p class="empty">Belum ada peserta terkonfirmasi.</p>{% endfor %}
-  </div>
-</div>
-
-<div class="cards">
-  <div class="card">
-    <div class="label"><span>Kehadiran UO</span><b class="mono">{{ s.attended }} HADIR</b></div>
-    {% for b in s.by_uo %}
-    <div class="brow"><div class="top"><span>{{ b.name }}</span><span class="mono">{{ b.attended }} / {{ b.expected }}</span></div>
-      <div class="bar {% cycle 'c0' 'c1' 'c2' 'c3' %}"><i style="width:{{ b.pct|stringformat:'.1f' }}%"></i></div></div>
-    {% empty %}<p class="empty">Belum ada peserta terkonfirmasi.</p>{% endfor %}
-  </div>
-
-  <div class="card">
-    <div class="label"><span>Status pendaftaran</span><b class="mono">{{ s.total_invitations }} UNDANGAN</b></div>
-    <div class="brow"><div class="top"><span>Hadir sendiri</span><span class="mono">{{ s.hadir }}</span></div></div>
-    <div class="brow"><div class="top"><span>Diwakilkan</span><span class="mono">{{ s.diwakilkan }}</span></div></div>
-    <div class="brow"><div class="top"><span>Tidak hadir</span><span class="mono">{{ s.tidak_hadir }}</span></div></div>
-    <div class="brow"><div class="top"><span>Belum merespons</span><span class="mono">{{ s.belum_merespons }}</span></div></div>
-  </div>
-
-  <div class="card">
-    <div class="label"><span>Kedatangan per jam</span></div>
-    {% if s.by_hour %}
-    <div class="hours">{% for h in s.by_hour %}
-      <div class="col"><em>{{ h.count }}</em><i style="height:{{ h.height|stringformat:'.0f' }}%"></i><span>{{ h.hour }}</span></div>{% endfor %}
+<div class="metric-grid">
+  <article class="metric-card metric-card-spread" data-purpose="metric-card-terkonfirmasi">
+    <div>
+      <h2 class="metric-label">Terkonfirmasi</h2>
+      <div class="metric-value-row">
+        <span class="metric-value">{{ s.confirmed }}</span>
+        <span class="metric-unit">/ {{ s.total_invitations }} Undangan</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ s.confirm_rate|stringformat:'.1f' }}" aria-valuetext="{{ s.confirmed }} dari {{ s.total_invitations }} undangan terkonfirmasi">
+        <span class="progress-fill" style="width:{{ s.confirm_rate|stringformat:'.1f' }}%"></span>
+      </div>
     </div>
-    {% else %}<p class="empty">Belum ada kedatangan tercatat.</p>{% endif %}
-  </div>
+    <div class="metric-footer">
+      <div class="metric-row"><span>Tingkat Konfirmasi</span><strong class="metric-rate">{{ s.confirm_rate }}%</strong></div>
+      <div class="metric-row"><span>Rincian</span><strong>Hadir {{ s.hadir }} &middot; Wakil {{ s.diwakilkan }} &middot; Tidak {{ s.tidak_hadir }}</strong></div>
+      {% if s.quota %}<div class="metric-row"><span>Kuota</span><strong>{{ s.expected }} / {{ s.quota }} ({{ s.quota_rate }}%)</strong></div>{% endif %}
+    </div>
+  </article>
 
-  <div class="card">
-    <div class="label"><span>Per pintu / sumber</span></div>
-    {% for g in s.by_gate %}<div class="kv" style="margin-top:8px"><span>{{ g.gate }}</span><span class="v mono">{{ g.count }}</span></div>
-    {% empty %}<p class="empty">Belum ada kedatangan tercatat.</p>{% endfor %}
-  </div>
+  <article class="metric-card metric-card-spread" data-purpose="metric-card-sudah-hadir">
+    <div>
+      <h2 class="metric-label">Sudah Hadir</h2>
+      <div class="metric-value-row">
+        <span class="metric-value">{{ s.attended }}</span>
+        <span class="metric-unit">Personel</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ s.attendance_rate|stringformat:'.1f' }}" aria-valuetext="{{ s.attended }} dari {{ s.expected }} personel sudah hadir">
+        <span class="progress-fill" style="width:{{ s.attendance_rate|stringformat:'.1f' }}%"></span>
+      </div>
+    </div>
+    <div class="metric-footer">
+      <div class="metric-row"><span>Tingkat Kedatangan</span><strong class="metric-rate">{{ s.attendance_rate }}%</strong></div>
+      <div class="metric-row"><span>Metode</span><strong>QR {{ s.methods.qr }} &middot; Manual {{ s.methods.manual }}</strong></div>
+    </div>
+  </article>
+
+  <article class="metric-card metric-card-spread metric-card-amber" data-purpose="metric-card-belum-melapor">
+    <div>
+      <h2 class="metric-label">Belum Melapor</h2>
+      <div class="metric-value-row">
+        <span class="metric-value">{{ s.not_yet }}</span>
+        <span class="metric-unit">Personel</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ s.not_yet_rate|stringformat:'.1f' }}" aria-valuetext="{{ s.not_yet }} dari {{ s.expected }} personel belum melapor">
+        <span class="progress-fill progress-fill-amber" style="width:{{ s.not_yet_rate|stringformat:'.1f' }}%"></span>
+      </div>
+    </div>
+    <div class="metric-footer">
+      <div class="metric-row"><span>Menunggu Masuk</span><strong class="metric-rate">{{ s.not_yet_rate }}% Sisa</strong></div>
+      <div class="metric-row"><span>Belum merespons</span><strong>{{ s.belum_merespons }} undangan</strong></div>
+    </div>
+  </article>
+
+  <article class="metric-card" data-purpose="metric-card-kehadiran-matra">
+    <div class="card-head">
+      <h2 class="metric-label">Kehadiran Matra</h2>
+      <span class="card-count">{{ s.attended }} Hadir</span>
+    </div>
+    <div class="breakdown-list">
+      {% for b in s.by_matra %}
+      <div class="breakdown-item">
+        <div class="breakdown-head">
+          <span class="breakdown-name">{{ b.name }}</span>
+          <span class="breakdown-count mono">{{ b.attended }} / {{ b.expected }}</span>
+        </div>
+        <div class="mini-progress" aria-hidden="true"><span class="mini-progress-fill" style="width:{{ b.pct|stringformat:'.1f' }}%"></span></div>
+      </div>
+      {% empty %}
+      <p class="card-empty">Belum ada peserta terkonfirmasi.</p>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="metric-card" data-purpose="metric-card-kehadiran-uo">
+    <div class="card-head">
+      <h2 class="metric-label">Kehadiran UO</h2>
+      <span class="card-count">{{ s.attended }} Hadir</span>
+    </div>
+    <div class="breakdown-list">
+      {% for b in s.by_uo %}
+      <div class="breakdown-item">
+        <div class="breakdown-head">
+          <span class="breakdown-name">{{ b.name }}</span>
+          <span class="breakdown-count mono">{{ b.attended }} / {{ b.expected }}</span>
+        </div>
+        <div class="mini-progress" aria-hidden="true"><span class="mini-progress-fill" style="width:{{ b.pct|stringformat:'.1f' }}%"></span></div>
+      </div>
+      {% empty %}
+      <p class="card-empty">Belum ada peserta terkonfirmasi.</p>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="metric-card" data-purpose="metric-card-status-pendaftaran">
+    <div class="card-head">
+      <h2 class="metric-label">Status Pendaftaran</h2>
+      <span class="card-count">{{ s.total_invitations }} Undangan</span>
+    </div>
+    <ul class="status-list">
+      <li><span>Hadir sendiri</span><span class="mono">{{ s.hadir }}</span></li>
+      <li><span>Diwakilkan</span><span class="mono">{{ s.diwakilkan }}</span></li>
+      <li><span>Tidak hadir</span><span class="mono">{{ s.tidak_hadir }}</span></li>
+      <li><span>Belum merespons</span><span class="mono">{{ s.belum_merespons }}</span></li>
+    </ul>
+  </article>
+
+  <article class="metric-card metric-card-spread metric-card-chart" data-purpose="metric-card-kedatangan-per-jam">
+    <h2 class="metric-label metric-label-chart">Kedatangan per Jam</h2>
+    {% if s.by_hour %}
+    <div class="hour-chart" role="img" aria-label="Grafik kedatangan peserta per jam">
+      {% for h in s.by_hour %}
+      <div class="hour-col">
+        <span class="hour-count">{{ h.count }}</span>
+        <div class="hour-plot"><div class="hour-bar" style="height:{{ h.height|stringformat:'.0f' }}%"></div></div>
+        <span class="hour-label mono">{{ h.hour }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="card-empty">Belum ada kedatangan tercatat.</p>
+    {% endif %}
+  </article>
+
+  <article class="metric-card" data-purpose="metric-card-per-pintu">
+    <h2 class="metric-label metric-label-gate">Per Pintu / Sumber</h2>
+    {% if s.by_gate %}
+    <div class="gate-list">
+      {% for g in s.by_gate %}
+      <div class="gate-row"><span>{{ g.gate }}</span><span class="mono">{{ g.count }}</span></div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="card-empty">Belum ada kedatangan tercatat.</p>
+    {% endif %}
+  </article>
 </div>
-<p class="small muted mono" style="margin:0 0 16px">Data per {{ s.updated_at }} WIB</p>
+<p class="data-time mono">Data per {{ s.updated_at }} WIB</p>
